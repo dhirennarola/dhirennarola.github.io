@@ -58,7 +58,11 @@ const year = new Date().getFullYear();
           {availability.short}
         </span>
       )}
-      <span class="ft-meta"><a href="/privacy/">Privacy</a></span>
+      <span class="ft-meta">
+        <a href="/terms/">Terms</a>
+        <a href="/refund-policy/">Refunds</a>
+        <a href="/privacy/">Privacy</a>
+      </span>
     </div>
   </div>
 </footer>
@@ -141,6 +145,19 @@ const year = new Date().getFullYear();
     gap: 0.5rem;
     color: #6fd6a5;
     font-weight: 600;
+  }
+
+  .ft-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+
+  /* keep the links clear of the floating WhatsApp button */
+  @media (min-width: 560px) {
+    .ft-meta {
+      margin-right: 3.5rem;
+    }
   }
 
   .ft-meta a {

@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, legal } from '../data/facts';
+
+/** Refund terms. Text in [brackets] is still to be filled in. */
+const terms = {
+  noticeDays: '[number]',
+  issueDays: '[number]',
+  refundDays: '[number]',
+};
+---
+
+<Base
+  title="Refunds and Cancellations | Dhiren Narola"
+  description="How to cancel paid work and when money is refunded."
+  path="/refund-policy"
+  noindex
+  headerLight
+>
+  <section class="subhero">
+    <div class="container container--narrow">
+      <h1>Refunds and cancellations.</h1>
+      <div class="prose">
+        <p>
+          This policy applies to paid services from {legal.businessName}. If a
+          proposal or contract that we both accepted says something different,
+          that document wins. The free discovery call costs nothing, and you can
+          cancel or move it at any time using the link in your booking email.
+        </p>
+        <p>Last updated: {legal.updated}</p>
+
+        <h2>How to cancel</h2>
+        <p>
+          Email <!--email_off--><a href={`mailto:${contact.email}`}>{contact.email}</a><!--/email_off-->
+          with your name, company and invoice number. The cancellation counts
+          from the day I receive it.
+        </p>
+
+        <h2>Before work starts</h2>
+        <p>If you cancel before I start, I refund what you paid in full.</p>
+
+        <h2>After work has started</h2>
+        <p>
+          You can cancel with {terms.noticeDays} days’ written notice. You pay
+          for the work done up to the end of the notice period, and I refund any
+          advance that is left over. Milestones you have already accepted are
+          not refunded.
+        </p>
+
+        <h2>Monthly retainers and dedicated team</h2>
+        <p>
+          You can stop with {terms.noticeDays} days’ written notice. The notice
+          period is billed. Any amount paid for time after it is refunded.
+        </p>
+
+        <h2>If something is not right</h2>
+        <p>
+          Tell me within {terms.issueDays} days of delivery if the work does not
+          match the proposal. I will fix it at no extra charge. If I cannot, I
+          refund the fee for the part that does not match.
+        </p>
+
+        <h2>If I cancel</h2>
+        <p>
+          If I have to stop a project, I refund any money paid for work I have
+          not done and hand over what has been completed.
+        </p>
+
+        <h2>Third-party costs</h2>
+        <p>
+          Odoo licences, hosting and other services bought for you follow that
+          provider’s own refund rules.
+        </p>
+
+        <h2>How refunds are paid</h2>
+        <p>
+          Approved refunds are sent within {terms.refundDays} business days, to
+          the card or account you paid from. Your bank or card company may take
+          longer to show it. The amount is refunded in the currency of the
+          payment, so exchange rates can change what you see on your statement.
+        </p>
+
+        <h2>Related pages</h2>
+        <p>
+          <a href="/terms/">Terms of service</a> ·
+          <a href="/privacy/">Privacy</a> ·
+          <a href="/contact/">Contact</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

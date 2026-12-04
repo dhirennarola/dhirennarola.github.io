@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact, engagement, availability, whatsappUrl } from '../data/facts';
+import { contact, engagement, availability, legal, whatsappUrl } from '../data/facts';
 import { breadcrumbs } from '../data/schema';
 ---
 
@@ -184,6 +184,7 @@ import { breadcrumbs } from '../data/schema';
           <li><strong>Within 3–5 business days:</strong> a clear written proposal with fixed scope and price.</li>
         </ol>
         <p class="eng-note">{engagement.note}</p>
+        <p class="biz-note">{legal.businessName}, {legal.address}</p>
       </div>
     </div>
   </section>
@@ -347,6 +348,12 @@ import { breadcrumbs } from '../data/schema';
     border-top: 1px solid var(--line);
     padding-top: var(--s-4);
     margin-top: var(--s-5);
+  }
+
+  .biz-note {
+    font-size: var(--text-xs);
+    color: var(--ink-faint);
+    margin-top: var(--s-3);
   }
 </style>
 

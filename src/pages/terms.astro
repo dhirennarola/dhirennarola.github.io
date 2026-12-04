@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, engagement, legal } from '../data/facts';
+---
+
+<Base
+  title="Terms of Service | Dhiren Narola"
+  description="The terms for using this site and for hiring me for Odoo and AI automation work."
+  path="/terms"
+  noindex
+  headerLight
+>
+  <section class="subhero">
+    <div class="container container--narrow">
+      <h1>Terms of service.</h1>
+      <div class="prose">
+        <p>
+          These terms apply when you use dhirennarola.com or hire me for paid
+          work. If a proposal or contract that we both accepted says something
+          different, that document wins.
+        </p>
+        <p>Last updated: {legal.updated}</p>
+
+        <h2>Who you are dealing with</h2>
+        <p>
+          This site and the services on it are provided by {legal.businessName}
+          (“I”, “me”), the consulting practice of Dhiren Narola.
+        </p>
+        <ul>
+          <li>Address: {legal.address}</li>
+          <li>Email: <!--email_off--><a href={`mailto:${contact.email}`}>{contact.email}</a><!--/email_off--></li>
+          <li>Phone: {contact.phoneDisplay}</li>
+        </ul>
+
+        <h2>Services</h2>
+        <p>
+          I provide Odoo ERP implementation, ERP project rescue, integrations,
+          custom development, AI automation, training and support to business
+          clients in India and abroad.
+        </p>
+
+        <h2>How work starts</h2>
+        <p>
+          Paid work is described in a written proposal that sets out the scope,
+          price, timeline and payment schedule. Work starts after you accept it
+          in writing (email is fine) and make any first payment it asks for.
+        </p>
+
+        <h2>How work is delivered</h2>
+        <p>
+          Services are delivered online: remote working sessions, software
+          installed on your systems or hosting, documents and training. No
+          physical goods are shipped. Delivery dates are the ones in your
+          proposal. They can move if scope changes, or if access, data or
+          decisions arrive later than planned.
+        </p>
+
+        <h2>Prices and payment</h2>
+        <p>
+          {engagement.note} International work is mainly invoiced in US dollars.
+          The invoice shows the currency, the amount, any tax and the due date.
+        </p>
+        <p>
+          You can pay by bank transfer or by the online payment link on the
+          invoice. Card payments are handled by a licensed payment provider on
+          its own secure page. You cover charges from your own bank and any tax
+          that your country asks you to pay or withhold on your side. If an
+          invoice is overdue, I may pause work until it is paid.
+        </p>
+
+        <h2>Changes to scope</h2>
+        <p>
+          We agree changes in writing before I build them, including any effect
+          on price and timeline.
+        </p>
+
+        <h2>What I need from you</h2>
+        <p>
+          Timely access, accurate data, decisions and testing from your team.
+          Keep your own backups of your data, and share only data that you have
+          the right to share.
+        </p>
+
+        <h2>Other companies’ products</h2>
+        <p>
+          Odoo licences, hosting and other third-party services are provided
+          under their own terms and are billed separately unless your proposal
+          says otherwise. Odoo is a trademark of Odoo S.A. I work independently,
+          and this is not an Odoo S.A. website.
+        </p>
+
+        <h2>Ownership</h2>
+        <p>
+          Once you have paid for it in full, the custom work I build for you is
+          yours to use and change. My general tools and know-how stay mine, and
+          open-source and third-party software stays under its own licence.
+        </p>
+
+        <h2>Confidentiality</h2>
+        <p>
+          I keep your business information private and use it only for your
+          work. I am happy to sign a non-disclosure agreement.
+        </p>
+
+        <h2>Support after go-live</h2>
+        <p>
+          Any support period after go-live, what it covers and how long it
+          lasts are written in your proposal.
+        </p>
+
+        <h2>Cancellations and refunds</h2>
+        <p>See the <a href="/refund-policy/">refund and cancellation policy</a>.</p>
+
+        <h2>Limit of liability</h2>
+        <p>
+          As far as the law allows, my total liability for a piece of work is
+          limited to the fees you paid for that work. I am not liable for
+          indirect losses such as lost profit or lost business. Nothing here
+          removes a right that the law does not allow us to remove.
+        </p>
+
+        <h2>Using this website</h2>
+        <p>
+          The articles and case studies are general information, not advice for
+          your situation. Please do not copy the content without permission.
+          Links to other websites are covered by their terms, not mine.
+        </p>
+
+        <h2>Law and disputes</h2>
+        <p>
+          Please write to me first; most problems can be solved that way. These
+          terms follow the law of India, and the courts in Surat, Gujarat, have
+          jurisdiction.
+        </p>
+
+        <h2>Changes to these terms</h2>
+        <p>
+          I may update this page. The date at the top shows the latest version.
+          Work already agreed keeps the terms that applied when you accepted it.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          Email <!--email_off--><a href={`mailto:${contact.email}`}>{contact.email}</a><!--/email_off-->
+          or use the <a href="/contact/">contact page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
