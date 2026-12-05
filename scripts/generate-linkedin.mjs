@@ -56,7 +56,7 @@ const conceptA = `
 
   ${logoTile(SAFE, 58, 50)}
   <text x="${SAFE - 2}" y="188" font-family="${BRAND}" font-size="66" fill="${C.td}">Dhiren Narola<tspan fill="url(#grad)">.</tspan></text>
-  <text x="${SAFE}" y="240" font-family="${DISPLAY}" font-weight="700" font-size="27" fill="${C.accentOnDark}">Odoo Architect &amp; AI Automation Engineer</text>
+  <text x="${SAFE}" y="240" font-family="${DISPLAY}" font-weight="700" font-size="27" fill="${C.accentOnDark}">Odoo Architect &amp; AI Engineer</text>
 
   <rect x="${SAFE}" y="266" width="48" height="4" rx="2" fill="url(#grad)"/>
 
@@ -110,7 +110,7 @@ const conceptB = `
   <rect width="${W}" height="${H}" fill="url(#glowB)"/>
   <rect x="0" y="0" width="10" height="${H}" fill="url(#grad)"/>
 
-  <text x="${SAFE + 2}" y="104" font-family="${BODY}" font-weight="600" font-size="18" fill="${C.teal}" letter-spacing="2.8">ODOO ARCHITECT  ·  AI AUTOMATION ENGINEER</text>
+  <text x="${SAFE + 2}" y="104" font-family="${BODY}" font-weight="600" font-size="18" fill="${C.teal}" letter-spacing="2.8">ODOO ARCHITECT  ·  AI ENGINEER</text>
 
   <text x="${SAFE}" y="172" font-family="${DISPLAY}" font-weight="700" font-size="40" fill="${C.white}">I design, build, and rescue</text>
   <text x="${SAFE}" y="220" font-family="${DISPLAY}" font-weight="700" font-size="40" fill="${C.white}">Odoo ERPs<tspan fill="${C.accentOnDark}">&#160;— and make them</tspan></text>

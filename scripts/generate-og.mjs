@@ -64,7 +64,7 @@ const defaultCard = `
   ${logoTile(80, 66, 72)}
   <rect x="80" y="180" width="56" height="8" rx="4" fill="#2f7df6"/>
   <text x="78" y="298" font-family="${BRAND}" font-size="80" fill="${C.td}">Dhiren Narola<tspan fill="url(#grad)">.</tspan></text>
-  <text x="80" y="366" font-family="${DISPLAY}" font-weight="700" font-size="34" fill="${C.accentOnDark}">Odoo Architect &amp; AI Automation Engineer</text>
+  <text x="80" y="366" font-family="${DISPLAY}" font-weight="700" font-size="34" fill="${C.accentOnDark}">Odoo Architect &amp; AI Engineer</text>
   <text x="80" y="444" font-family="${BODY}" font-size="26" fill="${C.tdSoft}">Odoo 18 Certified  ·  25 ERP implementations  ·  14 countries</text>
   <text x="80" y="488" font-family="${BODY}" font-size="26" fill="${C.tdSoft}">ERP Implementation  ·  ERP Rescue  ·  AI + Odoo</text>
   ${bottomBand(W, H)}

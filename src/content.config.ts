@@ -19,7 +19,9 @@ const work = defineCollection({
     industry: z.string(),
     country: z.string(),
     companySize: z.string().optional(),
-    odooVersion: z.string(),
+    /** left out for work that is not on Odoo */
+    odooVersion: z.string().optional(),
+    platform: z.string().optional(),
     role: z.string(),
     timeline: z.string().optional(),
     status: z.string(),

@@ -30,7 +30,8 @@ const related = (await getCollection('work'))
 // The big number row only appears when the results are real numbers.
 const numericKpis = d.heroKpis.filter((k) => /^[~+<>]?\d[\d,.]*\s*(%|\+|x)?(\s*→\s*\d+)?$/.test(k.value.trim()));
 const showKpis = numericKpis.length >= 2;
-const platform = d.odooVersion.match(/Odoo\s*\d+/)?.[0] ?? 'Odoo';
+const platform = d.odooVersion?.match(/Odoo\s*\d+/)?.[0] ?? 'Odoo';
+const builtOn = d.odooVersion ?? d.platform;
 
 const quote = d.testimonialName
   ? recommendations.find((r) => r.name === d.testimonialName)
@@ -67,7 +68,7 @@ const jsonLd = [
         <span>{d.industry}</span>
       </nav>
       <div class="cs-meta">
-        <span class="label">{d.industry} · {d.country} · {d.odooVersion}</span>
+        <span class="label">{[d.industry, d.country, builtOn].filter(Boolean).join(' · ')}</span>
         <span class:list={['status', { 'status--progress': !/live/i.test(d.status) }]}><span class="dot" aria-hidden="true"></span>{d.status}</span>
       </div>
       <h1 class="rv-h cs-h1" data-h="2">{d.title}</h1>
@@ -111,7 +112,7 @@ const jsonLd = [
         <div class="cs-author">
           <p>
             <strong>Delivered by Dhiren Narola</strong> — Odoo Architect &amp; AI
-            Automation Engineer. <a href="/about/">About me</a> ·
+            Engineer. <a href="/about/">About me</a> ·
             <a href="/contact/">Discuss a similar project</a>
           </p>
         </div>
@@ -124,7 +125,7 @@ const jsonLd = [
             <div><dt>Client</dt><dd>{d.clientLabel}</dd></div>
             <div><dt>Country</dt><dd>{d.country}</dd></div>
             {d.companySize && <div><dt>Scale</dt><dd>{d.companySize}</dd></div>}
-            <div><dt>Platform</dt><dd>{d.odooVersion}</dd></div>
+            {builtOn && <div><dt>Platform</dt><dd>{builtOn}</dd></div>}
             <div><dt>My role</dt><dd>{d.role}</dd></div>
             {d.timeline && <div><dt>Timeline</dt><dd>{d.timeline}</dd></div>}
           </dl>

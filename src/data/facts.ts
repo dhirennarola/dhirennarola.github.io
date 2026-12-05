@@ -8,9 +8,9 @@ import { getAvailability } from './availability';
 export const site = {
   url: 'https://dhirennarola.com',
   name: 'Dhiren Narola',
-  title: 'Odoo Architect & AI Automation Engineer',
+  title: 'Odoo Architect & AI Engineer',
   tagline:
-    'I design, build, and rescue Odoo ERPs — and make them intelligent with AI-powered automation.',
+    'I build and rescue Odoo ERPs, and the AI and apps that work around them.',
   locale: 'en',
   location: 'Surat, Gujarat, India · Working globally (GCC, Europe, ANZ)',
   gaMeasurementId: 'G-WFFWGQVPX0',
@@ -74,7 +74,7 @@ export const numbers = {
 
 export const career = {
   independent: {
-    role: 'Independent Odoo Architect & AI Automation Engineer',
+    role: 'Independent Odoo Architect & AI Engineer',
     period: '2026 – Present',
     note: 'Direct engagements across the GCC, Europe, and Asia-Pacific.',
   },

@@ -1,6 +1,6 @@
-# Dhiren Narola — Independent Odoo Architect
+# Dhiren Narola — Odoo Architect & AI Engineer
 
-> Dhiren Narola is an independent Odoo ERP architect based in Surat, India, working
+> Dhiren Narola is an independent Odoo ERP architect and AI engineer based in Surat, India, working
 > remotely for companies in Saudi Arabia and the GCC, Europe, the United States,
 > Australia and New Zealand. Odoo 18 certified (functional certification by Odoo S.A.).
 > 25 Odoo implementations live across 14 countries, with no failed go-live. He leads
@@ -27,6 +27,7 @@ Discovery call: https://calendly.com/dhnarola12/30min
 - [ERP Rescue](https://dhirennarola.com/services/erp-rescue/): Recovery of failed or stalled Odoo projects, starting with a written assessment within days and a fixed quote
 - [AI + Odoo](https://dhirennarola.com/services/ai-odoo/): Setting up the AI built into Odoo 19 and 20 (AI agents and skills, Ask AI, AI fields, bill scanning, the Odoo 20 MCP server) with business rules, access control and cost limits, plus custom AI where Odoo stops, such as WhatsApp conversations
 - [Integrations & e-Invoicing](https://dhirennarola.com/services/integrations-einvoicing/): ZATCA Phase 2 (Saudi Arabia), WooCommerce, WhatsApp Business API, payment gateways and legacy bridges
+- [AI engineering](https://dhirennarola.com/ai/): AI agents, web apps and integrations around business systems
 - [Odoo Upgrade Check](https://dhirennarola.com/services/upgrade-readiness/): A one-page upgrade check in two working days for companies on Odoo 17 or older: custom modules that will break, data checks, a rough effort range and the order of work. No call needed
 - [Dedicated Team](https://dhirennarola.com/services/dedicated-team/): A part-time team of Odoo, web, AI and cloud engineers led by Dhiren, for partners, agencies and larger projects
 
@@ -39,6 +40,7 @@ Discovery call: https://calendly.com/dhnarola12/30min
 - [Jewellery retail on Odoo 19, India](https://dhirennarola.com/work/jewellery-sales-tags/): Product tagging and counter sales workflow for Caratiro Jewels
 - [Jewellery jobwork billing, India](https://dhirennarola.com/work/visaman-jobwork-billing/): Packing-list bills with any number of named charges per item, on Odoo 19
 - [FMCG export documents on Odoo 20, Malaysia](https://dhirennarola.com/work/fmcg-export-documents/): Quotation, proforma versions, packing list, commercial invoice and statement in one flow
+- [AI-assisted lead system](https://dhirennarola.com/work/ai-lead-system/): Dhiren’s own product, with AI that treats web text as data, checks quotes and stays within a spending cap
 
 ## Industries
 

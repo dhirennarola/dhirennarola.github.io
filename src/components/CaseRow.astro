@@ -19,7 +19,7 @@ const d = entry.data;
 const href = `/work/${entry.id}/`;
 const Heading = headingLevel;
 // "Odoo" alone says nothing; show the version line only when it is specific.
-const version = /\d/.test(d.odooVersion) ? d.odooVersion : null;
+const version = d.odooVersion && /\d/.test(d.odooVersion) ? d.odooVersion : null;
 const live = /live/i.test(d.status);
 // Qualitative "KPIs" (e.g. "Custom", "Same") read as filler next to real
 // numbers, so the number row only appears when the values are numbers.
