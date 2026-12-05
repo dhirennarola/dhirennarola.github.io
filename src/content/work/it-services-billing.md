@@ -21,6 +21,15 @@ story:
   problem: 'Hour packages in spreadsheets; billing disputes every month-end.'
   impact: '<strong>100% of manual billing eliminated</strong> · 45% fewer client queries.'
 before: ['Hour packages in spreadsheets', 'Manual month-end billing', 'A support email for every status question']
+workflow:
+  title: 'From buying hours to the next renewal'
+  steps:
+    - { who: 'New customer', step: 'Passes sign-up checks and sets up two-factor sign-in', check: 'Fraud checks run during onboarding.' }
+    - { who: 'Customer', step: 'Buys a monthly hour package' }
+    - { who: 'Team', step: 'Logs time on the customer’s tasks' }
+    - { who: 'Odoo', step: 'Draws the hours from the right package and project', detail: 'Every hour used traces back to a timesheet line.' }
+    - { who: 'Customer', step: 'Watches hours and progress in the portal and buys more when needed' }
+    - { who: 'Odoo', step: 'Renews the package when the payment succeeds' }
 modules: ['Subscriptions', 'Project', 'Timesheets', 'Sales', 'Purchase', 'Website']
 integrations: ['Backblaze B2 (documents + automated backups)', 'Odoo.sh deployment']
 tags: ['Billing Automation', 'Customer Portal', 'Subscriptions', 'SaaS']

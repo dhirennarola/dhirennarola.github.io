@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Testimonial from '../../components/Testimonial.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import BeforeAfter from '../../components/BeforeAfter.astro';
+import Workflow from '../../components/Workflow.astro';
 import { getCollection, render } from 'astro:content';
 import { recommendations } from '../../data/facts';
 import { breadcrumbs, articleSchema } from '../../data/schema';
@@ -45,7 +46,7 @@ const jsonLd = [
     headline: d.title,
     description: d.summary,
     path,
-    datePublished: '2026-07-01',
+    datePublished: d.published,
   }),
 ];
 ---
@@ -88,6 +89,16 @@ const jsonLd = [
       <div class="container">
         <h2 id="changed" class="kicker">What changed</h2>
         <BeforeAfter before={d.before} platform={platform} modules={d.modules} integrations={d.integrations} />
+      </div>
+    </section>
+  )}
+
+  {d.workflow && (
+    <section class="section section--tight" aria-labelledby="flow">
+      <div class="container">
+        <p class="kicker">How the work flows</p>
+        <h2 id="flow" class="flow-heading">{d.workflow.title}</h2>
+        <Workflow steps={d.workflow.steps} />
       </div>
     </section>
   )}
@@ -166,6 +177,11 @@ const jsonLd = [
 </Base>
 
 <style>
+  .flow-heading {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--s-6);
+  }
+
   .cs-meta {
     display: flex;
     flex-wrap: wrap;

@@ -21,6 +21,13 @@ story:
   problem: 'Manual dispatching breached SLAs; every interaction needed a call.'
   impact: '<strong>50% of call-center load replaced</strong> · 35% fewer missed visits.'
 before: ['Manual visit scheduling', 'A phone call for every request', 'Attendance in a separate silo']
+workflow:
+  title: 'From a subscription plan to a completed visit'
+  steps:
+    - { who: 'Odoo', step: 'Creates the maintenance visits from each customer’s plan', detail: 'What is due comes from the plan and its cycle, not from a dispatcher.' }
+    - { who: 'Customer', step: 'Gets updates on WhatsApp', check: 'If a WhatsApp message fails, the system sends an SMS.' }
+    - { who: 'Technician', step: 'Carries out the visit', detail: 'Attendance devices feed Odoo, so the office sees the field team live.' }
+    - { who: 'Customer', step: 'Receives the visit report, raises requests and pays on WhatsApp', check: 'When a case needs a person, staff take over with the context.' }
 modules: ['CRM', 'Subscriptions', 'Maintenance', 'Attendance', 'Contacts']
 integrations: ['WhatsApp Business API', 'Messagebird', 'LanaTime attendance devices', 'SMS gateway (fallback)']
 tags: ['Business Automation', 'Subscriptions', 'Field Service', 'WhatsApp']

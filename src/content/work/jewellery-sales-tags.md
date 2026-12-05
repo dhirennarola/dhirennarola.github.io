@@ -21,6 +21,12 @@ story:
   problem: 'Catalogue structure flattened jewellery-specific attributes.'
   impact: 'Attribute-true tagging · faster counter sales · upgrade-safe build.'
 before: ['A standard product catalogue', 'Metal, purity and stones buried in product names']
+workflow:
+  title: 'From a new piece to a counter sale'
+  steps:
+    - { who: 'Catalogue', step: 'Tags each piece by metal, purity, stone and collection' }
+    - { who: 'Sales staff', step: 'Finds pieces by those attributes at the counter' }
+    - { who: 'Sales staff', step: 'Makes the quotation and order for the customer' }
 modules: ['Sales', 'Inventory']
 integrations: []
 tags: ['Retail', 'B2C', 'Custom Module', 'Odoo 19']

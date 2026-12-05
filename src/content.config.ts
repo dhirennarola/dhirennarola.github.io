@@ -44,6 +44,24 @@ const work = defineCollection({
      *  Drawn as the "Before" side of the before/after diagram. Only list
      *  what the case study text itself describes. */
     before: z.array(z.string()).optional(),
+    /** The business flow after go-live: who does what, in order. Only steps
+     *  the case study text describes, never system architecture. */
+    workflow: z
+      .object({
+        title: z.string(),
+        steps: z.array(
+          z.object({
+            who: z.string(),
+            step: z.string(),
+            detail: z.string().optional(),
+            /** what happens when something needs a second look */
+            check: z.string().optional(),
+          })
+        ),
+      })
+      .optional(),
+    /** First publication date; older studies share the site's launch date. */
+    published: z.string().default('2026-07-01'),
     modules: z.array(z.string()),
     integrations: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),

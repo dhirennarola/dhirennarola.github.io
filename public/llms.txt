@@ -38,6 +38,7 @@ Discovery call: https://calendly.com/dhnarola12/30min
 - [IT services billing, United States](https://dhirennarola.com/work/it-services-billing/): Self-allocating hour subscriptions with a customer portal, manual billing removed
 - [Jewellery retail on Odoo 19, India](https://dhirennarola.com/work/jewellery-sales-tags/): Product tagging and counter sales workflow for Caratiro Jewels
 - [Jewellery jobwork billing, India](https://dhirennarola.com/work/visaman-jobwork-billing/): Packing-list bills with any number of named charges per item, on Odoo 19
+- [FMCG export documents on Odoo 20, Malaysia](https://dhirennarola.com/work/fmcg-export-documents/): Quotation, proforma versions, packing list, commercial invoice and statement in one flow
 
 ## Industries
 
