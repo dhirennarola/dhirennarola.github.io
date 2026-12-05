@@ -115,6 +115,40 @@ const pillClass =
     </div>
   </section>
 
+  {(service.ways || service.safeguards) && (
+    <section class="section">
+      <div class="container">
+        {service.ways && (
+          <>
+            <SectionHeader eyebrow="Ways to work" title="Start with me, add people only when needed" />
+            <div class="ways reveal" role="table" aria-label="Ways to work together">
+              <div class="ways-row ways-head" role="row">
+                <span role="columnheader">Option</span>
+                <span role="columnheader">Fits</span>
+                <span role="columnheader">How it is priced</span>
+              </div>
+              {service.ways.map((w) => (
+                <div class="ways-row" role="row">
+                  <strong role="cell">{w.option}</strong>
+                  <span role="cell">{w.fits}</span>
+                  <span role="cell">{w.price}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        {service.safeguards && (
+          <div class="safeguards reveal">
+            <h3>{service.safeguards.title}</h3>
+            <ul class="check-list deliv-list">
+              {service.safeguards.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
   <!-- ===== Deliverables + proof ===== -->
   <section class="section">
     <div class="container deliv-grid">
@@ -177,6 +211,52 @@ const pillClass =
     .svc-proof {
       grid-template-columns: repeat(3, 1fr);
     }
+  }
+
+  .ways {
+    border-top: 1px solid var(--line-strong);
+    max-width: 920px;
+  }
+
+  .ways-row {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-5) 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .ways-row strong {
+    font-size: var(--text-base);
+    color: var(--ink-strong);
+  }
+
+  .ways-head {
+    display: none;
+  }
+
+  @media (min-width: 760px) {
+    .ways-row {
+      grid-template-columns: 1fr 1.6fr 1.2fr;
+      gap: var(--s-5);
+    }
+
+    .ways-head {
+      display: grid;
+      padding-block: var(--s-3);
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+  }
+
+  .safeguards {
+    margin-top: var(--s-7);
+    max-width: 820px;
+  }
+
+  .safeguards h3 {
+    font-size: var(--text-lg);
   }
 
   .prob-title {

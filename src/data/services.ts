@@ -21,6 +21,10 @@ export interface Service {
   faqs: { q: string; a: string }[];
   ctaTitle: string;
   whatsappMsg: string;
+  /** Optional table of ways to work together */
+  ways?: { option: string; fits: string; price: string }[];
+  /** Optional ruled list of promises, shown under the table */
+  safeguards?: { title: string; points: string[] };
 }
 
 export const services: Service[] = [
@@ -327,13 +331,13 @@ export const services: Service[] = [
   {
     slug: 'dedicated-team',
     nav: 'Dedicated Team',
-    name: 'Dedicated Odoo Team',
-    pill: { label: 'For partners & agencies', kind: 'ok' },
-    headline: 'Senior-led Odoo capacity for agencies, partners, and product companies.',
-    lede: 'Overflow delivery, long-term development capacity or a build team for your Odoo-based product. The work is led by an architect who ran a 7-developer team at an Odoo Silver Partner and hired every one of them.',
-    metaTitle: 'Dedicated Odoo Development Team | Dhiren Narola',
+    name: 'Dedicated Odoo & AI Team',
+    pill: { label: 'For partners, agencies and larger projects', kind: 'ok' },
+    headline: 'A senior-led team for projects that need more than one person.',
+    lede: 'I stay your architect and single point of contact. For larger scopes I bring in engineers I have worked with: Odoo developers, and web, AI and cloud engineers. They work part time on your project, at hours we agree in writing before work starts.',
+    metaTitle: 'Dedicated Odoo & AI Team, Senior-Led | Dhiren Narola',
     metaDescription:
-      'Dedicated Odoo development capacity led by an Odoo 18 certified architect, for agencies, Odoo partners and companies that need senior-led offshore delivery.',
+      'A part-time team of Odoo, web, AI and cloud engineers, led by an Odoo 18 certified architect, for Odoo partners, agencies and larger projects.',
     problems: [
       {
         title: 'Overflow work arrives in waves',
@@ -346,20 +350,36 @@ export const services: Service[] = [
     ],
     approach: [
       {
-        title: 'Architect-led delivery',
-        body: 'Every engagement runs under my technical direction: architecture reviews, code review standards and delivery process. It is the same system that cut post-deployment issues ~30% at Synodica.',
+        title: 'Led by me',
+        body: 'I write the plan, review every merge and send a weekly update. You always deal with me.',
       },
       {
-        title: 'Vetted developers, deliberately',
-        body: 'I led talent acquisition for my previous team. I ran the technical interviews and finalized every hire. The same bar applies to anyone who touches your project.',
+        title: 'The right mix for the job',
+        body: 'Odoo modules, a web or mobile front end, AI features, deployment: the team is built from the skills your scope needs, nothing more.',
+      },
+      {
+        title: 'Vetted, deliberately',
+        body: 'I ran the technical interviews and hired every member of a 7-developer team before. The same bar applies here.',
       },
       {
         title: 'Your process or mine',
         body: 'Plug into your sprint cadence, tooling and standards, or adopt my delivery framework as a whole. Either way you get written updates, demo-driven progress and no surprises.',
       },
     ],
+    ways: [
+      { option: 'Me', fits: 'Implementation, rescue, audit, integration, AI on Odoo', price: 'Fixed written proposal' },
+      { option: 'Me and 1 or 2 engineers', fits: 'Several modules, a portal or app, a tight date', price: 'Fixed proposal by milestone' },
+      { option: 'Project team', fits: 'Large programmes, partner overflow, product builds', price: 'Monthly, sized after a scoping call' },
+    ],
+    safeguards: {
+      title: 'How your work stays safe',
+      points: [
+        'Every engineer signs an NDA, and the custom work they do for you is assigned to you, in line with my terms.',
+        'Each engineer gets access only to what the work needs, and it is removed when the work ends.',
+      ],
+    },
     deliverables: [
-      'Dedicated developer(s) under senior architectural direction',
+      'Engineers assigned to your project at agreed weekly hours, under my direction',
       'Code review & quality gate on every merge',
       'Sprint reporting your PM can forward to clients',
       'Flexible scaling on monthly terms, with no long lock-ins',
@@ -375,14 +395,26 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'Is this white-label?',
-        a: 'Yes, if you need it to be. Your clients, your brand and your front line, with my team’s delivery quality behind it. NDAs are standard.',
+        a: 'Yes, if you need it. Your clients, your brand and your front line, with work I have reviewed behind it. NDAs are standard.',
+      },
+      {
+        q: 'Who is on the team?',
+        a: 'Engineers I have worked with, from Odoo and other technologies. I introduce the people who will work on your project on a call, under NDA.',
+      },
+      {
+        q: 'How soon can you start?',
+        a: 'The start date is written in the proposal.',
+      },
+      {
+        q: 'Who owns the code?',
+        a: 'The custom work is yours once it is paid in full. My general tools stay mine.',
       },
       {
         q: 'Minimum commitment?',
         a: 'Monthly, renewable. Long enough to be productive, short enough that the quality has to keep earning the renewal.',
       },
     ],
-    ctaTitle: 'Need senior-led Odoo capacity?',
-    whatsappMsg: "Hi Dhiren, I'm interested in dedicated Odoo team capacity.",
+    ctaTitle: 'Is your project bigger than one person?',
+    whatsappMsg: 'Hi Dhiren, I have a project that may need a team. Can we talk?',
   },
 ];

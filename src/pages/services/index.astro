@@ -4,11 +4,14 @@ import CtaBand from '../../components/CtaBand.astro';
 import { services } from '../../data/services';
 import { engagement } from '../../data/facts';
 import { breadcrumbs } from '../../data/schema';
+
+// the team is written about only on its own page, reached from the footer
+const listed = services.filter((service) => service.slug !== 'dedicated-team');
 ---
 
 <Base
   title="Services — Odoo Implementation, Rescue & AI | Dhiren Narola"
-  description="End-to-end Odoo expertise: implementation & architecture, ERP rescue, AI automation, integrations & ZATCA compliance, Odoo upgrade checks and dedicated dev teams."
+  description="End-to-end Odoo expertise: implementation & architecture, ERP rescue, AI automation, integrations & ZATCA compliance, and Odoo upgrade checks."
   path="/services"
   jsonLd={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])]}
 >
@@ -17,7 +20,7 @@ import { breadcrumbs } from '../../data/schema';
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Services</span>
       </nav>
-      <h1 class="hub-h1">Six ways to work with me, one owner for all of them</h1>
+      <h1 class="hub-h1">Five ways to work with me, one owner for all of them</h1>
       <p class="lede">
         From the first architecture conversation to support after go-live. That
         includes two things many consultants avoid: rescuing failed projects, and
@@ -29,7 +32,7 @@ import { breadcrumbs } from '../../data/schema';
   <section class="section">
     <div class="container">
       <ul class="svc-list">
-        {services.map((service) => (
+        {listed.map((service) => (
           <li>
             <a href={`/services/${service.slug}/`} class="svc-row">
               <span class="svc-name">
