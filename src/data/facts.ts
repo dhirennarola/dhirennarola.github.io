@@ -62,9 +62,9 @@ export const engagement = {
 
 /** Career numbers — resume-consistent, approved 2026-07-07. */
 export const numbers = {
-  implementations: '22',
-  implementationsExact: '22 delivered and live',
-  countries: '13',
+  implementations: '25',
+  implementationsExact: '25 delivered and live',
+  countries: '14',
   yearsOdoo: '5',
   odooVersions: 'Odoo 11 – 20',
   developersLed: '7',
@@ -86,7 +86,7 @@ export const career = {
     descriptor: 'a New Zealand-based telecommunications group',
     location: 'New Zealand',
     summary:
-      'Currently architecting and building an end-to-end Odoo ERP platform for a New Zealand-based telecommunications group — under a long-term build contract.',
+      'Architected, built and took live an end-to-end Odoo ERP platform for a New Zealand-based telecommunications group, and continuing to extend it under a long-term build contract.',
   },
   synodica: {
     company: 'Synodica Solutions Pvt. Ltd.',
@@ -258,6 +258,7 @@ export const countriesServed = [
   'Egypt',
   'Mexico',
   'Laos',
+  'Malaysia',
 ] as const;
 
 /**
@@ -273,6 +274,7 @@ const countryContinent: Record<(typeof countriesServed)[number], string> = {
   Qatar: 'Asia',
   India: 'Asia',
   Laos: 'Asia',
+  Malaysia: 'Asia',
   Netherlands: 'Europe',
   Germany: 'Europe',
   Rwanda: 'Africa',

@@ -3,7 +3,7 @@
 > Dhiren Narola is an independent Odoo ERP architect based in Surat, India, working
 > remotely for companies in Saudi Arabia and the GCC, Europe, the United States,
 > Australia and New Zealand. Odoo 18 certified (functional certification by Odoo S.A.).
-> 22 Odoo implementations live across 13 countries, with no failed go-live. He leads
+> 25 Odoo implementations live across 14 countries, with no failed go-live. He leads
 > each project himself, from the first workshop to go-live, instead of handing it to
 > a junior team. Work: Odoo implementation, rescue of failed or stalled Odoo projects,
 > ZATCA Phase 2 e-invoicing and integrations, AI on Odoo 19 and 20, and senior
@@ -15,7 +15,7 @@ Discovery call: https://calendly.com/dhnarola12/30min
 ## Key facts
 
 - Odoo versions worked on: 11 to 20. Upgrades delivered include 14 to 18, 15 to 18, 15 to 19 and 18 to 19.
-- Countries delivered: Saudi Arabia, UAE, Qatar, Egypt, Rwanda, Netherlands, Germany, United States, Mexico, New Zealand, Australia, Laos, India.
+- Countries delivered: Saudi Arabia, UAE, Qatar, Egypt, Rwanda, Netherlands, Germany, United States, Mexico, New Zealand, Australia, Laos, India, Malaysia.
 - Main Odoo areas: Accounting, Sales, Purchase, Inventory, Manufacturing (MRP), HR and Payroll, Helpdesk, Subscriptions.
 - Published Odoo App Store apps (Odoo 19 and 20): Chatter Panel Control, Chatter Access Control, POS Product Quick Favourites.
 - Previously Development Team Lead at Synodica Solutions (Odoo Silver Partner), leading 7 developers.

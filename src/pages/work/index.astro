@@ -4,6 +4,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import CaseRow from '../../components/CaseRow.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../data/schema';
+import { numbers } from '../../data/facts';
 
 const work = (await getCollection('work')).sort(
   (a, b) => a.data.order - b.data.order
@@ -12,7 +13,7 @@ const work = (await getCollection('work')).sort(
 
 <Base
   title="Work — Odoo ERP Case Studies & Projects | Dhiren Narola"
-  description="Case studies from 22 Odoo implementations across 13 countries: ZATCA-compliant automotive ERP, pharma manufacturing, and WhatsApp automation at scale."
+  description={`Case studies from ${numbers.implementations} Odoo implementations across ${numbers.countries} countries: ZATCA-compliant automotive ERP, pharma manufacturing, and WhatsApp automation at scale.`}
   path="/work"
   jsonLd={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }])]}
 >
@@ -23,7 +24,7 @@ const work = (await getCollection('work')).sort(
       </nav>
       <h1 class="rv-h hub-h1" data-h="2">Selected work, with the numbers left in.</h1>
       <p class="lede rv-h" data-h="3">
-        22 implementations across 13 countries — the ones I can share are
+        {numbers.implementations} implementations across {numbers.countries} countries — the ones I can share are
         published as full case studies, the rest are confidential under NDA. Written for the people who
         sign off on ERP budgets.
       </p>
@@ -39,10 +40,10 @@ const work = (await getCollection('work')).sort(
       <div class="nda">
         <span class="kicker">Not published</span>
         <div>
-          <h2 class="nda-h">The rest of my 22 implementations are under NDA</h2>
+          <h2 class="nda-h">The rest of my {numbers.implementations} implementations are under NDA</h2>
           <p>
             US and European enterprise engagements, Gulf implementations, and the
-            ongoing New Zealand telecom ERP. References available privately on
+            New Zealand telecom ERP. References available privately on
             request.
           </p>
         </div>

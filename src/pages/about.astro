@@ -19,7 +19,7 @@ import { breadcrumbs } from '../data/schema';
 
 <Base
   title="About Dhiren Narola — Odoo Architect & AI Automation Engineer"
-  description="Odoo 18 certified architect: from junior engineer to leading 7 developers at a Silver Partner, now serving clients across 13 countries directly."
+  description={`Odoo 18 certified architect: from junior engineer to leading 7 developers at a Silver Partner, now serving clients across ${numbers.countries} countries directly.`}
   path="/about"
   ogType="profile"
   headerLight
@@ -74,7 +74,7 @@ import { breadcrumbs } from '../data/schema';
           engineering degree, and I have stayed with it since. ERP rewards depth:
           every implementation teaches patterns the next one needs. After
           <strong>{numbers.implementationsExact}</strong> across
-          <strong>13 countries</strong>, very little surprises me.
+          <strong>{numbers.countries} countries</strong>, very little surprises me.
         </p>
         <p>
           I spent nearly five years at <strong>{career.synodica.company}</strong>, an
@@ -88,8 +88,9 @@ import { breadcrumbs } from '../data/schema';
         <p>
           Since mid-2026 I work directly with clients as an independent
           architect. Right now that includes
-          <strong>{career.currentEngagement.descriptor}</strong>, where I am
-          designing and building their ERP from start to finish.
+          <strong>{career.currentEngagement.descriptor}</strong>, where I
+          designed and built their ERP from start to finish. It is now live and
+          still growing.
         </p>
         <p>
           What I really offer is <strong>ownership</strong>: one person who
@@ -113,7 +114,7 @@ import { breadcrumbs } from '../data/schema';
         <div class="tl-item tl-item--now">
           <h3>{career.independent.role}</h3>
           <div class="tl-meta">{career.independent.period} · Remote, global · <span class="tl-current">Current</span></div>
-          <p>{career.independent.note} Currently architecting the ERP platform for {career.currentEngagement.descriptor}.</p>
+          <p>{career.independent.note} Built and took live the ERP platform for {career.currentEngagement.descriptor}.</p>
         </div>
         <div class="tl-item">
           <h3>Development Team Lead, {career.synodica.company} <span class="pill pill--accent tl-pill">{career.synodica.badge}</span></h3>

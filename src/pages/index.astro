@@ -144,7 +144,7 @@ const faqs = [
   },
   {
     q: 'You’re in India — how does remote delivery work across time zones?',
-    a: 'All 22 implementations were delivered remotely across 13 countries — North America, GCC, Europe, Africa, and Asia-Pacific. Structured sprints, proactive written updates, and overlap hours matched to your timezone. I reply within 8 business hours, usually much faster.',
+    a: `All ${numbers.implementations} implementations were delivered remotely across ${numbers.countries} countries — North America, GCC, Europe, Africa, and Asia-Pacific. Structured sprints, proactive written updates, and overlap hours matched to your timezone. I reply within 8 business hours, usually much faster.`,
   },
 ];
 
@@ -158,7 +158,7 @@ const jsonLd = [professionalServiceSchema(), faqSchema(faqs)];
 
 <Base
   title="Dhiren Narola — Odoo Architect & AI Automation Engineer"
-  description="Odoo 18 certified architect with 22 ERP implementations across 13 countries: Odoo implementation, ERP rescue, ZATCA e-invoicing and AI automation."
+  description={`Odoo 18 certified architect with ${numbers.implementations} ERP implementations across ${numbers.countries} countries: Odoo implementation, ERP rescue, ZATCA e-invoicing and AI automation.`}
   path="/"
   jsonLd={jsonLd}
   navDark
@@ -192,7 +192,7 @@ const jsonLd = [professionalServiceSchema(), faqSchema(faqs)];
             </li>
             <li>
               <span class="dot" aria-hidden="true"></span>
-              <span><strong>Now building</strong> an end-to-end Odoo ERP for {career.currentEngagement.descriptor}</span>
+              <span><strong>Now live:</strong> an end-to-end Odoo ERP for {career.currentEngagement.descriptor}</span>
             </li>
           </ul>
         </div>

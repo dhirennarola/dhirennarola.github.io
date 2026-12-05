@@ -1,4 +1,5 @@
 /** Service page content, rendered by /services/[slug].astro */
+import { numbers } from './facts';
 
 export interface Service {
   slug: string;
@@ -32,7 +33,7 @@ export const services: Service[] = [
     lede: 'I architect and deliver complete Odoo implementations: requirements, solution design, custom development, integrations, data migration, training, and a calm go-live. You work with one accountable expert from start to finish.',
     metaTitle: 'Odoo ERP Implementation Services | Dhiren Narola',
     metaDescription:
-      'Full-cycle Odoo ERP implementation by an Odoo 18 certified architect, with 22 implementations across 13 countries. Requirements to go-live, one accountable owner.',
+      `Full-cycle Odoo ERP implementation by an Odoo 18 certified architect, with ${numbers.implementations} implementations across ${numbers.countries} countries. Requirements to go-live, one accountable owner.`,
     problems: [
       {
         title: 'Most ERP projects fail before the first line of code',
@@ -62,7 +63,7 @@ export const services: Service[] = [
       },
       {
         title: 'Go-live treated as routine, because it is',
-        body: 'Parallel runs for critical flows (payroll gets two full cycles), staged data migration, UAT with your real users, and training so your team owns the system. 22 go-lives, zero failures.',
+        body: `Parallel runs for critical flows (payroll gets two full cycles), staged data migration, UAT with your real users, and training so your team owns the system. ${numbers.implementations} go-lives, zero failures.`,
       },
     ],
     deliverables: [
@@ -76,8 +77,8 @@ export const services: Service[] = [
     ],
     proof: {
       stats: [
-        { value: '22', label: 'implementations live' },
-        { value: '13', label: 'countries' },
+        { value: numbers.implementations, label: 'implementations live' },
+        { value: numbers.countries, label: 'countries' },
         { value: '0', label: 'failed go-lives' },
       ],
       caseStudy: { slug: 'ksa-automotive-erp', label: '300+ employee automotive group, KSA' },

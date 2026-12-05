@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
-import { whatsappUrl } from '../../data/facts';
+import { numbers, whatsappUrl } from '../../data/facts';
 import { breadcrumbs, serviceSchema } from '../../data/schema';
 
 const path = '/services/upgrade-readiness';
@@ -95,7 +95,7 @@ const jsonLd = [
         <h2 class="ur-card-title">Who is behind it</h2>
         <p>
           I'm Dhiren Narola, an Odoo architect working on Odoo since 2021, from version 11 to 20.
-          I'm Odoo 18 certified and have taken 22 projects live in 13 countries, with no failed
+          I'm Odoo 18 certified and have taken {numbers.implementations} projects live in {numbers.countries} countries, with no failed
           go-live. Upgrades and rescues of stuck projects are a large part of that work.
         </p>
       </div>
