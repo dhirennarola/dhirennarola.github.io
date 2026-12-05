@@ -91,6 +91,7 @@ export const professionalServiceSchema = () => ({
     'Custom Odoo Development',
     'ZATCA e-Invoicing Compliance',
     'Odoo Integration',
+    'Odoo Upgrade',
     'Dedicated Odoo Teams',
   ],
   founder: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name },

@@ -27,6 +27,7 @@ Discovery call: https://calendly.com/dhnarola12/30min
 - [ERP Rescue](https://dhirennarola.com/services/erp-rescue/): Recovery of failed or stalled Odoo projects, starting with a written assessment within days and a fixed quote
 - [AI + Odoo](https://dhirennarola.com/services/ai-odoo/): Setting up the AI built into Odoo 19 and 20 (AI agents and skills, Ask AI, AI fields, bill scanning, the Odoo 20 MCP server) with business rules, access control and cost limits, plus custom AI where Odoo stops, such as WhatsApp conversations
 - [Integrations & e-Invoicing](https://dhirennarola.com/services/integrations-einvoicing/): ZATCA Phase 2 (Saudi Arabia), WooCommerce, WhatsApp Business API, payment gateways and legacy bridges
+- [Odoo Upgrade Check](https://dhirennarola.com/services/upgrade-readiness/): A one-page upgrade check in two working days for companies on Odoo 17 or older: custom modules that will break, data checks, a rough effort range and the order of work. No call needed
 - [Dedicated Team](https://dhirennarola.com/services/dedicated-team/): Senior-led Odoo delivery capacity for partners, agencies and product companies, under the partner's brand
 
 ## Case Studies
