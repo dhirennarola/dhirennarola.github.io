@@ -21,6 +21,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/thanks') &&
         !page.includes('/privacy') &&
+        !page.includes('/legal/') &&
         !page.includes('/terms/') &&
         !page.includes('/refund-policy/') &&
         !page.includes('/service-delivery/') &&

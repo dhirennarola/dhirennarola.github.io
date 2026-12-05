@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+
+/** The one legal link in the footer opens this list. */
+const pages = [
+  {
+    href: '/terms/',
+    title: 'Terms of service',
+    text: 'The terms for using this site and for hiring me.',
+  },
+  {
+    href: '/refund-policy/',
+    title: 'Refunds and cancellations',
+    text: 'How to cancel paid work and when money is refunded.',
+  },
+  {
+    href: '/service-delivery/',
+    title: 'Service delivery',
+    text: 'How paid work is delivered. It is all online, and nothing is shipped.',
+  },
+  {
+    href: '/privacy/',
+    title: 'Privacy',
+    text: 'How this site handles your data.',
+  },
+];
+---
+
+<Base
+  title="Legal | Dhiren Narola"
+  description="Terms of service, refunds and cancellations, service delivery and privacy."
+  path="/legal"
+  noindex
+  headerLight
+>
+  <section class="subhero">
+    <div class="container container--narrow">
+      <h1>Legal.</h1>
+      <p class="lede">The terms for this site and for my paid work.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="cards">
+        {pages.map((p) => (
+          <a href={p.href} class="card card--hover">
+            <h2>{p.title}</h2>
+            <p class="clamp3 grow">{p.text}</p>
+            <span class="link-arr">Read <span class="arr" aria-hidden="true"><svg class="i-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* card titles sit one level under the page title, but at card size */
+  .card h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.015em;
+  }
+  a.card:hover h2 {
+    color: var(--accent-strong);
+  }
+</style>
