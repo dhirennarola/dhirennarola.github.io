@@ -7,7 +7,7 @@ import { breadcrumbs, serviceSchema } from '../../data/schema';
 const path = '/services/upgrade-readiness';
 const name = 'Odoo Upgrade Check';
 const description =
-  'On Odoo 17 or older? Get a one-page upgrade check by email in two working days: custom modules that will break, data checks, a rough effort range and the order of work. No call needed.';
+  'On Odoo 17 or older? A one-page upgrade check by email in two working days: what will break, data checks, rough effort and order of work. No call needed.';
 
 const supportUrl = 'https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html';
 const upgradeUrl = 'https://www.odoo.com/documentation/20.0/administration/upgrade.html';
@@ -215,6 +215,11 @@ const jsonLd = [
           I'm Odoo 18 certified and have taken {numbers.implementations} projects live in {numbers.countries} countries, with no failed
           go-live. Upgrades and rescues of stuck projects are a large part of that work. You deal
           with me directly.
+        </p>
+        <p>
+          The check is built on my free, open-source upgrade scanner. You can read the code or run
+          it on your own modules:
+          <a href="https://github.com/dhirennarola/odoo-upgrade-scanner?ref=site-upgrade-readiness" target="_blank" rel="noopener">odoo-upgrade-scanner on GitHub</a>.
         </p>
       </div>
     </div>
