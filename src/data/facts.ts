@@ -34,11 +34,11 @@ export const contact = {
 export const whatsappUrl = (msg: string = contact.whatsappMessage) =>
   `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 
-/** Business details shown on the legal pages. Text in [brackets] is still to be filled in. */
+/** Business details shown on the legal pages. Update after the business is registered. */
 export const legal = {
-  businessName: '[Business name]',
-  address: '[Business address]',
-  updated: '4 December 2026',
+  businessName: 'Dhiren Narola',
+  address: 'Surat, Gujarat, India',
+  updated: '5 December 2026',
 } as const;
 
 /** Availability — label and short text come from the date. Rules: ./availability.ts */

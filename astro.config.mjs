@@ -23,6 +23,7 @@ export default defineConfig({
         !page.includes('/privacy') &&
         !page.includes('/terms/') &&
         !page.includes('/refund-policy/') &&
+        !page.includes('/service-delivery/') &&
         !page.includes('/book/'),
       // No lastmod. It used to be stamped with the build time, which told
       // crawlers all 24 pages changed on every deploy — even a CSS tweak.

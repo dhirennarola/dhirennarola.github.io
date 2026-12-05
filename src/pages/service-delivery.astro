@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, legal } from '../data/facts';
+---
+
+<Base
+  title="Service Delivery and Shipping | Dhiren Narola"
+  description="How paid services are delivered. Everything is delivered online and nothing is shipped."
+  path="/service-delivery"
+  noindex
+  headerLight
+>
+  <section class="subhero">
+    <div class="container container--narrow">
+      <h1>Service delivery.</h1>
+      <div class="prose">
+        <p>
+          {legal.businessName} sells services, not physical goods. Nothing is
+          shipped and there are no shipping charges.
+        </p>
+        <p>Last updated: {legal.updated}</p>
+
+        <h2>How services are delivered</h2>
+        <p>
+          Everything is delivered online: remote working sessions, software
+          installed on your systems or hosting, code, documents and training.
+        </p>
+
+        <h2>When work is delivered</h2>
+        <p>
+          Your written proposal sets out the start date, stages and delivery
+          dates. Work starts after you accept the proposal and make any first
+          payment it asks for. Dates can move if scope changes, or if access,
+          data or decisions arrive later than planned. I tell you in writing
+          when that happens.
+        </p>
+
+        <h2>Where I work</h2>
+        <p>
+          I am based in {legal.address}, and work with clients in India and
+          abroad.
+        </p>
+
+        <h2>If something has not arrived</h2>
+        <p>
+          Email <!--email_off--><a href={`mailto:${contact.email}`}>{contact.email}</a><!--/email_off-->
+          with your invoice number and I will sort it out.
+        </p>
+
+        <h2>Related pages</h2>
+        <p>
+          <a href="/terms/">Terms of service</a> ·
+          <a href="/refund-policy/">Refunds and cancellations</a> ·
+          <a href="/privacy/">Privacy</a> ·
+          <a href="/contact/">Contact</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

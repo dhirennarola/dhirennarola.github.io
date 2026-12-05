@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { contact, legal } from '../data/facts';
 
-/** Refund terms. Text in [brackets] is still to be filled in. */
+/** Refund terms, in days. */
 const terms = {
-  noticeDays: '[number]',
-  issueDays: '[number]',
-  refundDays: '[number]',
+  refundWindow: 3,
+  issueDays: 14,
+  refundDays: 7,
 };
 ---
 
@@ -29,35 +29,38 @@ const terms = {
         </p>
         <p>Last updated: {legal.updated}</p>
 
-        <h2>How to cancel</h2>
+        <h2>When you get a refund</h2>
         <p>
-          Email <!--email_off--><a href={`mailto:${contact.email}`}>{contact.email}</a><!--/email_off-->
-          with your name, company and invoice number. The cancellation counts
-          from the day I receive it.
+          You get a full refund of a payment if you ask within
+          {' '}{terms.refundWindow} days of making it and I have not started the
+          work it pays for. After {terms.refundWindow} days, or once that work
+          has started, the payment is not refunded.
         </p>
 
-        <h2>Before work starts</h2>
-        <p>If you cancel before I start, I refund what you paid in full.</p>
-
-        <h2>After work has started</h2>
+        <h2>How to cancel or ask for a refund</h2>
         <p>
-          You can cancel with {terms.noticeDays} days’ written notice. You pay
-          for the work done up to the end of the notice period, and I refund any
-          advance that is left over. Milestones you have already accepted are
-          not refunded.
+          Email <!--email_off--><a href={`mailto:${contact.email}`}>{contact.email}</a><!--/email_off-->
+          with your name, company and invoice number. Your request counts from
+          the day I receive it.
+        </p>
+
+        <h2>Cancelling a project</h2>
+        <p>
+          You can cancel a project at any time by email. I stop the work and
+          hand over what you have paid for. Payments that are outside the refund
+          rule above are not returned.
         </p>
 
         <h2>Monthly retainers and dedicated team</h2>
         <p>
-          You can stop with {terms.noticeDays} days’ written notice. The notice
-          period is billed. Any amount paid for time after it is refunded.
+          The same refund rule applies to each payment. You can stop future
+          periods at any time by email.
         </p>
 
         <h2>If something is not right</h2>
         <p>
           Tell me within {terms.issueDays} days of delivery if the work does not
-          match the proposal. I will fix it at no extra charge. If I cannot, I
-          refund the fee for the part that does not match.
+          match the proposal, and I will fix it at no extra charge.
         </p>
 
         <h2>If I cancel</h2>
@@ -83,6 +86,7 @@ const terms = {
         <h2>Related pages</h2>
         <p>
           <a href="/terms/">Terms of service</a> ·
+          <a href="/service-delivery/">Service delivery</a> ·
           <a href="/privacy/">Privacy</a> ·
           <a href="/contact/">Contact</a>
         </p>
