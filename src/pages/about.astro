@@ -12,6 +12,7 @@ import {
   education,
   recommendations,
   odooStoreApps,
+  odooAreas,
   contact,
 } from '../data/facts';
 import { breadcrumbs } from '../data/schema';
@@ -98,6 +99,23 @@ import { breadcrumbs } from '../data/schema';
           the code, and answers for the result. That is why none of my
           {numbers.implementations} implementations has failed at go-live.
         </p>
+      </div>
+
+      <div class="areas" id="odoo-apps">
+        <SectionHeader
+          eyebrow="Odoo apps"
+          title="Where most of my Odoo work has been"
+          desc="Standard Odoo first. Custom code only where the law or the way you work needs it."
+        />
+        <div class="cards cards--3" data-stagger>
+          {odooAreas.map((a) => (
+            <div class="card">
+              <span class="pill self-start">{a.label}</span>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -270,6 +288,11 @@ import { breadcrumbs } from '../data/schema';
   .story-copy {
     max-width: 70ch;
     color: var(--ink-soft);
+  }
+
+  .areas {
+    margin-top: var(--sec-m);
+    scroll-margin-top: var(--nav-h);
   }
 
   /* timeline */

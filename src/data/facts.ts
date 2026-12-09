@@ -132,6 +132,25 @@ export const career = {
   },
 } as const;
 
+/** The standard Odoo apps most of the work has been in. Shown on /about. */
+export const odooAreas = [
+  {
+    label: 'Money',
+    title: 'Accounting',
+    text: 'Books for several companies and branches, ZATCA Phase 2 e-invoicing, and moving accounts across from Tally.',
+  },
+  {
+    label: 'People',
+    title: 'Payroll and HR',
+    text: 'Salary rules, attendance, shifts, leave, expenses and employee self-service, including Saudi payroll with GOSI and end of service.',
+  },
+  {
+    label: 'Operations',
+    title: 'Sales, stock and manufacturing',
+    text: 'Quotes and orders, purchasing, warehouses, production and quality, all feeding the same books.',
+  },
+] as const;
+
 export const certifications = [
   {
     name: 'Odoo 18 Functional Certification',
