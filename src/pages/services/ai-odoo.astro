@@ -87,45 +87,45 @@ const jsonLd = [
           <tbody>
           <tr>
             <th scope="row">AI agents</th>
-            <td>Chat agents with instructions, sources and topics. Without topics they can answer but not change data.</td>
-            <td>Agents can create and update records, ask permission with buttons and run inside automated actions. Topics are now called skills.</td>
-            <td>I write the skills as code that enforces your business rules, and set who may use which agent.</td>
+            <td data-label="Odoo 19">Chat agents with instructions, sources and topics. Without topics they can answer but not change data.</td>
+            <td data-label="Odoo 20">Agents can create and update records, ask permission with buttons and run inside automated actions. Topics are now called skills.</td>
+            <td data-label="What I add">I write the skills as code that enforces your business rules, and set who may use which agent.</td>
           </tr>
           <tr>
             <th scope="row">Ask AI and search</th>
-            <td>Ask questions, open views, summarise chatter and search in plain language.</td>
-            <td>Same, plus voice dictation to agents.</td>
-            <td>Default prompts per app, and training so your team actually uses it.</td>
+            <td data-label="Odoo 19">Ask questions, open views, summarise chatter and search in plain language.</td>
+            <td data-label="Odoo 20">Same, plus voice dictation to agents.</td>
+            <td data-label="What I add">Default prompts per app, and training so your team actually uses it.</td>
           </tr>
           <tr>
             <th scope="row">AI fields</th>
-            <td>AI fills text, number, date, tag and other fields from a prompt.</td>
-            <td>Available as before.</td>
-            <td>Pick the few fields worth paying for, and keep prompts short and testable.</td>
+            <td data-label="Odoo 19">AI fills text, number, date, tag and other fields from a prompt.</td>
+            <td data-label="Odoo 20">Available as before.</td>
+            <td data-label="What I add">Pick the few fields worth paying for, and keep prompts short and testable.</td>
           </tr>
           <tr>
             <th scope="row">Bill scanning (OCR)</th>
-            <td>Reads vendor bills, refunds and bank statements. Can auto-post after three clean bills from a vendor.</td>
-            <td>Adds bill line prediction.</td>
-            <td>Approval limits, and country rules such as ZATCA that scanning alone does not cover.</td>
+            <td data-label="Odoo 19">Reads vendor bills, refunds and bank statements. Can auto-post after three clean bills from a vendor.</td>
+            <td data-label="Odoo 20">Adds bill line prediction.</td>
+            <td data-label="What I add">Approval limits, and country rules such as ZATCA that scanning alone does not cover.</td>
           </tr>
           <tr>
             <th scope="row">Website live chat</th>
-            <td>An AI agent answers on your website and creates a lead when it cannot help.</td>
-            <td>Adds record preview cards in chat.</td>
-            <td>WhatsApp is not covered by native AI. I build WhatsApp conversations that read and write Odoo.</td>
+            <td data-label="Odoo 19">An AI agent answers on your website and creates a lead when it cannot help.</td>
+            <td data-label="Odoo 20">Adds record preview cards in chat.</td>
+            <td data-label="What I add">WhatsApp is not covered by native AI. I build WhatsApp conversations that read and write Odoo.</td>
           </tr>
           <tr>
             <th scope="row">MCP server</th>
-            <td>Not included.</td>
-            <td>Connects Claude, ChatGPT and other assistants to Odoo. Five read-only tools are on by default; tools that write must be switched on one by one.</td>
-            <td>Which tools to expose, sign-in and client approval rules, and access rights under the new Odoo 20 model.</td>
+            <td data-label="Odoo 19">Not included.</td>
+            <td data-label="Odoo 20">Connects Claude, ChatGPT and other assistants to Odoo. Five read-only tools are on by default; tools that write must be switched on one by one.</td>
+            <td data-label="What I add">Which tools to expose, sign-in and client approval rules, and access rights under the new Odoo 20 model.</td>
           </tr>
           <tr>
             <th scope="row">Cost</th>
-            <td>Your own OpenAI or Gemini key on Odoo.sh and on-premise.</td>
-            <td>Every AI feature uses Odoo credits.</td>
-            <td>A budget per use case, monitoring, and switching off what does not pay back.</td>
+            <td data-label="Odoo 19">Your own OpenAI or Gemini key on Odoo.sh and on-premise.</td>
+            <td data-label="Odoo 20">Every AI feature uses Odoo credits.</td>
+            <td data-label="What I add">A budget per use case, monitoring, and switching off what does not pay back.</td>
           </tr>
           </tbody>
         </table>
@@ -287,7 +287,7 @@ const jsonLd = [
     max-width: 16ch;
   }
 
-  /* Native vs custom table: scrolls inside its own box on phones */
+  /* Native vs custom table: stacks into labelled rows on phones */
   .native-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -358,7 +358,8 @@ const jsonLd = [
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: min(400px, 88vw);
+    width: 100%;
+    max-width: 400px;
   }
 
   .stack-layer {
@@ -483,7 +484,8 @@ const jsonLd = [
   .map-row {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
     border-bottom: 1px solid var(--line);
     padding: 0.6rem 0;
     font-size: var(--text-sm);
@@ -491,6 +493,11 @@ const jsonLd = [
 
   .map-row span {
     color: var(--ink);
+  }
+
+  /* on the narrowest screens the rating drops to its own line */
+  .map-row b {
+    margin-left: auto;
   }
 
   .map-row.dim {
@@ -510,5 +517,50 @@ const jsonLd = [
   .roi-not {
     color: var(--ink-soft);
     font-weight: 700;
+  }
+
+  @media (max-width: 860px) {
+    .native {
+      min-width: 0;
+    }
+
+    .native,
+    .native tbody,
+    .native tr,
+    .native tbody th,
+    .native td {
+      display: block;
+      width: auto;
+    }
+
+    .native thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .native tr {
+      padding-block: var(--s-4);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .native tbody th,
+    .native td {
+      padding: 0.3rem 0;
+      border: 0;
+    }
+
+    .native td::before {
+      content: attr(data-label);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-2xs);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-faint);
+    }
   }
 </style>

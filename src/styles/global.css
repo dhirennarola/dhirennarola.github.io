@@ -294,6 +294,11 @@ hr {
   gap: var(--s-3);
 }
 
+/* the flex gap already spaces a card's parts: no second margin on top of it */
+.cards > .card > :is(h3, h4, p, ul) {
+  margin-bottom: 0;
+}
+
 .cards > .card .grow {
   flex-grow: 1;
 }
@@ -1045,6 +1050,10 @@ a.card:hover h3 {
   }
 }
 
+.cta-panel-grid > * {
+  min-width: 0;
+}
+
 .cta-panel h2 {
   color: var(--ink-strong);
 }
@@ -1143,15 +1152,6 @@ a.card:hover h3 {
   border-top: 1px solid var(--rule-ink);
 }
 
-/* Wide tables scroll inside their own box, never the page */
-@media (max-width: 760px) {
-  .prose table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-}
 
 .prose th {
   text-align: left;
@@ -1174,6 +1174,51 @@ a.card:hover h3 {
 
 .prose td strong {
   color: var(--ink-strong);
+}
+
+/* Phones: each table row becomes a small block, every value with its heading.
+   Nothing is cut off and nothing scrolls sideways. */
+@media (max-width: 760px) {
+  .prose table,
+  .prose tbody,
+  .prose tr,
+  .prose td {
+    display: block;
+  }
+
+  .prose thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .prose tr {
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .prose td {
+    padding: 0.25rem 0;
+    border: 0;
+  }
+
+  .prose td:first-child {
+    font-weight: 620;
+    color: var(--ink-strong);
+  }
+
+  .prose td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
 }
 
 /* "spreadsheet-driven" should not split at the hyphen inside a narrow cell */
@@ -1277,6 +1322,7 @@ a.card:hover h3 {
 
 .arch-node small {
   display: block;
+  font-size: var(--text-2xs);
   font-weight: 400;
   color: var(--ink-faint);
   margin-top: 2px;
@@ -1457,6 +1503,32 @@ a.card:hover h3 {
 
 .on-dark .check-list li {
   color: var(--td-soft);
+}
+
+/* ---- Very narrow screens (folding phones closed, 280px) ---- */
+@media (max-width: 359px) {
+  .btn {
+    height: auto;
+    min-height: 44px;
+    padding-block: 0.6rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .cta-panel {
+    padding-inline: 1rem;
+  }
+
+  .stat-label,
+  .stat-lbl {
+    font-size: var(--text-2xs);
+    overflow-wrap: anywhere;
+  }
+
+  .ledger > *,
+  .proofbar > * {
+    padding-right: var(--s-2);
+  }
 }
 
 /* ---- Reduced motion: the few transitions left switch off ---- */

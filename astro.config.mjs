@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import tableLabels from './src/plugins/table-labels.mjs';
 
 // Canonical host. Until DNS for dhirennarola.com is active, GitHub Pages
 // serves the same build at dhirennarola.github.io/portfolio and 301s over
@@ -9,6 +10,7 @@ export default defineConfig({
   // Pages are served as folders (/work/), so every link and canonical ends in a slash.
   // 'always' makes the dev server 404 on slash-less links, so a new one gets caught early.
   trailingSlash: 'always',
+  markdown: { rehypePlugins: [tableLabels] },
   // Dev-only: expose on LAN + allow ngrok tunnels for mobile-device testing
   server: { host: true },
   vite: {
