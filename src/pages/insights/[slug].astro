@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getCollection, render } from 'astro:content';
 import { breadcrumbs, articleSchema } from '../../data/schema';
-import { site } from '../../data/facts';
+import { site, numbers } from '../../data/facts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('insights');
@@ -71,8 +71,8 @@ const jsonLd = [
 
       <div class="author-box">
         <p>
-          <strong>{site.name}</strong> — {site.title}. Odoo 18 certified, 22
-          implementations across 13 countries.
+          <strong>{site.name}</strong> — {site.title}. Odoo 18 certified, {numbers.implementations}
+          implementations across {numbers.countries} countries.
           <a href="/about/">More about me</a>
         </p>
       </div>

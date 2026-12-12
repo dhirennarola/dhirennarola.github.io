@@ -9,9 +9,9 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="ft-top">
       <div class="ft-brand">
-        <a href="/" class="ft-logo" aria-label="Dhiren Narola — home"><Brand /></a>
+        <a href="/" class="ft-logo" aria-label="Dhiren Narola — home"><Brand gradientId="brandDotGradFooter" /></a>
         <p>
-          Independent Odoo architect. Odoo&nbsp;18 certified,
+          Independent Odoo architect and AI engineer. Odoo&nbsp;18 certified,
           {numbers.implementations}&nbsp;implementations live in
           {numbers.countries}&nbsp;countries.
         </p>
@@ -21,6 +21,7 @@ const year = new Date().getFullYear();
         <h2>Explore</h2>
         <a href="/about/">About</a>
         <a href="/work/">Work</a>
+        <a href="/ai/">AI engineering</a>
         <a href="/industries/">Industries</a>
         <a href="/insights/">Insights</a>
         <a href="/contact/">Contact</a>
@@ -33,7 +34,7 @@ const year = new Date().getFullYear();
         <a href="/services/ai-odoo/">AI + Odoo</a>
         <a href="/services/integrations-einvoicing/">Integrations &amp; e&#8209;Invoicing</a>
         <a href="/services/dedicated-team/">Dedicated Team</a>
-        <a href="/services/upgrade-readiness/">Upgrade Readiness Check</a>
+        <a href="/services/upgrade-readiness/">Odoo Upgrade Check</a>
       </nav>
 
       <nav class="ft-col" aria-label="Connect">
@@ -58,7 +59,7 @@ const year = new Date().getFullYear();
           {availability.short}
         </span>
       )}
-      <span class="ft-meta"><a href="/privacy/">Privacy</a></span>
+      <span class="ft-meta"><a href="/legal/">Legal</a></span>
     </div>
   </div>
 </footer>
@@ -143,7 +144,20 @@ const year = new Date().getFullYear();
     font-weight: 600;
   }
 
+  .ft-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+
+  /* keep the link clear of the floating WhatsApp button, phones included */
+  .ft-meta {
+    margin-right: 3.5rem;
+  }
+
   .ft-meta a {
+    display: inline-block;
+    padding: 0.4rem 0;
     color: var(--td-faint);
   }
 

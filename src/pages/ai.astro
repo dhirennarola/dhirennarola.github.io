@@ -1,0 +1,390 @@
+---
+/** AI engineering: the work around business systems. */
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { contact, numbers, continentCount, odooStoreApps } from '../data/facts';
+import { breadcrumbs, faqSchema } from '../data/schema';
+
+const path = '/ai';
+const arrow = `<svg class="i-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+
+const builds = [
+  {
+    label: 'AI automation and agents',
+    body: 'Software that reads documents, answers questions and prepares work, with access rules and cost limits, and a person deciding what matters.',
+    href: '/services/ai-odoo/',
+    link: 'AI in Odoo',
+  },
+  {
+    label: 'Apps and integrations',
+    body: 'Portals, dashboards and bridges around the systems you already run, with proper permissions and a clean deploy. Built to be handed over.',
+    href: '/work/',
+    link: 'See the work',
+  },
+  {
+    label: 'ERP underneath',
+    body: 'Odoo implementation and rescue, ZATCA e-invoicing, WhatsApp, payment and legacy-system bridges. It is why I understand how a business really runs.',
+    href: '/services/',
+    link: 'Odoo & ERP services',
+  },
+];
+
+const work = [
+  {
+    tag: 'Case study · my own product',
+    title: 'A lead system with AI that reads the web but never takes orders from it',
+    stack: 'Python · FastAPI · SQLite · HTMX · optional AI with a monthly cost cap',
+    href: '/work/ai-lead-system/',
+    link: 'Read the case study',
+  },
+  {
+    tag: 'Open source',
+    title: 'A scanner that shows what will break before an Odoo upgrade',
+    stack: 'Python · reads the code without running your modules',
+    href: 'https://github.com/dhirennarola/odoo-upgrade-scanner',
+    link: 'Code on GitHub',
+  },
+  {
+    tag: 'Odoo App Store',
+    title: 'Published apps that other Odoo users can install',
+    stack: odooStoreApps.map((a) => a.name).join(' · '),
+    href: contact.odooApps,
+    link: 'See the apps',
+  },
+];
+
+const safety = [
+  'A person decides before anything important is saved or sent.',
+  'The AI gets only the access the task needs.',
+  'Text from emails and web pages is treated as data, never as instructions.',
+  'Paid AI use has a cost limit and a log.',
+];
+
+const steps = [
+  { title: 'Talk', body: '30 minutes, free. You tell me the problem. I ask about the business first, then the technology.' },
+  { title: 'Pilot', body: 'One small piece, fixed price, working in your real setting. You see it work before you commit to more.' },
+  { title: 'Build in short steps', body: 'Working demos, written updates you never have to chase, and tests with the changes.' },
+  { title: 'Hand over', body: 'Code in your own accounts, notes and a walkthrough for your team.' },
+];
+
+const faqs = [
+  {
+    q: 'Do you only work with Odoo?',
+    a: 'No. Odoo is my specialty, and I also build the apps, integrations and AI features around it or beside it. My strongest tools are Python and PostgreSQL.',
+  },
+  {
+    q: 'Do you write code with AI?',
+    a: 'Yes. I build with AI coding tools, and I review and test what ships.',
+  },
+  {
+    q: 'Who owns the code?',
+    a: 'The custom work is yours once it is paid in full. My general tools stay mine.',
+  },
+  {
+    q: 'You are in India. How does remote work run?',
+    a: `All ${numbers.implementations} ERP go-lives are across ${numbers.countries} countries, and I work remotely with clients in the Gulf, Europe, Asia-Pacific and the United States.`,
+  },
+];
+---
+
+<Base
+  title="AI Engineering for Business Software | Dhiren Narola"
+  description={`AI agents, apps and integrations around business systems, from an Odoo architect with ${numbers.implementations} ERP implementations in ${numbers.countries} countries.`}
+  path={path}
+  jsonLd={[faqSchema(faqs), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'AI engineering', path }])]}
+  navDark
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero hero--brand on-dark fs-hero">
+    <div class="container">
+      <span class="kicker">Odoo Architect &amp; AI Engineer</span>
+      <h1>AI and apps that work around your business systems<span class="brand-dot">.</span></h1>
+      <p class="hero-lede">
+        I’m Dhiren Narola. I build AI features, apps and integrations that fit the
+        system your business already runs on. {numbers.implementations} ERP
+        implementations in {numbers.countries} countries mean I understand how the
+        business works, not only the code.
+      </p>
+      <div class="hero-ctas">
+        <a href="/contact/" class="btn btn--primary btn--lg">Book a 30-minute call <span class="arr" aria-hidden="true" set:html={arrow} /></a>
+        <a href="#work" class="btn btn--outline btn--lg">See what I built</a>
+      </div>
+      <ul class="fs-facts">
+        <li><span class="mono">Stack</span> Python · PostgreSQL · FastAPI · Odoo</li>
+        <li><span class="mono">AI</span> Claude, OpenAI, Gemini or a local model</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PROOF ============ -->
+  <section class="section section--s">
+    <div class="container">
+      <dl class="ledger">
+        <div><dt class="stat-lbl">ERP go-lives, all live</dt><dd class="stat-num">{numbers.implementations}</dd></div>
+        <div><dt class="stat-lbl">Countries, {continentCount} continents</dt><dd class="stat-num">{numbers.countries}</dd></div>
+        <div><dt class="stat-lbl">Failed go-lives</dt><dd class="stat-num">{numbers.failedGoLives}</dd></div>
+        <div><dt class="stat-lbl">Developers led</dt><dd class="stat-num">{numbers.developersLed}</dd></div>
+      </dl>
+      <p class="fs-note">Odoo 18 certified · {odooStoreApps.length} apps on the Odoo App Store · open-source tools on <a href={contact.github}>GitHub</a></p>
+    </div>
+  </section>
+
+  <!-- ============ WHAT I BUILD ============ -->
+  <section class="section section--subtle">
+    <div class="container">
+      <SectionHeader
+        eyebrow="What I build"
+        title="Three kinds of work, one person responsible"
+        desc="Most projects mix all three: an AI step, a screen people use, and the business system underneath."
+      />
+      <div class="cards cards--3 after-label fs-builds">
+        {builds.map((b) => (
+          <div class="card">
+            <h3>{b.label}</h3>
+            <p class="grow">{b.body}</p>
+            <a href={b.href} class="fs-link">{b.link} <span class="arr" aria-hidden="true" set:html={arrow} /></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="section" id="work">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Selected work"
+        title="Work you can read and check"
+        desc="One case study, one open-source tool and the apps I publish."
+      />
+      <ol class="fs-rows after-label">
+        {work.map((w) => (
+          <li>
+            <span class="mono fs-tag">{w.tag}</span>
+            <div>
+              <h3>{w.title}</h3>
+              <p class="fs-stack">{w.stack}</p>
+              <a href={w.href} class="fs-link">{w.link} <span class="arr" aria-hidden="true" set:html={arrow} /></a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="after-label fs-more"><a href="/work/">All case studies <span class="arr" aria-hidden="true" set:html={arrow} /></a></p>
+    </div>
+  </section>
+
+  <!-- ============ SAFE AI (navy band) ============ -->
+  <section class="section section--dark on-dark">
+    <div class="container">
+      <SectionHeader
+        eyebrow="How I keep AI safe"
+        title="AI that prepares the work, and a person who decides"
+        desc="Four rules I design client AI work around."
+      />
+      <ol class="fs-safety after-label">
+        {safety.map((s) => <li>{s}</li>)}
+      </ol>
+      <p class="after-label fs-limit">Honest limit: I build AI applications and integrations. I do not train models or claim data-science work.</p>
+    </div>
+  </section>
+
+  <!-- ============ HOW I WORK ============ -->
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="How I work" title="Small first step, then short steps you can see" />
+      <ol class="fs-steps after-label">
+        {steps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--subtle">
+    <div class="container">
+      <SectionHeader eyebrow="Questions" title="What people ask before the first call" />
+      <div class="after-label"><Faq items={faqs} /></div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Tell me what you want to build or fix."
+    desc={`Three sentences are enough: what the business does, where it hurts, and what you want to happen next. I reply within ${contact.responseTime}.`}
+    whatsappMsg="Hi Dhiren, I'd like to talk about a software or AI project."
+  />
+</Base>
+
+<style>
+  .fs-hero h1 {
+    max-width: 18ch;
+    margin-top: var(--s-3);
+  }
+
+  .fs-hero .hero-lede {
+    max-width: 62ch;
+  }
+
+  .fs-facts {
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: var(--s-4) 0 0;
+    border-top: 1px solid var(--navy-line);
+    display: grid;
+    gap: var(--s-3);
+    max-width: 46rem;
+    font-size: var(--text-sm);
+  }
+
+  .fs-facts li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--s-3);
+    margin: 0;
+    color: var(--td-soft);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .fs-facts .mono {
+    color: var(--accent-ondark);
+    padding-top: 2px;
+  }
+
+  .fs-note {
+    margin-top: var(--s-4);
+    color: var(--ink-faint);
+    font-size: var(--text-sm);
+  }
+
+  .fs-builds h3 {
+    font-size: var(--text-lg, 1.25rem);
+  }
+
+  .fs-link {
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .fs-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fs-rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: var(--s-4);
+    padding: var(--s-5) 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+
+  .fs-rows li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fs-tag {
+    color: var(--accent-strong);
+    padding-top: 4px;
+  }
+
+  .fs-rows h3 {
+    margin: 0;
+    font-size: var(--text-lg, 1.25rem);
+  }
+
+  .fs-stack {
+    margin: var(--s-2) 0 0;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .fs-more {
+    margin-top: var(--s-5);
+    font-weight: 600;
+  }
+
+  .fs-safety {
+    margin: 0;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: var(--s-3);
+    max-width: 52rem;
+  }
+
+  .fs-safety li {
+    margin: 0;
+    padding-left: var(--s-2);
+  }
+
+  .fs-limit {
+    margin-top: var(--s-5);
+    font-size: var(--text-sm);
+    color: var(--td-soft);
+  }
+
+  .fs-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-5);
+    counter-reset: step;
+  }
+
+  .fs-steps li {
+    margin: 0;
+    padding-top: var(--s-4);
+    border-top: 2px solid var(--rule-ink);
+    counter-increment: step;
+  }
+
+  .fs-steps li::before {
+    content: '0' counter(step);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--accent-strong);
+  }
+
+  .fs-steps h3 {
+    margin: var(--s-2) 0 var(--s-2);
+    font-size: var(--text-lg, 1.25rem);
+  }
+
+  .fs-steps p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 900px) {
+    .fs-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .fs-rows li,
+    .fs-facts li {
+      grid-template-columns: 1fr;
+      gap: var(--s-1, 0.25rem);
+    }
+
+    .fs-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

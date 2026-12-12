@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import tableLabels from './src/plugins/table-labels.mjs';
 
 // Canonical host. Until DNS for dhirennarola.com is active, GitHub Pages
 // serves the same build at dhirennarola.github.io/portfolio and 301s over
@@ -9,6 +10,7 @@ export default defineConfig({
   // Pages are served as folders (/work/), so every link and canonical ends in a slash.
   // 'always' makes the dev server 404 on slash-less links, so a new one gets caught early.
   trailingSlash: 'always',
+  markdown: { rehypePlugins: [tableLabels] },
   // Dev-only: expose on LAN + allow ngrok tunnels for mobile-device testing
   server: { host: true },
   vite: {
@@ -19,7 +21,13 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.includes('/thanks') && !page.includes('/privacy') && !page.includes('/book/'),
+        !page.includes('/thanks') &&
+        !page.includes('/privacy') &&
+        !page.includes('/legal/') &&
+        !page.includes('/terms/') &&
+        !page.includes('/refund-policy/') &&
+        !page.includes('/service-delivery/') &&
+        !page.includes('/book/'),
       // No lastmod. It used to be stamped with the build time, which told
       // crawlers all 24 pages changed on every deploy — even a CSS tweak.
       // Google explicitly distrusts (and then ignores) lastmod that behaves

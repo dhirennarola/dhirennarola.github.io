@@ -59,7 +59,7 @@
       "id": "554",
       "name": "New Zealand",
       "region": "Asia-Pacific",
-      "note": "Telecom ERP, in progress"
+      "note": "Telecom ERP, live"
     },
     {
       "id": "036",
@@ -72,6 +72,12 @@
       "name": "Laos",
       "region": "Asia-Pacific",
       "note": "Odoo project delivery"
+    },
+    {
+      "id": "458",
+      "name": "Malaysia",
+      "region": "Asia-Pacific",
+      "note": "Trading and export ERP on Odoo 20"
     },
     {
       "id": "356",

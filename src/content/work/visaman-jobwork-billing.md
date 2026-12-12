@@ -21,6 +21,14 @@ story:
   problem: 'Jobwork bills on a fixed-column sheet: three charges per item, totals counted by hand.'
   impact: '<strong>Any number of named charges per item</strong> · IGI totals as a report · clear metal &amp; stone ownership.'
 before: ['A fixed-column billing sheet', 'Totals counted by hand', 'Metal balances typed in by hand']
+workflow:
+  title: 'From a job to the printed bill'
+  steps:
+    - { who: 'Billing', step: 'Adds one line for each piece on the packing list', detail: 'Item number, design, metal and purity, and weights.' }
+    - { who: 'Billing', step: 'Marks who supplied the metal, diamonds and stones', check: 'If the customer supplied it, the amount is zero and the weight is still recorded.' }
+    - { who: 'Billing', step: 'Adds as many named charges as the piece needs', detail: 'Each charge has a basis that decides how it is calculated.' }
+    - { who: 'Accounts', step: 'Types the carried metal balances and closing amount', check: 'Odoo flags any gap against the bill total and never overwrites the figure.' }
+    - { who: 'Customer', step: 'Receives a printed bill in the layout they already know' }
 modules: ['Custom Module']
 integrations: []
 tags: ['Jewellery', 'B2B', 'Jobwork Billing', 'Custom Module']

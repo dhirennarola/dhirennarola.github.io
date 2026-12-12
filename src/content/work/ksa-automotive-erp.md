@@ -22,6 +22,14 @@ story:
   problem: 'Spreadsheets everywhere, manual Saudi payroll, hard ZATCA deadline.'
   impact: '<strong>60% less manual work</strong> · 1,500+ e-invoices/mo · ~40% faster service.'
 before: ['Disconnected spreadsheets', 'A legacy accounting tool', 'Manual Saudi payroll', 'Paper job cards']
+workflow:
+  title: 'From a service request to a cleared invoice'
+  steps:
+    - { who: 'Customer', step: 'Opens a service request on WhatsApp', detail: 'The customer can follow it in the same chat.' }
+    - { who: 'Service desk', step: 'Tracks the request and its job card', detail: 'Job-card status updates go to the customer automatically.' }
+    - { who: 'Branch', step: 'Does the work and issues the invoice', detail: 'Online parts orders flow in from the web store without re-typing.' }
+    - { who: 'Odoo', step: 'Signs the e-invoice and clears it with ZATCA in the background', check: 'If clearance fails, it is retried and flagged clearly. The sale is not blocked.' }
+    - { who: 'Head office', step: 'Sees consolidated figures across companies and branches', detail: 'Each branch manager sees their own numbers.' }
 modules:
   [
     'Accounting',

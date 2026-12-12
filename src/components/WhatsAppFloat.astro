@@ -36,6 +36,16 @@ import { whatsappUrl } from '../data/facts';
     transition: border-color var(--t-fast) ease, color var(--t-fast) ease;
   }
 
+  /* smaller and nearer the corner on phones, so it covers less text */
+  @media (max-width: 600px) {
+    .wa-float {
+      right: 0.75rem;
+      bottom: 0.75rem;
+      width: 44px;
+      height: 44px;
+    }
+  }
+
   .wa-float:hover {
     border-color: #1c9d4c;
     color: #15833e;

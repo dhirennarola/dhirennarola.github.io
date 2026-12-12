@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Testimonial from '../../components/Testimonial.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import BeforeAfter from '../../components/BeforeAfter.astro';
+import Workflow from '../../components/Workflow.astro';
 import { getCollection, render } from 'astro:content';
 import { recommendations } from '../../data/facts';
 import { breadcrumbs, articleSchema } from '../../data/schema';
@@ -29,7 +30,8 @@ const related = (await getCollection('work'))
 // The big number row only appears when the results are real numbers.
 const numericKpis = d.heroKpis.filter((k) => /^[~+<>]?\d[\d,.]*\s*(%|\+|x)?(\s*→\s*\d+)?$/.test(k.value.trim()));
 const showKpis = numericKpis.length >= 2;
-const platform = d.odooVersion.match(/Odoo\s*\d+/)?.[0] ?? 'Odoo';
+const platform = d.odooVersion?.match(/Odoo\s*\d+/)?.[0] ?? 'Odoo';
+const builtOn = d.odooVersion ?? d.platform;
 
 const quote = d.testimonialName
   ? recommendations.find((r) => r.name === d.testimonialName)
@@ -45,7 +47,7 @@ const jsonLd = [
     headline: d.title,
     description: d.summary,
     path,
-    datePublished: '2026-07-01',
+    datePublished: d.published,
   }),
 ];
 ---
@@ -66,7 +68,7 @@ const jsonLd = [
         <span>{d.industry}</span>
       </nav>
       <div class="cs-meta">
-        <span class="label">{d.industry} · {d.country} · {d.odooVersion}</span>
+        <span class="label">{[d.industry, d.country, builtOn].filter(Boolean).join(' · ')}</span>
         <span class:list={['status', { 'status--progress': !/live/i.test(d.status) }]}><span class="dot" aria-hidden="true"></span>{d.status}</span>
       </div>
       <h1 class="rv-h cs-h1" data-h="2">{d.title}</h1>
@@ -92,6 +94,16 @@ const jsonLd = [
     </section>
   )}
 
+  {d.workflow && (
+    <section class="section section--tight" aria-labelledby="flow">
+      <div class="container">
+        <p class="kicker">How the work flows</p>
+        <h2 id="flow" class="flow-heading">{d.workflow.title}</h2>
+        <Workflow steps={d.workflow.steps} />
+      </div>
+    </section>
+  )}
+
   <section class="section section--tight">
     <div class="container cs-layout">
       <article class="prose">
@@ -100,7 +112,7 @@ const jsonLd = [
         <div class="cs-author">
           <p>
             <strong>Delivered by Dhiren Narola</strong> — Odoo Architect &amp; AI
-            Automation Engineer. <a href="/about/">About me</a> ·
+            Engineer. <a href="/about/">About me</a> ·
             <a href="/contact/">Discuss a similar project</a>
           </p>
         </div>
@@ -113,7 +125,7 @@ const jsonLd = [
             <div><dt>Client</dt><dd>{d.clientLabel}</dd></div>
             <div><dt>Country</dt><dd>{d.country}</dd></div>
             {d.companySize && <div><dt>Scale</dt><dd>{d.companySize}</dd></div>}
-            <div><dt>Platform</dt><dd>{d.odooVersion}</dd></div>
+            {builtOn && <div><dt>Platform</dt><dd>{builtOn}</dd></div>}
             <div><dt>My role</dt><dd>{d.role}</dd></div>
             {d.timeline && <div><dt>Timeline</dt><dd>{d.timeline}</dd></div>}
           </dl>
@@ -166,6 +178,11 @@ const jsonLd = [
 </Base>
 
 <style>
+  .flow-heading {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--s-6);
+  }
+
   .cs-meta {
     display: flex;
     flex-wrap: wrap;

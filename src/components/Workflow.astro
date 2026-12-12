@@ -1,0 +1,134 @@
+---
+/**
+ * Business workflow for a case study: who does what, in order. Only steps
+ * the case study text itself describes; never system architecture.
+ */
+interface Props {
+  steps: { who: string; step: string; detail?: string; check?: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="flow">
+  {steps.map((s, i) => (
+    <li class="flow-step">
+      <span class="flow-no" aria-hidden="true">{i + 1}</span>
+      <span class="flow-who label">{s.who}</span>
+      <div class="flow-box">
+        <p class="flow-title">{s.step}</p>
+        {s.detail && <p class="flow-detail">{s.detail}</p>}
+        {s.check && <p class="flow-check">{s.check}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 920px;
+  }
+
+  .flow-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-areas:
+      'no who'
+      '.  box';
+    column-gap: var(--s-4);
+    row-gap: var(--s-2);
+    align-content: start;
+    margin: 0;
+    padding-bottom: var(--s-5);
+  }
+
+  /* the line that joins one step to the next */
+  .flow-step::before {
+    content: '';
+    position: absolute;
+    left: calc(1rem - 1px);
+    top: 2rem;
+    bottom: 0;
+    width: 2px;
+    background: var(--line-strong);
+  }
+
+  .flow-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .flow-step:last-child::before {
+    display: none;
+  }
+
+  .flow-no {
+    grid-area: no;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .flow-who {
+    grid-area: who;
+    align-self: center;
+    margin: 0;
+  }
+
+  .flow-box {
+    grid-area: box;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--s-4) var(--s-5);
+  }
+
+  .flow-box p {
+    margin: 0;
+  }
+
+  .flow-title {
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .flow-detail,
+  .flow-check {
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .flow-detail {
+    margin-top: var(--s-2) !important;
+  }
+
+  .flow-check {
+    margin-top: var(--s-3) !important;
+    border-left: 2px solid var(--accent);
+    padding-left: var(--s-3);
+    color: var(--ink);
+  }
+
+  @media (min-width: 760px) {
+    .flow-step {
+      grid-template-columns: 2rem 9rem minmax(0, 1fr);
+      grid-template-areas: 'no who box';
+      row-gap: 0;
+    }
+
+    .flow-who {
+      align-self: start;
+      padding-top: 0.45rem;
+    }
+  }
+</style>

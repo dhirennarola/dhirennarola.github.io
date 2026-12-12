@@ -22,6 +22,15 @@ story:
   problem: 'Production, accounting &amp; quality in three disagreeing systems.'
   impact: '<strong>50% fewer tracking errors</strong> · 3→1 systems · per-process costing.'
 before: ['A separate production system', 'Tally for accounting', 'Quality records on paper']
+workflow:
+  title: 'From raw material to tax invoice'
+  steps:
+    - { who: 'Purchase and stores', step: 'Receives raw material and stores it by location capacity' }
+    - { who: 'Shop floor', step: 'Produces in batches, splitting work orders where needed', detail: 'Sample runs for quality and research have their own flow.' }
+    - { who: 'Quality', step: 'Checks at each production stage', check: 'Every result is recorded against the batch.' }
+    - { who: 'Stores', step: 'Puts finished goods away across five or more warehouses' }
+    - { who: 'Sales', step: 'Quotation, then proforma, sales order and tax invoice' }
+    - { who: 'Management', step: 'Reads cost per employee, process and department' }
 modules:
   [
     'Manufacturing (MRP)',

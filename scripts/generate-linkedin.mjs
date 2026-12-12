@@ -39,8 +39,8 @@ const SAFE = 440;
  *  out of context, a big "0" reads as an empty stat before it reads as a
  *  perfect record. It stays on the site, where the label has room to explain. */
 const STATS = [
-  ['22', 'ERPs live'],
-  ['13', 'Countries'],
+  ['25', 'ERPs live'],
+  ['14', 'Countries'],
   ['5', 'Continents'],
 ];
 
@@ -56,7 +56,7 @@ const conceptA = `
 
   ${logoTile(SAFE, 58, 50)}
   <text x="${SAFE - 2}" y="188" font-family="${BRAND}" font-size="66" fill="${C.td}">Dhiren Narola<tspan fill="url(#grad)">.</tspan></text>
-  <text x="${SAFE}" y="240" font-family="${DISPLAY}" font-weight="700" font-size="27" fill="${C.accentOnDark}">Odoo Architect &amp; AI Automation Engineer</text>
+  <text x="${SAFE}" y="240" font-family="${DISPLAY}" font-weight="700" font-size="27" fill="${C.accentOnDark}">Odoo Architect &amp; AI Engineer</text>
 
   <rect x="${SAFE}" y="266" width="48" height="4" rx="2" fill="url(#grad)"/>
 
@@ -110,7 +110,7 @@ const conceptB = `
   <rect width="${W}" height="${H}" fill="url(#glowB)"/>
   <rect x="0" y="0" width="10" height="${H}" fill="url(#grad)"/>
 
-  <text x="${SAFE + 2}" y="104" font-family="${BODY}" font-weight="600" font-size="18" fill="${C.teal}" letter-spacing="2.8">ODOO ARCHITECT  ·  AI AUTOMATION ENGINEER</text>
+  <text x="${SAFE + 2}" y="104" font-family="${BODY}" font-weight="600" font-size="18" fill="${C.teal}" letter-spacing="2.8">ODOO ARCHITECT  ·  AI ENGINEER</text>
 
   <text x="${SAFE}" y="172" font-family="${DISPLAY}" font-weight="700" font-size="40" fill="${C.white}">I design, build, and rescue</text>
   <text x="${SAFE}" y="220" font-family="${DISPLAY}" font-weight="700" font-size="40" fill="${C.white}">Odoo ERPs<tspan fill="${C.accentOnDark}">&#160;— and make them</tspan></text>
@@ -119,7 +119,7 @@ const conceptB = `
   <rect x="${SAFE}" y="298" width="620" height="1" fill="${C.navyLine}"/>
 
   <text x="${SAFE + 2}" y="346" font-family="${BRAND}" font-size="32" fill="${C.td}">Dhiren Narola<tspan fill="url(#grad)">.</tspan></text>
-  <text x="${SAFE + 290}" y="346" font-family="${BODY}" font-size="19" fill="${C.tdFaint}">Odoo 18 Certified  ·  22 ERPs live in 13 countries  ·  dhirennarola.com</text>
+  <text x="${SAFE + 290}" y="346" font-family="${BODY}" font-size="19" fill="${C.tdFaint}">Odoo 18 Certified  ·  25 ERPs live in 14 countries  ·  dhirennarola.com</text>
 
   ${LAYERS.map(([title, detail], i) => {
     const y = 96 + i * 78;

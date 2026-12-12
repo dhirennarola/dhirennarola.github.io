@@ -8,9 +8,9 @@ import { getAvailability } from './availability';
 export const site = {
   url: 'https://dhirennarola.com',
   name: 'Dhiren Narola',
-  title: 'Odoo Architect & AI Automation Engineer',
+  title: 'Odoo Architect & AI Engineer',
   tagline:
-    'I design, build, and rescue Odoo ERPs — and make them intelligent with AI-powered automation.',
+    'I build and rescue Odoo ERPs, and the AI and apps that work around them.',
   locale: 'en',
   location: 'Surat, Gujarat, India · Working globally (GCC, Europe, ANZ)',
   gaMeasurementId: 'G-WFFWGQVPX0',
@@ -34,6 +34,13 @@ export const contact = {
 export const whatsappUrl = (msg: string = contact.whatsappMessage) =>
   `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 
+/** Business details shown on the legal pages. Update after the business is registered. */
+export const legal = {
+  businessName: 'Dhiren Narola',
+  address: 'Surat, Gujarat, India',
+  updated: '5 December 2026',
+} as const;
+
 /** Availability — label and short text come from the date. Rules: ./availability.ts */
 export const availability = {
   active: true,
@@ -42,7 +49,7 @@ export const availability = {
 
 /** Engagement / pricing signal (approved: replaces the old "$200" line). */
 export const engagement = {
-  models: ['Project-based', 'Monthly retainer', 'Dedicated team', 'Advisory'],
+  models: ['Project-based', 'Monthly retainer', 'Advisory'],
   note: 'Typical engagements start at $2,000 USD. Full implementations are quoted per scope — you get a written, fixed proposal before any work begins.',
   budgetTiers: [
     'Under $2,000',
@@ -55,9 +62,9 @@ export const engagement = {
 
 /** Career numbers — resume-consistent, approved 2026-07-07. */
 export const numbers = {
-  implementations: '22',
-  implementationsExact: '22 delivered and live',
-  countries: '13',
+  implementations: '25',
+  implementationsExact: '25 delivered and live',
+  countries: '14',
   yearsOdoo: '5',
   odooVersions: 'Odoo 11 – 20',
   developersLed: '7',
@@ -67,7 +74,7 @@ export const numbers = {
 
 export const career = {
   independent: {
-    role: 'Independent Odoo Architect & AI Automation Engineer',
+    role: 'Independent Odoo Architect & AI Engineer',
     period: '2026 – Present',
     note: 'Direct engagements across the GCC, Europe, and Asia-Pacific.',
   },
@@ -79,7 +86,7 @@ export const career = {
     descriptor: 'a New Zealand-based telecommunications group',
     location: 'New Zealand',
     summary:
-      'Currently architecting and building an end-to-end Odoo ERP platform for a New Zealand-based telecommunications group — under a long-term build contract.',
+      'Architected, built and took live an end-to-end Odoo ERP platform for a New Zealand-based telecommunications group, and continuing to extend it under a long-term build contract.',
   },
   synodica: {
     company: 'Synodica Solutions Pvt. Ltd.',
@@ -124,6 +131,25 @@ export const career = {
     ],
   },
 } as const;
+
+/** The standard Odoo apps most of the work has been in. Shown on /about. */
+export const odooAreas = [
+  {
+    label: 'Money',
+    title: 'Accounting',
+    text: 'Books for several companies and branches, ZATCA Phase 2 e-invoicing, and moving accounts across from Tally.',
+  },
+  {
+    label: 'People',
+    title: 'Payroll and HR',
+    text: 'Salary rules, attendance, shifts, leave, expenses and employee self-service, including Saudi payroll with GOSI and end of service.',
+  },
+  {
+    label: 'Operations',
+    title: 'Sales, stock and manufacturing',
+    text: 'Quotes and orders, purchasing, warehouses, production and quality, all feeding the same books.',
+  },
+] as const;
 
 export const certifications = [
   {
@@ -251,6 +277,7 @@ export const countriesServed = [
   'Egypt',
   'Mexico',
   'Laos',
+  'Malaysia',
 ] as const;
 
 /**
@@ -266,6 +293,7 @@ const countryContinent: Record<(typeof countriesServed)[number], string> = {
   Qatar: 'Asia',
   India: 'Asia',
   Laos: 'Asia',
+  Malaysia: 'Asia',
   Netherlands: 'Europe',
   Germany: 'Europe',
   Rwanda: 'Africa',
