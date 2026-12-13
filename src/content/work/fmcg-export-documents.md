@@ -1,24 +1,24 @@
 ---
-title: 'Export paperwork in one flow: Odoo 20 for an FMCG exporter'
-metaTitle: 'FMCG Export Documents on Odoo 20 — Case Study'
-metaDescription: 'A live Odoo 20 system for a Malaysian FMCG exporter: quotation, proforma versions, packing list, commercial invoice and statement in one flow.'
+title: 'A full ERP for an FMCG exporter: Odoo 20 with compliance built in'
+metaTitle: 'FMCG Export ERP on Odoo 20 — Case Study'
+metaDescription: 'A live Odoo 20 ERP for a Malaysian FMCG exporter: sales, purchase, stock and accounting, with legal, documentation and accounting compliance.'
 clientLabel: 'FMCG trading & export company'
 industry: 'Trading & Export'
 country: 'Malaysia'
 odooVersion: 'Odoo 20'
 role: 'Solution Architect & Developer'
 status: 'Live in production'
-summary: 'A live Odoo 20 system for a Malaysian company that buys consumer goods locally and exports them. Every export document, from the first quotation to the customer statement, now comes out of one flow, in the company’s own layout.'
+summary: 'A full Odoo 20 ERP for a Malaysian company that buys consumer goods locally and exports them. Sales, purchase, stock and accounting run in one live system, with the company’s accounting, legal and documentation compliance built in.'
 featured: false
 order: 7
 published: '2026-12-06'
 heroKpis:
-  - { value: 'One layout', label: 'for every export document' }
+  - { value: 'One ERP', label: 'for sales, purchase, stock and accounts' }
   - { value: 'Every version', label: 'of a proforma kept', basis: 'saved as its own PDF' }
   - { value: 'Odoo 20', label: 'Community edition' }
 story:
-  problem: 'Each shipment needs a chain of matching documents, in two currencies.'
-  impact: '<strong>Quotation to statement in one flow</strong> · proforma versions kept · export details carried to the invoice.'
+  problem: 'An export business has to keep its books, legal papers and shipping documents right, in two currencies.'
+  impact: '<strong>Quotation to accounts in one ERP</strong> · compliance built in · proforma versions kept.'
 workflow:
   title: 'From quotation to statement'
   steps:
@@ -38,10 +38,11 @@ tags: ['Export', 'FMCG', 'Odoo 20', 'Documents']
 
 ## Executive summary
 
-A company in Malaysia buys consumer goods from local suppliers in ringgit and exports them, mostly priced in US dollars. Its business runs on paperwork: each order moves through a quotation, one or more proforma invoices, a packing list, a commercial invoice and a statement. I designed and built the system on **Odoo 20 Community**, shaped around the company's own documents. It is now live.
+A company in Malaysia buys consumer goods from local suppliers in ringgit and exports them, mostly priced in US dollars. I built them a full ERP on **Odoo 20 Community**, covering sales, purchase, stock and accounting, together with their accounting, legal and documentation compliance. Each order moves through a quotation, one or more proforma invoices, a packing list, a commercial invoice and a statement, and the system is shaped around the company's own documents. It is now live.
 
 ## What the business needed
 
+- **Compliance.** The accounts, legal papers and trade documents have to meet the requirements the company works under.
 - **A matching chain of documents.** The same products, quantities and terms have to read the same on every paper that goes to a buyer.
 - **Proformas that change.** A proforma is often revised before it is accepted, and earlier versions must still be available.
 - **Advance and balance.** Part is paid in advance and the rest against the Bill of Lading, so both need to be clear on the invoice.
