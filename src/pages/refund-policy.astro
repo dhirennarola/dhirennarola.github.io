@@ -5,8 +5,9 @@ import { contact, legal } from '../data/facts';
 /** Refund terms, in days. */
 const terms = {
   refundWindow: 3,
-  issueDays: 14,
+  issueDays: 7,
   refundDays: 7,
+  updated: '13 December 2026',
 };
 ---
 
@@ -27,7 +28,7 @@ const terms = {
           that document wins. The free discovery call costs nothing, and you can
           cancel or move it at any time using the link in your booking email.
         </p>
-        <p>Last updated: {legal.updated}</p>
+        <p>Last updated: {terms.updated}</p>
 
         <h2>When you get a refund</h2>
         <p>
