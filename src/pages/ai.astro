@@ -1,5 +1,7 @@
 ---
 /** AI engineering: the work around business systems. */
+import { Picture } from 'astro:assets';
+import replyShot from '../assets/reply-assist-draft.jpg';
 import Base from '../layouts/Base.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -38,6 +40,24 @@ const work = [
     stack: 'Python · FastAPI · SQLite · HTMX · optional AI with a monthly cost cap',
     href: '/work/ai-lead-system/',
     link: 'Read the case study',
+  },
+  {
+    tag: 'Open source',
+    title: 'DocInbox: business documents turned into clean data',
+    stack: 'Python · email, PDF text, CSV, XLSX and UBL XML · AI is off until you turn it on',
+    limit: 'Measured on its own test files: rules alone read 85% of fields on structured documents and only 23% on messy free text. In the published run, adding a free local model took the messy set to 85%. A person still checks the result.',
+    href: 'https://github.com/dhirennarola/docinbox',
+    link: 'Code on GitHub',
+  },
+  {
+    tag: 'Open source · Odoo 19',
+    title: 'Reply Assist: a drafted answer to “where is my order?”',
+    stack: 'Order, delivery and invoice facts · Claude or a local model, or no AI at all · a person presses Send',
+    limit: 'Sentences with a number that is not in the facts are removed. That does not catch every wrong word, so the draft has to be read.',
+    shot: replyShot,
+    shotAlt: 'A drafted customer reply in Spanish on an Odoo sales order, shown for a person to check and send. Demo data.',
+    href: 'https://github.com/dhirennarola/reply-assist',
+    link: 'Code on GitHub',
   },
   {
     tag: 'Open source',
@@ -157,7 +177,7 @@ const faqs = [
       <SectionHeader
         eyebrow="Selected work"
         title="Work you can read and check"
-        desc="One case study, one open-source tool and the apps I publish."
+        desc="My own tools and apps, not client projects: what each does and where it stops."
       />
       <ol class="fs-rows after-label">
         {work.map((w) => (
@@ -166,6 +186,13 @@ const faqs = [
             <div>
               <h3>{w.title}</h3>
               <p class="fs-stack">{w.stack}</p>
+              {w.limit && <p class="fs-stack">{w.limit}</p>}
+              {w.shot && (
+                <figure class="fs-shot">
+                  <Picture src={w.shot} formats={['avif', 'webp']} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 640px" alt={w.shotAlt} loading="lazy" />
+                  <figcaption>Demo data, written by a local model.</figcaption>
+                </figure>
+              )}
               <a href={w.href} class="fs-link">{w.link} <span class="arr" aria-hidden="true" set:html={arrow} /></a>
             </div>
           </li>
@@ -309,6 +336,24 @@ const faqs = [
     margin: var(--s-2) 0 0;
     color: var(--ink-soft);
     font-size: var(--text-sm);
+  }
+
+  .fs-shot {
+    margin: var(--s-3) 0;
+    max-width: 40rem;
+  }
+
+  .fs-shot :global(img) {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .fs-shot figcaption {
+    margin-top: var(--s-2);
+    color: var(--ink-faint);
+    font-size: var(--text-xs);
   }
 
   .fs-more {
