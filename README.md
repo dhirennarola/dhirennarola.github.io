@@ -1,6 +1,6 @@
 # dhirennarola.com
 
-Personal consulting site of **Dhiren Narola — Odoo Architect & AI Automation Engineer**.
+Personal consulting site of **Dhiren Narola — Odoo Architect & AI Engineer**.
 Built with [Astro](https://astro.build) as a fully static site; deployed to GitHub Pages by GitHub Actions on every push.
 
 ## Stack
