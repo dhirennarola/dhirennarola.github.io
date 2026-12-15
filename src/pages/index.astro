@@ -18,6 +18,7 @@ import {
 import delivery from '../data/delivery.json';
 import { faqSchema, professionalServiceSchema } from '../data/schema';
 import { getCollection } from 'astro:content';
+import { getWork } from '../data/work';
 
 const arrow = `<svg class="i-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 
@@ -26,8 +27,34 @@ const insights = (await getCollection('insights'))
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
   .slice(0, 3);
 
-const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const work = (await getWork()).sort((a, b) => a.data.order - b.data.order);
 const featuredWork = work.slice(0, 3);
+const telecomStudy = work.find((w) => w.id === 'telecom-group-erp');
+
+/* My own AI tools. Shown as proof, never as client work. */
+const aiProof = [
+  {
+    tag: 'My own product',
+    title: 'Lead system',
+    body: 'Scores leads with plain rules. The optional AI treats web text as data, checks what it quotes and stops at a monthly spending limit.',
+    href: '/work/ai-lead-system/',
+    link: 'Read the case study',
+  },
+  {
+    tag: 'Open source',
+    title: 'DocInbox',
+    body: 'Reads orders, invoices and dispatch notes into clean data, with a confidence and a reason on every field. AI stays off until you turn it on.',
+    href: '/ai/#work',
+    link: 'What it does and its limits',
+  },
+  {
+    tag: 'Open source',
+    title: 'Reply Assist for Odoo',
+    body: 'Drafts the answer to “where is my order?” from the order, delivery and invoice. A person reads it and presses Send.',
+    href: '/ai/#work',
+    link: 'See a real screen',
+  },
+];
 
 /* One row per buying situation. The visitor finds their own problem in the
    first column, so nobody has to read the whole page to find the right service. */
@@ -62,8 +89,8 @@ const paths = [
   },
   {
     situation: 'Your team still retypes documents and answers the same questions.',
-    service: 'AI + Odoo',
-    what: 'Document-to-record automation, WhatsApp self-service and agents that prepare work for a person to approve.',
+    service: 'AI for your business system',
+    what: 'On Odoo or beside another system: documents into records, WhatsApp self-service and agents that prepare work for a person to approve.',
     first: 'Find the two or three tasks worth automating.',
     href: '/services/ai-odoo/',
   },
@@ -93,6 +120,11 @@ const industryRows = [
     name: 'IT services, SaaS & telecom',
     hurts: ['Hour packages tracked in spreadsheets', 'Clients emailing for every status update', 'Billing that eats into billable time'],
     proof: { label: 'IT services billing, US', href: '/work/it-services-billing/' },
+  },
+  {
+    name: 'Trading & export',
+    hurts: ['Proformas revised again and again, old versions lost', 'Buying in one currency and selling in another', 'Shipping and legal papers kept outside the books'],
+    proof: { label: 'FMCG exporter on Odoo 20, Malaysia', href: '/work/fmcg-export-documents/' },
   },
   {
     name: 'Retail & jewellery',
@@ -128,7 +160,7 @@ const steps = [
 const faqs = [
   {
     q: 'Do you handle the full implementation yourself?',
-    a: 'Yes — one accountable lead from requirements to go-live. I architect the solution, build or direct the custom development, run data migration and UAT, and train your team. One person owns it from start to finish.',
+    a: 'Yes — you work with me from requirements to go-live. I architect the solution, build the custom development, run data migration and UAT, and train your team. One person owns it from start to finish.',
   },
   {
     q: 'We already have a failed or stalled Odoo project. Can it be saved?',
@@ -140,7 +172,7 @@ const faqs = [
   },
   {
     q: 'Where does AI fit into an Odoo project?',
-    a: 'Where it pays for itself: WhatsApp self-service flows, document-to-record automation, and workflow agents that prepare repetitive work for human approval. I also use AI-driven development workflows internally, which measurably raised my team’s delivery productivity by ~30%. I’ll tell you honestly where AI is not worth your money — see <a href="/services/ai-odoo/">AI + Odoo</a>.',
+    a: 'Where it pays for itself: WhatsApp self-service flows, document-to-record automation, and workflow agents that prepare repetitive work for human approval. I also build with AI-driven development workflows, which raised delivery productivity by ~30% in my last development lead role. I’ll tell you honestly where AI is not worth your money — see <a href="/services/ai-odoo/">AI + Odoo</a>.',
   },
   {
     q: 'You’re in India — how does remote delivery work across time zones?',
@@ -168,12 +200,14 @@ const jsonLd = [professionalServiceSchema(), faqSchema(faqs)];
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
+          <span class="kicker">Odoo Architect &amp; AI Engineer</span>
           <h1>I lead Odoo projects myself, from the first workshop to go-live<span class="brand-dot">.</span></h1>
           <p class="hero-lede">
-            I’m Dhiren Narola, an independent Odoo architect. Companies in the
-            Gulf, Europe, the US and Australia bring me in to implement Odoo,
-            rescue projects that have stalled, and add AI where it saves real
-            hours. You deal with me throughout, not with a junior team.
+            I’m Dhiren Narola, an independent Odoo architect and AI engineer.
+            Companies in the Gulf, Europe, the US and Australia bring me in to
+            implement Odoo and rescue projects that have stalled. I also build AI
+            that reads documents, drafts replies and prepares work for a person to
+            approve, on Odoo or beside it. You work with me directly.
           </p>
           <div class="hero-ctas">
             <a href="/contact/" class="btn btn--primary btn--lg">
@@ -192,7 +226,10 @@ const jsonLd = [professionalServiceSchema(), faqSchema(faqs)];
             </li>
             <li>
               <span class="dot" aria-hidden="true"></span>
-              <span><strong>Now live:</strong> an end-to-end Odoo ERP for {career.currentEngagement.descriptor}</span>
+              <span>
+                <strong>Now live:</strong> an end-to-end Odoo ERP for {career.currentEngagement.descriptor}
+                {telecomStudy && <>· <a href={`/work/${telecomStudy.id}/`}>Read the case study</a></>}
+              </span>
             </li>
           </ul>
         </div>
@@ -270,6 +307,28 @@ const jsonLd = [professionalServiceSchema(), faqSchema(faqs)];
         {featuredWork.map((w, i) => <CaseRow entry={w} index={i} />)}
       </ol>
       <p class="more after-label"><a href="/work/" class="link-arr">All {work.length} case studies <span class="arr" aria-hidden="true" set:html={arrow} /></a></p>
+    </div>
+  </section>
+
+  <!-- ============ AI ============ -->
+  <section class="section section--l" id="ai">
+    <div class="container">
+      <SectionHeader
+        eyebrow="AI engineering"
+        title="AI that works with your system"
+        desc="Three tools I built myself, not client projects. Each one prepares the work and a person decides."
+      />
+      <div class="cards cards--3 after-label">
+        {aiProof.map((a) => (
+          <div class="card">
+            <span class="label">{a.tag}</span>
+            <h3>{a.title}</h3>
+            <p class="grow">{a.body}</p>
+            <a href={a.href} class="link-arr">{a.link} <span class="arr" aria-hidden="true" set:html={arrow} /></a>
+          </div>
+        ))}
+      </div>
+      <p class="more after-label"><a href="/ai/" class="link-arr">All my AI engineering work <span class="arr" aria-hidden="true" set:html={arrow} /></a></p>
     </div>
   </section>
 

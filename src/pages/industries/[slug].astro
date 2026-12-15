@@ -5,7 +5,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import Faq from '../../components/Faq.astro';
 import { industries } from '../../data/industries';
 import { breadcrumbs, faqSchema, serviceSchema } from '../../data/schema';
-import { getCollection } from 'astro:content';
+import { getWork } from '../../data/work';
 
 export async function getStaticPaths() {
   return industries.map((industry) => ({
@@ -18,7 +18,7 @@ const { industry } = Astro.props;
 const path = `/industries/${industry.slug}`;
 
 const caseStudy = industry.caseStudySlug
-  ? (await getCollection('work')).find((w) => w.id === industry.caseStudySlug)
+  ? (await getWork()).find((w) => w.id === industry.caseStudySlug)
   : undefined;
 
 const others = industries.filter((i) => i.slug !== industry.slug);

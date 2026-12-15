@@ -4,12 +4,13 @@ import Testimonial from '../../components/Testimonial.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import BeforeAfter from '../../components/BeforeAfter.astro';
 import Workflow from '../../components/Workflow.astro';
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import { recommendations } from '../../data/facts';
 import { breadcrumbs, articleSchema } from '../../data/schema';
+import { getWork } from '../../data/work';
 
 export async function getStaticPaths() {
-  const work = await getCollection('work');
+  const work = await getWork();
   return work.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
@@ -21,7 +22,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 const path = `/work/${entry.id}`;
 
-const related = (await getCollection('work'))
+const related = (await getWork())
   .filter((w) => w.id !== entry.id)
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 2);
