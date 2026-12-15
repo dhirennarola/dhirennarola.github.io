@@ -28,6 +28,8 @@ const work = defineCollection({
     summary: z.string(),
     featured: z.boolean().default(false),
     order: z.number().default(99),
+    /** shown on the staging build only, until the draft is approved for the live site */
+    stageOnly: z.boolean().default(false),
     heroKpis: z.array(
       z.object({
         value: z.string(),

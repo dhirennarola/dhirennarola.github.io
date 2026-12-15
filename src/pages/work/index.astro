@@ -2,11 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import CaseRow from '../../components/CaseRow.astro';
-import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../data/schema';
 import { numbers } from '../../data/facts';
+import { getWork } from '../../data/work';
 
-const work = (await getCollection('work')).sort(
+const work = (await getWork()).sort(
   (a, b) => a.data.order - b.data.order
 );
 ---

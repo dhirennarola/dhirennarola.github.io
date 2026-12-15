@@ -7,7 +7,7 @@ import Faq from '../../components/Faq.astro';
 import { services } from '../../data/services';
 import { recommendations } from '../../data/facts';
 import { breadcrumbs, faqSchema, serviceSchema } from '../../data/schema';
-import { getCollection } from 'astro:content';
+import { getWork } from '../../data/work';
 
 export async function getStaticPaths() {
   // ai-odoo has a dedicated flagship page (./ai-odoo.astro)
@@ -27,7 +27,7 @@ const quote = service.proof.quoteFrom
   : undefined;
 
 const caseStudy = service.proof.caseStudy
-  ? (await getCollection('work')).find((w) => w.id === service.proof.caseStudy!.slug)
+  ? (await getWork()).find((w) => w.id === service.proof.caseStudy!.slug)
   : undefined;
 
 const jsonLd = [
