@@ -86,7 +86,7 @@ export const career = {
     descriptor: 'a New Zealand-based telecommunications group',
     location: 'New Zealand',
     summary:
-      'Architected, built and took live an end-to-end Odoo ERP platform for a New Zealand-based telecommunications group, and continuing to extend it under a long-term build contract.',
+      'Architected, built and took live an end-to-end Odoo ERP platform for a New Zealand-based telecommunications group, and continuing to extend it as a long-term engagement.',
   },
   synodica: {
     company: 'Synodica Solutions Pvt. Ltd.',
@@ -107,7 +107,7 @@ export const career = {
       },
       {
         title: 'Senior Software Engineer',
-        period: 'Mar 2024 – Aug 2024',
+        period: 'Mar 2024 – Jul 2026',
         highlights: [
           'Delivered full-cycle ERP projects across HR, retail, manufacturing, facilities, and IT services',
           'Owned client relationships end-to-end; ~20% improvement in client retention',
