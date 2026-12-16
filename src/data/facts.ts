@@ -107,7 +107,7 @@ export const career = {
       },
       {
         title: 'Senior Software Engineer',
-        period: 'Mar 2024 – Aug 2024',
+        period: 'Mar 2024 – Jul 2026',
         highlights: [
           'Delivered full-cycle ERP projects across HR, retail, manufacturing, facilities, and IT services',
           'Owned client relationships end-to-end; ~20% improvement in client retention',
