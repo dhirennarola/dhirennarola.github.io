@@ -83,6 +83,7 @@ A company in Malaysia buys consumer goods from local suppliers in ringgit and ex
 - **Bill of Lading and container tracking**, with the details shown on the invoice and packing list.
 - **Statement of account** for a chosen period, in the customer's currency, with the opening balance.
 - **Bank statements** brought in from the bank's own file, then matched against invoices and bills in Odoo.
+- **Payment reminders** for overdue invoices in three steps, and a monthly statement of account sent by email.
 - **One print layout** shared by all of these documents.
 
 ## Challenges & decisions
