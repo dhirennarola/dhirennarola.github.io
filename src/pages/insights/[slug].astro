@@ -57,7 +57,7 @@ const jsonLd = [
       </nav>
       <div class="post-tags">
         <span class="tag">{d.topic}</span>
-        <span class="post-meta">{fmt(d.publishDate)} · {d.readingTime} read</span>
+        <span class="post-meta">{fmt(d.publishDate)}{d.updatedDate && ` · Updated ${fmt(d.updatedDate)}`} · {d.readingTime} read</span>
       </div>
       <h1>{d.title}</h1>
     </div>
