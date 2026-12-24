@@ -3,6 +3,7 @@ title: 'E-invoicing deadlines in 2027 that touch Odoo: UAE, Saudi Wave 25, Polan
 metaTitle: 'E-Invoicing Deadlines 2027: UAE, Saudi, Poland, Belgium'
 description: 'Verified 2027 e-invoicing dates for UAE, Saudi Arabia (ZATCA Wave 25), Poland (KSeF) and Belgium, with what to check in your Odoo system.'
 publishDate: 2026-11-21
+updatedDate: 2026-12-24
 topic: 'Compliance'
 readingTime: '4 min'
 ---
@@ -33,7 +34,7 @@ For how the integration works in practice, read my [ZATCA Phase 2 guide](/insigh
 
 Poland's KSeF started on 1 February 2026 for the largest taxpayers and on 1 April 2026 for most others. From **1 January 2027** it applies to all remaining taxpayers, including the smallest ones (invoiced sales up to PLN 10,000 gross a month).
 
-One point is still open. The Ministry of Finance wants to delay fines for KSeF errors until 31 December 2027. The Council of Ministers adopted the draft bill on 20 October 2026. On the Ministry's page of 16 November 2026 the bill was still in Parliament, so it is not law yet. The start date for using KSeF does not change. Sources: ksef.podatki.gov.pl and gov.pl/web/finanse.
+**Update, 24 December 2026:** the delay to KSeF fines is now law. The President signed the act on 16 December 2026, and it puts fines for KSeF errors back by one year, so they do not apply during 2027. The start date for using KSeF does not change, so this is not a reason to wait. Sources: [the President's announcement of 16 December](https://www.prezydent.pl/aktualnosci/wydarzenia/dwanascie-ustaw-z-podpisem-prezydenta-rp,134342) and gov.pl/web/finanse.
 
 ## Belgium: no 2027 date I can confirm
 
