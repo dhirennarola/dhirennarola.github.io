@@ -16,6 +16,7 @@
  * Run: npm run og
  */
 import sharp from 'sharp';
+import { Resvg } from '@resvg/resvg-js';
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import {
   C,
@@ -29,6 +30,7 @@ import {
   shell,
   logoTile,
   render,
+  FONT_FILES,
 } from './lib/brand.mjs';
 
 const OUT_OG = 'public/og';
@@ -93,6 +95,51 @@ function frontmatter(src) {
   return out;
 }
 
+/* The brand fonts have no arrows or other symbols: resvg would draw a box. */
+const NO_GLYPH = /[^ -~\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026]/u;
+
+function cardText(value, file) {
+  const text = String(value).replace(/\s*→\s*/g, ' to ');
+  const bad = text.match(NO_GLYPH);
+  if (bad) throw new Error(`${file}: the share image fonts have no "${bad[0]}". Use plain words.`);
+  return text;
+}
+
+/* Real width of a title line, measured with the font that draws it. */
+const titleWidth = (text, size) =>
+  new Resvg(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="4000" height="200"><text x="0" y="100" font-family="${DISPLAY}" font-weight="700" font-size="${size}">${esc(text)}</text></svg>`,
+    { font: { fontFiles: FONT_FILES, loadSystemFonts: false, defaultFontFamily: BODY } }
+  ).getBBox()?.width ?? 0;
+
+const TITLE_MAX = 1040; // 80px margin on both sides
+
+function wrapByWidth(text, size) {
+  const lines = [];
+  for (const word of text.split(/\s+/)) {
+    const next = lines.length ? `${lines.at(-1)} ${word}` : word;
+    if (lines.length && titleWidth(next, size) <= TITLE_MAX) lines[lines.length - 1] = next;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+/**
+ * Up to two lines fit between the small label and the KPI row. A third line
+ * needs the whole lower half moved down, and a very long title a smaller size.
+ */
+function fitTitle(text) {
+  const quick = wrap(text, { size: 44, maxWidth: 1030, maxLines: 3 });
+  if (quick.length <= 2 && quick.every((l) => titleWidth(l, 44) <= TITLE_MAX))
+    return { lines: quick, size: 44 };
+  for (const size of [44, 40, 36, 32]) {
+    const lines = wrapByWidth(text, size);
+    if (lines.length <= 3 && lines.every((l) => titleWidth(l, size) <= TITLE_MAX))
+      return { lines, size };
+  }
+  throw new Error(`Title too long for a share image: ${text}`);
+}
+
 const workDir = 'src/content/work';
 const workFiles = (await readdir(workDir)).filter((f) => f.endsWith('.md'));
 
@@ -100,16 +147,18 @@ for (const file of workFiles) {
   const slug = file.replace(/\.md$/, '');
   const fm = frontmatter(await readFile(`${workDir}/${file}`, 'utf8'));
 
-  const titleLines = wrap(fm.title || slug, { size: 44, maxWidth: 1030, maxLines: 3 });
+  const { lines: titleLines, size: titleSize } = fitTitle(cardText(fm.title || slug, file));
   const eyebrow = [fm.industry, fm.country].filter(Boolean).join('  ·  ');
   const kpis = (fm.heroKpis || []).slice(0, 3);
 
   // Title block is bottom-anchored so 1-, 2- and 3-line titles all keep the
   // same relationship to the KPI row below.
-  const lineH = 54;
-  const titleBaseline = 292;
+  const threeLines = titleLines.length === 3;
+  const lineH = threeLines ? 52 : 54;
+  const titleBaseline = threeLines ? 340 : 292;
   const titleTop = titleBaseline - (titleLines.length - 1) * lineH;
-  const ruleY = titleBaseline + 32;
+  const ruleY = titleBaseline + (threeLines ? 22 : 32);
+  const kpiY = threeLines ? 462 : 446;
 
   const card = `
 <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
@@ -120,7 +169,7 @@ for (const file of workFiles) {
   ${titleLines
     .map(
       (l, i) =>
-        `<text x="80" y="${titleTop + i * lineH}" font-family="${DISPLAY}" font-weight="700" font-size="44" fill="${C.white}">${esc(l)}</text>`
+        `<text x="80" y="${titleTop + i * lineH}" font-family="${DISPLAY}" font-weight="700" font-size="${titleSize}" fill="${C.white}">${esc(l)}</text>`
     )
     .join('\n  ')}
   <rect x="80" y="${ruleY}" width="56" height="6" rx="3" fill="#2f7df6"/>
@@ -128,9 +177,9 @@ for (const file of workFiles) {
     .map((k, i) => {
       const x = 80 + i * 352;
       const labelLines = wrap(k.label, { size: 18, maxWidth: 310, maxLines: 2, perChar: 0.5 });
-      return `<text x="${x}" y="446" font-family="${DISPLAY}" font-weight="700" font-size="40" fill="${C.accentOnDark}">${esc(k.value)}</text>
+      return `<text x="${x}" y="${kpiY}" font-family="${DISPLAY}" font-weight="700" font-size="40" fill="${C.accentOnDark}">${esc(cardText(k.value, file))}</text>
   ${labelLines
-    .map((l, j) => `<text x="${x}" y="${478 + j * 23}" font-family="${BODY}" font-size="18" fill="${C.tdSoft}">${esc(l)}</text>`)
+    .map((l, j) => `<text x="${x}" y="${kpiY + 32 + j * 23}" font-family="${BODY}" font-size="18" fill="${C.tdSoft}">${esc(l)}</text>`)
     .join('\n  ')}`;
     })
     .join('\n  ')}
