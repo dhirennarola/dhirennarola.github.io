@@ -111,7 +111,7 @@ export const services: Service[] = [
     name: 'ERP Rescue & Recovery',
     pill: { label: 'Urgent work, handled calmly', kind: 'rescue' },
     headline: 'Your Odoo project went wrong. That’s recoverable, and you’re not alone.',
-    lede: 'Roughly 40% of ERP projects underdeliver. I specialize in the ones that already have: stalled builds, broken go-lives and partners who vanished. You get a rapid independent assessment, an honest verdict and a fixed-quote recovery.',
+    lede: 'I specialize in ERP projects that have gone wrong: stalled builds, broken go-lives and partners who vanished. You get a rapid independent assessment, an honest verdict and a fixed-quote recovery.',
     metaTitle: 'ERP Rescue Services for Failed Odoo Projects | Dhiren Narola',
     metaDescription:
       'ERP rescue for failed or stalled Odoo implementations: an independent assessment in days, a clear verdict on what to keep, and a fixed-quote recovery plan.',

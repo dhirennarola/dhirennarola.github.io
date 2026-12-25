@@ -7,7 +7,7 @@ topic: 'ERP Rescue'
 readingTime: '6 min'
 ---
 
-Roughly 40% of ERP projects underdeliver against their original scope, budget, or timeline. Industry analyses have repeated that figure for years. What it hides is that almost none of them fail suddenly. They drift, and everyone feels it long before anyone says it.
+Almost no ERP project fails suddenly. It drifts, and everyone feels it long before anyone says it.
 
 I take on Odoo rescue work: stalled builds, broken go-lives, partners who disappeared. These are the signs I see over and over, usually months before the project is officially "in trouble."
 
