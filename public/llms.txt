@@ -53,6 +53,7 @@ Discovery call: https://calendly.com/dhnarola12/30min
 - [ZATCA Phase 2 e-invoicing in Odoo: a practical implementation guide](https://dhirennarola.com/insights/zatca-phase-2-odoo-guide/)
 - [Signs your Odoo implementation needs rescue](https://dhirennarola.com/insights/signs-odoo-implementation-needs-rescue/)
 - [Where AI fits in your ERP](https://dhirennarola.com/insights/where-ai-fits-in-your-erp/)
+- [Odoo 20 MCP server and AI agents: what they do and how to turn them on safely](https://dhirennarola.com/insights/odoo-20-mcp-server-ai-agents/)
 
 ## About
 
