@@ -11,7 +11,7 @@ role: 'Solution Architect & Implementation Lead'
 # TODO(Dhiren): add 2–4 anonymised screenshots when cleared by client
 status: 'Live in production'
 metaDescription: 'One Odoo ERP for a 300-employee Saudi automotive group: ZATCA Phase 2 e-invoicing, payroll, and multi-branch ops. 60% less manual work.'
-summary: 'End-to-end HR, payroll, accounting, and sales ecosystem for a Saudi automotive group. It includes ZATCA Phase 2 e-invoicing at 1,500+ invoices a month, WooCommerce sync at 1,000+ orders a month, and a WhatsApp helpdesk that cut ticket response times by ~40%.'
+summary: 'End-to-end HR, payroll, accounting, and sales ecosystem for a Saudi automotive group. It includes ZATCA Phase 2 e-invoicing at 1,500+ invoices a month, WooCommerce sync at 1,500+ orders a month, and a WhatsApp helpdesk that cut ticket response times by ~40%.'
 featured: true
 order: 1
 heroKpis:
@@ -103,7 +103,7 @@ The platform runs as one Odoo database with company-level separation for each le
 - **ZATCA Phase 2 e-invoicing:** invoice XML generation, cryptographic stamping, and clearance against the Fatoora platform, hardened for 1,500+ invoices a month with failure queues and automatic retries.
 - **Saudi payroll engine:** GOSI contribution rules, overtime and violation management aligned with labor law, shift management with approval chains, and an end-of-service benefits module built to local regulations.
 - **Employee self-service portal:** payslips, leave, expenses, and shift requests for 300+ employees, removing a paper bottleneck from HR.
-- **WooCommerce ↔ Odoo sync:** products, stock, and 1,000+ monthly orders flow both ways over REST, so the online store stopped being an island.
+- **WooCommerce ↔ Odoo sync:** products, stock, and 1,500+ monthly orders flow both ways over REST, so the online store stopped being an island.
 - **WhatsApp helpdesk:** a multi-channel service desk where customers open and track service requests over WhatsApp; job-card status updates go out automatically.
 - **Custom appraisals:** performance workflows tied to bonus and allowance management, replacing an annual spreadsheet exercise.
 
@@ -125,7 +125,7 @@ The group first went live on Odoo 15. When it was time to move to a supported ve
 | --- | --- | --- | --- |
 | Manual work across invoicing, payroll & job cards | Manual, spreadsheet-driven | Automated in one ERP | **−60%** |
 | E-invoicing compliance | Not possible | 1,500+ cleared invoices/mo | **ZATCA Phase 2 compliant** |
-| Online order handling | Re-keyed by hand | Synced automatically | **1,000+ orders/mo untouched** |
+| Online order handling | Re-keyed by hand | Synced automatically | **1,500+ orders/mo untouched** |
 | Ticket first response | Phone-based, slow | WhatsApp-automated | **~40% faster** (client-reported) |
 | Payroll for 300+ employees | Manual GOSI & EOS calculations | Rule-driven payroll engine | Errors eliminated at source |
 

@@ -268,7 +268,7 @@ export const services: Service[] = [
     nav: 'Integrations & e-Invoicing',
     name: 'Integrations & e-Invoicing',
     headline: 'Systems that talk to each other, and invoices regulators accept.',
-    lede: 'ZATCA Phase 2 e-invoicing running at 1,500+ invoices a month. WooCommerce syncing 1,000+ orders a month. WhatsApp, payment gateways, attendance devices and legacy bridges, all integrated with proper retry logic.',
+    lede: 'ZATCA Phase 2 e-invoicing running at 1,500+ invoices a month. WooCommerce syncing 1,500+ orders a month. WhatsApp, payment gateways, attendance devices and legacy bridges, all integrated with proper retry logic.',
     metaTitle: 'Odoo Integrations & ZATCA e-Invoicing | Dhiren Narola',
     metaDescription:
       'Odoo integration specialist: ZATCA Phase 2 e-invoicing, WooCommerce, WhatsApp Business API, payment gateways and legacy system bridges, hardened for production.',
@@ -310,7 +310,7 @@ export const services: Service[] = [
     proof: {
       stats: [
         { value: '1,500+', label: 'ZATCA e-invoices cleared monthly' },
-        { value: '1,000+', label: 'e-commerce orders synced monthly' },
+        { value: '1,500+', label: 'e-commerce orders synced monthly' },
         { value: '98%', label: 'notification delivery (with fallback)' },
       ],
       caseStudy: { slug: 'ksa-automotive-erp', label: 'ZATCA + WooCommerce + WhatsApp, one platform' },
