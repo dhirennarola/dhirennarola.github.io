@@ -28,7 +28,7 @@ Odoo 20 also changes access rights: the release notes say record rules were remo
 
 ## What the MCP server is, in one paragraph
 
-MCP (Model Context Protocol) is an open standard that lets an AI assistant call tools in another system. In Odoo 20 your database acts as an MCP server: you add `<your-database-url>/mcp` to Claude, ChatGPT, Grok, Codex or another MCP client, you ask a question in plain language, and the client calls Odoo tools in the background to read or change data ([MCP server docs](https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html)). Internal users can sign in with OAuth, which Odoo recommends, or use an API key. Portal users must use an API key, created under My Preferences, Security tab, with the MCP scope and an expiry date. The admin decides which tools are exposed. In the Odoo 20 source, only five read tools are on by default: Get Fields, Get Models, MCP Retrieve initial context, Search and Read group. Everything else, including Create Records and Update Records, stays hidden until an admin ticks "Available in MCP" on that server action ([full list of MCP tools](https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server/mcp_tools.html)).
+MCP (Model Context Protocol) is an open standard that lets an AI assistant call tools in another system. In Odoo 20 your database acts as an MCP server: you add `<your-database-url>/mcp` to Claude, ChatGPT, Grok, Codex or another MCP client, you ask a question in plain language, and the client calls Odoo tools in the background to read or change data ([MCP server docs](https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html)). Internal users can sign in with OAuth, which Odoo recommends, or use an API key. Portal users must use an API key, created under My Preferences, Security tab, with the MCP scope and an expiry date. The admin decides which tools are exposed. In the Odoo 20 source as of 24 December 2026, seven tools are on by default. Five only read: Get Fields, Get Models, MCP Retrieve initial context, Search and Read group. The other two, **Create Records and Update Records, write to your database**. An October build I compared had only the five read tools on, so check what your own database has. Other tools stay hidden until an admin ticks "Available in MCP" on the server action ([full list of MCP tools](https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server/mcp_tools.html)).
 
 One detail is easy to misread. The "Readonly Tool" checkbox does not hide or block a tool. In the code it only sends a hint that the tool reads and does not change data, and your AI client may use that hint to run it without asking you. So never tick it on a tool that writes.
 
@@ -60,8 +60,8 @@ One more cost point: the [AI app page](https://www.odoo.com/documentation/20.0/a
 ## The safe rollout checklist I would use
 
 1. **Test on a copy database first.** Restore a recent copy, neutralise it, and run every step below there before production.
-2. **Start read-only.** Keep only the five default MCP tools for the first weeks. Reporting and lookups already give most of the value.
-3. **Expose few tools, on purpose.** Add Create Records or Update Records only for a named use case, and write down why each tool is on.
+2. **Start read-only.** Untick "Available in MCP" on Create Records and Update Records, and keep only the five read tools for the first weeks. Reporting and lookups already give most of the value.
+3. **Expose few tools, on purpose.** Turn Create Records or Update Records back on only for a named use case, and write down why each tool is on.
 4. **Use a dedicated integration user.** Connect MCP as its own internal user with narrow rights and access-right domains, not an admin login. For agents started by automations, check which user the automation runs as. The AI can only see and do what its user can.
 5. **Keep a person on writes.** Never mark a writing tool as Readonly Tool, and keep your AI client's approval prompt on. MCP calls and automated runs do not stop for Odoo's confirmation, so put the checks inside the tool's code, and have the agent prepare a draft for a person to confirm.
 6. **Short-lived access.** Choose a short duration on the OAuth grant screen and an expiry date on API keys. Every connection shows up as a key under My Preferences, Security, and deleting it revokes access.
@@ -84,7 +84,7 @@ The built-in tools work on data inside Odoo. A few things still need proper engi
 Yes. Add `<your-database-url>/mcp` as a remote MCP server in Claude or Claude Code. Internal users can sign in through OAuth in the browser. Odoo's docs include setup steps for Claude, ChatGPT, Grok, Antigravity and Codex.
 
 **Can the AI change my data?**
-Over MCP, only through tools you expose and only within the rights of the user it signs in as. The five default MCP tools only read. Writing tools must be switched on by an admin.
+Over MCP, only through tools you expose and only within the rights of the user it signs in as. Current Odoo 20 builds switch Create Records and Update Records on by default, so switch them off if you want the AI to read only.
 
 **How much do Odoo 20 AI credits cost?**
 1 euro per credit, sold in packs from 10 to 1,000. Odoo has not published how many credits each action uses, so measure it on a test database.
