@@ -189,7 +189,9 @@ test('if the mail cannot be sent, the time is given back', async () => {
 function gatewayWorld() {
   const store = [];
   let n = 0;
-  const props = new Map([['BOOKING_KEY', 'k'], ['CALENDARS', 'primary,other']]);
+  const props = new Map([['BOOKING_KEY', 'k']]);
+  const calendars = [{ id: 'primary' }, { id: 'other' }, { id: 'en.indian#holiday@group.v.calendar.google.com' }];
+  const extraBusy = {}; // calendar id -> busy times
   const sends = [];
   const context = {
     console,
@@ -199,12 +201,15 @@ function gatewayWorld() {
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ t, setMimeType() { return this; } }) },
     Calendar: {
+      CalendarList: { list: () => ({ items: calendars }) },
       Freebusy: {
-        query: ({ timeMin, timeMax }) => ({
-          calendars: {
-            primary: { busy: store.filter((e) => e.start.dateTime < timeMax && e.end.dateTime > timeMin).map((e) => ({ start: e.start.dateTime, end: e.end.dateTime })) },
-            other: { busy: [] },
-          },
+        query: ({ timeMin, timeMax, items }) => ({
+          calendars: Object.fromEntries(
+            items.map(({ id }) => [
+              id,
+              { busy: id === 'primary' ? store.filter((e) => e.start.dateTime < timeMax && e.end.dateTime > timeMin).map((e) => ({ start: e.start.dateTime, end: e.end.dateTime })) : extraBusy[id] || [] },
+            ])
+          ),
         }),
       },
       Events: {
@@ -225,7 +230,7 @@ function gatewayWorld() {
   vm.runInContext(readFileSync(new URL('../gateway/booking-gateway.gs', import.meta.url), 'utf8'), context);
   const call = (action, data = {}, key = 'k') =>
     JSON.parse(context.doPost({ postData: { contents: JSON.stringify({ key, action, ...data }) } }).t);
-  return { call, store, sends };
+  return { call, store, sends, calendars, extraBusy };
 }
 const future = (hours) => {
   const start = new Date(Math.ceil(Date.now() / 3600000) * 3600000 + hours * 3600000).toISOString();
@@ -251,4 +256,14 @@ test('the calendar script limits bookings and moves or removes both entries', ()
   assert.equal(g.call('remove', { id: first.id }).sequence, 2);
   assert.equal(g.store.length, 2);
   assert.equal(g.call('get', { id: 'e4' }).error, 'gone', 'a buffer is not a booking');
+});
+
+test('a calendar shared later counts at once, holidays do not', () => {
+  const g = gatewayWorld();
+  const range = { from: '2027-01-08T00:00:00Z', to: '2027-01-09T00:00:00Z' };
+  g.extraBusy['en.indian#holiday@group.v.calendar.google.com'] = [{ start: range.from, end: range.to }];
+  assert.equal(g.call('busy', range).busy.length, 0);
+  g.calendars.push({ id: 'new-client' });
+  g.extraBusy['new-client'] = [{ start: '2027-01-08T10:00:00Z', end: '2027-01-08T11:00:00Z' }];
+  assert.equal(g.call('busy', range).busy.length, 1);
 });

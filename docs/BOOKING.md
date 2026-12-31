@@ -11,7 +11,7 @@ Tests: `npm test`.
 ## Set up once
 
 1. **Calendar script** (signed in as hello@dhirennarola.com):
-   <https://script.new>, name it "Booking calendar", paste
+   <https://script.new>, name it "Dhiren Narola booking calendar", paste
    `gateway/booking-gateway.gs`, add the service **Google Calendar API**, run
    `setup` and allow access. Then Deploy > New deployment > Web app,
    Execute as **Me**, Who has access **Anyone**. Keep the web app URL.

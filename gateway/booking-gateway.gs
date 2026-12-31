@@ -14,11 +14,7 @@ function setup() {
   if (!props.getProperty('BOOKING_KEY')) {
     props.setProperty('BOOKING_KEY', Utilities.getUuid() + Utilities.getUuid());
   }
-  var calendars = Calendar.CalendarList.list({ maxResults: 100 }).items.filter(function (c) {
-    return !/#(holiday|contacts|weather)@/.test(c.id);
-  });
-  props.setProperty('CALENDARS', calendars.map(function (c) { return c.id; }).join(','));
-  Logger.log('Busy times are read from: ' + calendars.map(function (c) { return c.summary; }).join(', '));
+  Logger.log('Busy times are read from: ' + calendars_().map(function (c) { return c.summary; }).join(', '));
   Logger.log('BOOKING_KEY is in Project Settings > Script properties.');
 }
 
@@ -40,9 +36,19 @@ function doPost(e) {
   return ContentService.createTextOutput(JSON.stringify(answer)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Busy times of every checked calendar. A calendar that cannot be read stops the booking. */
+/**
+ * Every calendar this account can see, read fresh each time, so a newly
+ * shared calendar counts at once. Holidays and birthdays do not block.
+ */
+function calendars_() {
+  return Calendar.CalendarList.list({ maxResults: 250, showHidden: true }).items.filter(function (c) {
+    return !/#(holiday|contacts|weather)@/.test(c.id);
+  });
+}
+
+/** Busy times of every calendar. A calendar that cannot be read stops the booking. */
 function busy_(input) {
-  var ids = PropertiesService.getScriptProperties().getProperty('CALENDARS').split(',');
+  var ids = calendars_().map(function (c) { return c.id; });
   var result = Calendar.Freebusy.query({
     timeMin: input.from,
     timeMax: input.to,
