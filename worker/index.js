@@ -21,7 +21,8 @@ export default {
     const port = Number(env.SMTP_PORT);
     const logo = async () => {
       if (!logoCache) {
-        const file = await env.ASSETS.fetch(new URL('/assets/email-logo.png', url.origin));
+        const address = new URL('/assets/email-logo.png', url.origin);
+        const file = env.ASSETS ? await env.ASSETS.fetch(address) : await fetch(address);
         if (!file.ok) throw new Error('Logo file is missing');
         logoCache = btoa(String.fromCharCode(...new Uint8Array(await file.arrayBuffer())));
       }

@@ -267,3 +267,19 @@ test('a calendar shared later counts at once, holidays do not', () => {
   g.extraBusy['new-client'] = [{ start: '2027-01-08T10:00:00Z', end: '2027-01-08T11:00:00Z' }];
   assert.equal(g.call('busy', range).busy.length, 1);
 });
+
+test('their title leads, the signature shows only the short site name', () => {
+  const titled = { ...booking, topic: 'Odoo upgrade plan' };
+  const mail = guestMail({ kind: 'new', rules, booking: titled, changeUrl: 'https://x/book/?change=1', now: NOW });
+  assert.match(mail.subject, /^Confirmed: Odoo upgrade plan: Asha Patel and Dhiren Narola, /);
+  assert.match(unfold(mail.ics), /SUMMARY:Odoo upgrade plan: Asha Patel and Dhiren Narola/);
+  assert.match(mail.html, /href="https:\/\/dhirennarola\.com\/\?utm_source=email&amp;utm_medium=email&amp;utm_campaign=booking"[^>]*>dhirennarola\.com</);
+  assert.match(mail.text, /Best,\nDhiren Narola\nOdoo Architect and AI Engineer/);
+  assert.ok(!mail.text.includes('utm_'));
+});
+
+test('a title with a web address is refused', async () => {
+  const { call, events } = world();
+  assert.equal((await call('POST', '/api/book', { ...form, topic: 'see www.spam.example' })).data.error, 'topic');
+  assert.equal(events.size, 0);
+});
