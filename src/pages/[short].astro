@@ -1,0 +1,25 @@
+---
+// The short links of src/data/shortLinks.ts: straight on to the home page, with the
+// source in the address. Base.astro reads it there and cleans the address bar.
+import { shortLinks } from '../data/shortLinks';
+
+export function getStaticPaths() {
+  return Object.keys(shortLinks).map((short) => ({ params: { short } }));
+}
+
+const { source, medium, campaign } = shortLinks[Astro.params.short!];
+const to = `/?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dhiren Narola</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://dhirennarola.com/" />
+    <script is:inline define:vars={{ to }}>location.replace(to);</script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${to}`} /></noscript>
+  </head>
+  <body></body>
+</html>

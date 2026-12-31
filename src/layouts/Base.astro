@@ -192,13 +192,53 @@ const allSchemas = [personSchema, websiteSchema, ...jsonLd];
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
 
+    {/* Where the visitor came from (utm_* in the link). Kept until this tab is closed,
+        for the booking form (window.__visitSource), then removed from the address bar.
+        Google Analytics gets the full address below. Must run before gtag(). */}
+    <script
+      is:inline
+      set:html={`(function(){
+  var found={}, saved={};
+  try{
+    var url=new URL(location.href);
+    ['source','medium','campaign','content','term'].forEach(function(n){
+      var k='utm_'+n, v=url.searchParams.get(k);
+      if(v){ found[k]=v.slice(0,100); }
+      url.searchParams.delete(k);
+    });
+    if(Object.keys(found).length){
+      window.__landing=location.href;
+      history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+      try{ sessionStorage.setItem('visit-source',JSON.stringify(found)); }catch(e){}
+      saved=found;
+    } else {
+      saved=JSON.parse(sessionStorage.getItem('visit-source')||'{}')||{};
+    }
+  }catch(e){}
+  window.__visitSource=saved;
+})();`}
+    />
     {site.gaMeasurementId && !isStage && (
       <>
         {/* gtag() queues into dataLayer straight away, but the Google script
             itself loads only after the page has finished loading, so it never
             competes with the first paint. Queued events are sent once it arrives. */}
+        {/* Leave out our own visits: open any page once with ?my-device=1 on a
+            device and Google Analytics stays off there. ?my-device=0 turns it
+            back on. Must run before gtag(). */}
         <script
-          set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${site.gaMeasurementId}',{anonymize_ip:true});
+          is:inline
+          set:html={`(function(){
+  try{
+    var v=new URLSearchParams(location.search).get('my-device');
+    if(v==='1'){ localStorage.setItem('my-device','1'); }
+    if(v==='0'){ localStorage.removeItem('my-device'); }
+    if(localStorage.getItem('my-device')==='1'){ window['ga-disable-${site.gaMeasurementId}']=true; }
+  }catch(e){}
+})();`}
+        />
+        <script
+          set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${site.gaMeasurementId}',Object.assign({anonymize_ip:true},window.__landing?{page_location:window.__landing}:{}));
 (function(){
   function load(){ var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=${site.gaMeasurementId}'; document.head.appendChild(s); }
   function later(){ ('requestIdleCallback' in window) ? requestIdleCallback(load,{timeout:3000}) : setTimeout(load,1500); }

@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tableLabels from './src/plugins/table-labels.mjs';
+import { shortLinks } from './src/data/shortLinks.ts';
 
 // Canonical host. Until DNS for dhirennarola.com is active, GitHub Pages
 // serves the same build at dhirennarola.github.io/portfolio and 301s over
@@ -27,7 +28,8 @@ export default defineConfig({
         !page.includes('/terms/') &&
         !page.includes('/refund-policy/') &&
         !page.includes('/service-delivery/') &&
-        !page.includes('/book/'),
+        !page.includes('/book/') &&
+        !Object.keys(shortLinks).some((code) => page.endsWith(`/${code}/`)),
       // No lastmod. It used to be stamped with the build time, which told
       // crawlers all 24 pages changed on every deploy — even a CSS tweak.
       // Google explicitly distrusts (and then ignores) lastmod that behaves
