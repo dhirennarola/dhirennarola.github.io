@@ -5,9 +5,19 @@
 {
   "name": "dhirennarola-stage",
   "compatibility_date": "2026-10-01",
+  // The booking service (docs/BOOKING.md). Only /api/* runs code.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Not secret. SMTP_PASS, BOOKING_KEY and GATEWAY_URL are Worker secrets.
+  "vars": {
+    "SMTP_HOST": "smtppro.zoho.in",
+    "SMTP_PORT": "465",
+    "SMTP_USER": "hello@dhirennarola.com"
   },
   "workers_dev": false,
   "preview_urls": false,

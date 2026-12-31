@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import BookingCalendar from '../components/BookingCalendar.astro';
 import { contact } from '../data/facts';
 import { callHours, otherCityHours } from '../data/callHours';
 
 /* Direct booking page for outreach links only: not in the menu, footer,
    sitemap or llms.txt, and noindex. The calendar comes first, no form. */
-const calendlyUrl = `${contact.calendly}?hide_gdpr_banner=1&primary_color=2f7df6`;
 ---
 
 <Base
@@ -27,10 +27,7 @@ const calendlyUrl = `${contact.calendly}?hide_gdpr_banner=1&primary_color=2f7df6
       </ul>
 
       <div class="card book-cal">
-        <div id="calendly" class="book-cal-frame" data-url={calendlyUrl}></div>
-        <noscript>
-          <a href={contact.calendly} target="_blank" rel="noopener">Open the booking calendar</a>
-        </noscript>
+        <BookingCalendar />
       </div>
 
       <p class="book-alt">
@@ -86,17 +83,6 @@ const calendlyUrl = `${contact.calendly}?hide_gdpr_banner=1&primary_color=2f7df6
     overflow: hidden;
   }
 
-  .book-cal-frame {
-    min-width: 300px;
-    height: 880px; /* phones: Calendly stacks the event details above the month */
-  }
-
-  @media (min-width: 700px) {
-    .book-cal-frame {
-      height: 700px;
-    }
-  }
-
   .book-alt {
     margin: var(--s-4) 0 0;
     font-size: var(--text-xs);
@@ -110,30 +96,4 @@ const calendlyUrl = `${contact.calendly}?hide_gdpr_banner=1&primary_color=2f7df6
   // Today's times (the page may have been built before a summer-time change).
   const cityHours = document.getElementById('cityHours');
   if (cityHours) cityHours.textContent = otherCityHours();
-
-  // Calendly embed with the UTM values from this page's link, so each booking
-  // shows which message or post it came from.
-  const frame = document.getElementById('calendly');
-  if (frame) {
-    const q = new URLSearchParams(location.search);
-    // Only the ones in the link: Calendly writes a missing value as "undefined".
-    const utm: Record<string, string> = {};
-    for (const key of ['source', 'medium', 'campaign', 'content', 'term']) {
-      const value = q.get(`utm_${key}`);
-      if (value) utm[`utm${key[0].toUpperCase()}${key.slice(1)}`] = value;
-    }
-    const s = document.createElement('script');
-    s.src = 'https://assets.calendly.com/assets/external/widget.js';
-    s.async = true;
-    s.onload = () => {
-      (window as any).Calendly?.initInlineWidget({
-        url: frame.dataset.url,
-        parentElement: frame,
-        utm,
-      });
-    };
-    document.head.appendChild(s);
-  }
-  // A finished booking sends GA4 `meeting_booked` with page "/book/"
-  // through the Calendly listener in Base.astro.
 </script>
