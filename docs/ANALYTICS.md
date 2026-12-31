@@ -34,6 +34,23 @@ The full funnel is therefore visible: **source → pages viewed → scroll depth
 3. **Register custom parameters (optional but recommended)** — Admin → Custom definitions → create custom dimensions for `method`, `destination`, `help_with`, `budget`, `percent` so they show up as columns in reports.
 4. **Verify it's live** — open GA4 → Reports → **Realtime**, then load dhirennarola.com in another tab; your visit should appear within ~30s. Use **Admin → DebugView** (or the *Google Tag Assistant* extension) to watch each event fire with its parameters.
 
+## Leaving out our own visits
+
+Open `https://dhirennarola.com/?my-device=1` once in each browser on each of our own devices. Google Analytics then stays off in that browser. `?my-device=0` turns it back on. Clearing the browser's site data also turns it back on. We do not use Google's IP rule, because home and mobile IP addresses change.
+
+## Where visits come from: link tags
+
+People always see only `dhirennarola.com`; the link behind it carries the tag.
+
+| Place | source / medium | campaign |
+|---|---|---|
+| Email signatures (Zoho) | email / email | `signature-hello`, `signature-sales`, `signature-outreach` |
+| Links inside Lead Hunter emails | email / email | `outreach` |
+| Resumes | resume / pdf | version or company name |
+| Cover letters, checklists, offers | cover-letter or document / pdf | document name |
+| LinkedIn profile (`dhirennarola.com/linkedin`) | linkedin / social | `profile` |
+| Clutch profile | clutch / profile | already set |
+
 ## Honest limits (so expectations are right)
 - GA4 is **pseudonymous** — it shows a device/session, its city, source, and everything it did, but **not a person's name or email**. You get the actual identity only when they book (Calendly gives you their details) or submit the form (lands in your inbox). GA4 tells you *how many* and *from where*; the booking/inbox tells you *who*.
 - IP anonymization is on, and the `/privacy` page discloses Google Analytics. If you start taking EU/UK clients seriously, add a consent banner (Google Consent Mode v2) — flagged but not urgent.

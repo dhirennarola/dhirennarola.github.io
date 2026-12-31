@@ -197,6 +197,20 @@ const allSchemas = [personSchema, websiteSchema, ...jsonLd];
         {/* gtag() queues into dataLayer straight away, but the Google script
             itself loads only after the page has finished loading, so it never
             competes with the first paint. Queued events are sent once it arrives. */}
+        {/* Leave out our own visits: open any page once with ?my-device=1 on a
+            device and Google Analytics stays off there. ?my-device=0 turns it
+            back on. Must run before gtag(). */}
+        <script
+          is:inline
+          set:html={`(function(){
+  try{
+    var v=new URLSearchParams(location.search).get('my-device');
+    if(v==='1'){ localStorage.setItem('my-device','1'); }
+    if(v==='0'){ localStorage.removeItem('my-device'); }
+    if(localStorage.getItem('my-device')==='1'){ window['ga-disable-${site.gaMeasurementId}']=true; }
+  }catch(e){}
+})();`}
+        />
         <script
           set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${site.gaMeasurementId}',{anonymize_ip:true});
 (function(){
