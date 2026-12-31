@@ -1,0 +1,17 @@
+// The booking service for the live site (docs/BOOKING.md). The site itself is
+// static (GitHub Pages); this Worker answers only /api/* in front of it.
+{
+  "name": "dhirennarola-booking",
+  "compatibility_date": "2026-10-01",
+  "main": "worker/index.js",
+  // Not secret. SMTP_PASS, BOOKING_KEY and GATEWAY_URL are Worker secrets.
+  "vars": {
+    "SMTP_HOST": "smtppro.zoho.in",
+    "SMTP_PORT": "465",
+    "SMTP_USER": "hello@dhirennarola.com"
+  },
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "dhirennarola.com/api/*", "zone_name": "dhirennarola.com" }]
+}
