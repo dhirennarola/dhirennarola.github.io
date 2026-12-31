@@ -1,0 +1,367 @@
+---
+import { contact } from '../data/facts';
+/* The booking calendar. Times come from /api/slots; see docs/BOOKING.md.
+   One per page. With ?change=... in the address it moves or cancels a call. */
+---
+
+<div class="bk" id="booking" aria-live="polite">
+  <noscript>
+    <p class="bk-msg">Turn on JavaScript to pick a time, or <a href={`mailto:${contact.email}`}>email me</a>.</p>
+  </noscript>
+
+  <p class="bk-msg" data-view="loading">Loading free times…</p>
+  <p class="bk-msg" data-view="error" hidden>
+    <span id="bkError"></span>
+    <!--email_off--><a href={`mailto:${contact.email}`}>Email me</a><!--/email_off-->
+    and we will find a time.
+  </p>
+
+  <div class="bk-current" data-view="current" hidden>
+    <p>Your call is on <strong id="bkCurrent"></strong>.</p>
+    <p class="bk-small">Pick a new time below, or cancel it.</p>
+    <button type="button" class="bk-link" id="bkCancel">Cancel this call</button>
+  </div>
+
+  <div class="bk-pick" data-view="pick" hidden>
+    <div class="bk-month">
+      <div class="bk-head">
+        <button type="button" class="bk-nav" id="bkPrev" aria-label="Previous month">‹</button>
+        <h3 id="bkMonth"></h3>
+        <button type="button" class="bk-nav" id="bkNext" aria-label="Next month">›</button>
+      </div>
+      <div class="bk-grid bk-week" aria-hidden="true">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+      <div class="bk-grid" id="bkDays"></div>
+      <label class="bk-zone">
+        <span>Time zone</span>
+        <select id="bkZone"></select>
+      </label>
+    </div>
+    <div class="bk-times">
+      <h3 id="bkDay">Pick a day</h3>
+      <p class="bk-small">30 minutes on Google Meet</p>
+      <div id="bkTimes"></div>
+    </div>
+  </div>
+
+  <form class="bk-form" data-view="form" hidden>
+    <button type="button" class="bk-link" id="bkBack">‹ Other time</button>
+    <p class="bk-when" id="bkWhen"></p>
+    <label>Name *<input name="name" required maxlength="80" autocomplete="name" /></label>
+    <label>Email *<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+    <label>Company name and website<input name="company" maxlength="200" autocomplete="organization" /></label>
+    <label>Meeting title (optional)<input name="topic" maxlength="80" placeholder="For example: Odoo upgrade plan" /></label>
+    <label
+      >What would you like to talk about?
+      <textarea name="about" rows="4" maxlength="1000" placeholder="Your Odoo version, what is not working or what you want to build."></textarea>
+    </label>
+    <input class="bk-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <p class="bk-problem" id="bkProblem" role="alert" hidden></p>
+    <button type="submit" class="btn btn--primary">Book the call</button>
+  </form>
+
+  <div class="bk-done" data-view="done" hidden>
+    <h3 id="bkDoneTitle"></h3>
+    <p id="bkDoneText"></p>
+  </div>
+</div>
+
+<style is:global>
+  .bk { padding: var(--s-5); min-height: 22rem; }
+  .bk [hidden] { display: none !important; }
+  .bk h3 { font-size: var(--text-base); margin: 0; }
+  .bk-msg { margin: 0; color: var(--ink-soft); }
+  .bk-small { font-size: var(--text-xs); color: var(--ink-faint); margin: var(--s-1) 0 var(--s-2); }
+  .bk-current { border: 1px solid var(--accent-line); background: var(--accent-tint); border-radius: var(--radius); padding: var(--s-4); margin-bottom: var(--s-5); }
+  .bk-current p { margin: 0; }
+  .bk-pick { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+  .bk-times { border-top: 1px solid var(--line); padding-top: var(--s-5); }
+  @media (min-width: 45em) {
+    .bk-pick { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+    .bk-times { border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 var(--s-6); }
+  }
+  .bk-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-3); }
+  .bk-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-1); }
+  .bk-week { font-size: var(--text-2xs); color: var(--ink-faint); text-align: center; margin-bottom: var(--s-1); }
+  .bk button { font: inherit; cursor: pointer; }
+  .bk-nav { width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); border-radius: 50%; background: var(--bg-raised); color: var(--ink-strong); }
+  .bk-nav:not(:disabled):hover { border-color: var(--accent-strong); }
+  .bk button:disabled { cursor: default; opacity: 0.4; }
+  .bk-daybtn { aspect-ratio: 1; border: 0; border-radius: 50%; background: none; color: var(--ink-faint); font-size: var(--text-sm) !important; }
+  .bk-daybtn:not(:disabled) { background: var(--accent-tint); color: var(--accent-ink); font-weight: 650; }
+  .bk-daybtn:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--accent-strong); }
+  .bk-daybtn[aria-pressed='true'] { background: var(--accent-strong) !important; color: #fff !important; }
+  .bk-zone { display: grid; gap: var(--s-1); margin-top: var(--s-4); font-size: var(--text-xs); color: var(--ink-faint); }
+  .bk-part { margin: var(--s-4) 0 var(--s-2); font-size: var(--text-2xs); font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+  .bk-list { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr)); }
+  .bk-time { padding: 0.55rem var(--s-2); border: 1px solid var(--accent-line); border-radius: var(--radius); background: var(--bg-raised); color: var(--accent-ink); font-weight: 650; font-size: var(--text-sm) !important; white-space: nowrap; }
+  .bk-time:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+  .bk-link { border: 0; background: none; padding: 0; color: var(--accent-strong); text-decoration: underline; font-size: var(--text-sm) !important; }
+  .bk-form { display: grid; gap: var(--s-4); max-width: 30rem; }
+  .bk-form label { display: grid; gap: var(--s-1); font-size: var(--text-sm); font-weight: 600; color: var(--ink-strong); }
+  .bk input:not(.bk-trap), .bk textarea, .bk select { font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink); background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.6rem 0.75rem; width: 100%; }
+  .bk-form .btn, .bk-form .bk-link { justify-self: start; }
+  .bk-when { margin: 0; font-weight: 650; color: var(--ink-strong); }
+  .bk-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .bk-problem { margin: 0; color: var(--rescue-ink); font-size: var(--text-sm); }
+  .bk-done p { margin: var(--s-3) 0 0; }
+</style>
+
+<script>
+  const root = document.getElementById('booking')!;
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const view = (name: string) => root.querySelector<HTMLElement>(`[data-view="${name}"]`)!;
+  const form = view('form') as HTMLFormElement;
+  const zoneSelect = $<HTMLSelectElement>('bkZone');
+  const change = new URLSearchParams(location.search).get('change');
+
+  // Which message or post the visitor came from (read in Base.astro, kept for the visit).
+  const from: Record<string, string> = (window as any).__visitSource || {};
+  const source = Object.entries(from)
+    .map(([key, value]) => `${key.slice(4)}: ${value}`)
+    .join(', ');
+
+  // Browsers still give India its old name.
+  const own = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
+  let zone = own === 'Asia/Calcutta' ? 'Asia/Kolkata' : own;
+  let slots: string[] = [];
+  let month = ''; // "2027-01"
+  let day = ''; // "2027-01-08"
+  let chosen = '';
+
+  // Times are grouped by the hour in the visitor's own zone.
+  const PARTS: [string, number, number][] = [
+    ['Morning', 0, 12],
+    ['Afternoon', 12, 17],
+    ['Evening', 17, 21],
+    ['Night', 21, 24],
+  ];
+
+  const show = (...names: string[]) => {
+    root.querySelectorAll<HTMLElement>('[data-view]').forEach((el) => {
+      el.hidden = !names.includes(el.dataset.view!);
+    });
+  };
+  const home = () => show(...(change ? ['current', 'pick'] : ['pick']));
+
+  const format = (options: Intl.DateTimeFormatOptions, value: string | Date, inZone = zone) =>
+    new Intl.DateTimeFormat('en-GB', { ...options, timeZone: inZone }).format(new Date(value));
+  const dayKey = (iso: string) =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+  const full = (iso: string) =>
+    format({ weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hour12: true }, iso);
+
+  const MESSAGES: Record<string, string> = {
+    taken: 'That time was just taken. Please pick another.',
+    email: 'Please check your email address.',
+    name: 'Please enter your name, without web addresses.',
+    topic: 'Please write the meeting title without web addresses.',
+    limit: 'You already have calls booked.',
+    link: 'This link is not valid.',
+    gone: 'This call was already cancelled or is over.',
+    mail: 'The confirmation mail could not be sent, so nothing was booked.',
+  };
+
+  async function api(path: string, body?: object) {
+    const response = await fetch(
+      path,
+      body
+        ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }
+        : undefined
+    );
+    const data = await response.json().catch(() => ({ error: 'down' }));
+    if (!response.ok) throw new Error(data.error || 'down');
+    return data;
+  }
+
+  function button(className: string, label: string, onClick: () => void) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = className;
+    el.textContent = label;
+    el.addEventListener('click', onClick);
+    return el;
+  }
+
+  function render() {
+    const free = new Set(slots.map(dayKey));
+    const months = [...new Set([...free].map((d) => d.slice(0, 7)))].sort();
+    if (!free.has(day)) day = [...free].sort()[0] || '';
+    if (!months.includes(month)) month = day.slice(0, 7);
+    if (!month) return fail('There are no free times right now.');
+
+    const [y, m] = month.split('-').map(Number);
+    $('bkMonth').textContent = format({ month: 'long', year: 'numeric' }, new Date(Date.UTC(y, m - 1, 15)), 'UTC');
+    $<HTMLButtonElement>('bkPrev').disabled = month === months[0];
+    $<HTMLButtonElement>('bkNext').disabled = month === months[months.length - 1];
+
+    const grid = $('bkDays');
+    grid.textContent = '';
+    const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
+    const count = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let n = 1; n <= count; n++) {
+      const key = `${month}-${String(n).padStart(2, '0')}`;
+      const el = button('bk-daybtn', String(n), () => {
+        day = key;
+        render();
+      });
+      el.disabled = !free.has(key);
+      el.setAttribute('aria-pressed', String(key === day));
+      grid.appendChild(el);
+    }
+
+    $('bkDay').textContent = format(
+      { weekday: 'long', day: 'numeric', month: 'long' },
+      new Date(`${day}T12:00:00Z`),
+      'UTC'
+    );
+    const times = $('bkTimes');
+    times.textContent = '';
+    const onDay = slots.filter((s) => dayKey(s) === day);
+    for (const [label, from, to] of PARTS) {
+      const part = onDay.filter((iso) => {
+        const hour = Number(format({ hour: '2-digit', hourCycle: 'h23' }, iso));
+        return hour >= from && hour < to;
+      });
+      if (!part.length) continue;
+      const heading = document.createElement('h4');
+      heading.className = 'bk-part';
+      heading.textContent = label;
+      const list = document.createElement('div');
+      list.className = 'bk-list';
+      for (const iso of part) {
+        list.appendChild(
+          button('bk-time', format({ hour: 'numeric', minute: '2-digit', hour12: true }, iso), () => pick(iso))
+        );
+      }
+      times.append(heading, list);
+    }
+  }
+
+  function fail(message: string) {
+    $('bkError').textContent = message;
+    show('error');
+  }
+
+  function done(title: string, text: string) {
+    $('bkDoneTitle').textContent = title;
+    $('bkDoneText').textContent = text;
+    show('done');
+  }
+
+  const track = () => (window as any).__track?.('meeting_booked', { method: 'site', page: location.pathname });
+
+  async function load() {
+    slots = (await api('/api/slots')).slots;
+    render();
+  }
+
+  async function pick(iso: string) {
+    chosen = iso;
+    if (change) {
+      if (!confirm(`Move your call to ${full(iso)}?`)) return;
+      try {
+        const moved = await api('/api/move', { change, start: iso });
+        done('Your call has a new time', `${full(moved.start)}. The new invite is on its way to ${moved.email}.`);
+      } catch (error: any) {
+        await again(error.message);
+      }
+      return;
+    }
+    $('bkWhen').textContent = `${full(iso)} (${zone.replace(/_/g, ' ')})`;
+    $('bkProblem').hidden = true;
+    show('form');
+    form.querySelector<HTMLInputElement>('[name=name]')!.focus();
+  }
+
+  async function again(code: string) {
+    alert(MESSAGES[code] || 'Something went wrong. Please try again.');
+    await load();
+    home();
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const problem = $('bkProblem');
+    submit.disabled = true;
+    submit.textContent = 'Booking…';
+    problem.hidden = true;
+    try {
+      const booked = await api('/api/book', {
+        ...Object.fromEntries(new FormData(form)),
+        start: chosen,
+        zone,
+        source,
+      });
+      track();
+      done(
+        'Your call is booked',
+        `${full(booked.start)}. A mail with the Google Meet link and calendar invite is on its way to ${booked.email}. If you do not see it, check spam.`
+      );
+    } catch (error: any) {
+      if (error.message === 'taken') {
+        await again('taken');
+      } else {
+        problem.textContent = MESSAGES[error.message] || 'The booking did not go through. Please try again.';
+        problem.hidden = false;
+      }
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Book the call';
+    }
+  });
+
+  $('bkBack').addEventListener('click', home);
+  $('bkPrev').addEventListener('click', () => step(-1));
+  $('bkNext').addEventListener('click', () => step(1));
+  function step(by: number) {
+    const [y, m] = month.split('-').map(Number);
+    month = new Date(Date.UTC(y, m - 1 + by, 1)).toISOString().slice(0, 7);
+    day = slots.map(dayKey).find((d) => d.startsWith(month)) || '';
+    render();
+  }
+
+  $('bkCancel').addEventListener('click', async () => {
+    if (!confirm('Cancel this call?')) return;
+    try {
+      const result = await api('/api/cancel', { change });
+      done('Your call is cancelled', `A note is on its way to ${result.email}.`);
+    } catch (error: any) {
+      fail(MESSAGES[error.message] || 'The call could not be cancelled.');
+    }
+  });
+
+  // Every time zone the browser knows, the visitor's own one chosen.
+  const zones: string[] = ((Intl as any).supportedValuesOf?.('timeZone') || [zone]).map((name: string) =>
+    name === 'Asia/Calcutta' ? 'Asia/Kolkata' : name
+  );
+  for (const name of zones.includes(zone) ? zones : [zone, ...zones]) {
+    zoneSelect.add(new Option(name.replace(/_/g, ' '), name, false, name === zone));
+  }
+  zoneSelect.addEventListener('change', () => {
+    zone = zoneSelect.value;
+    day = '';
+    month = '';
+    render();
+    if (change) current();
+  });
+
+  let currentStart = '';
+  const current = () => ($('bkCurrent').textContent = currentStart ? full(currentStart) : '');
+
+  (async () => {
+    try {
+      if (change) {
+        currentStart = (await api(`/api/booking?change=${encodeURIComponent(change)}`)).start;
+        current();
+      }
+      await load();
+      if (slots.length) home();
+    } catch (error: any) {
+      fail(MESSAGES[error.message] || 'The calendar is not available right now.');
+    }
+  })();
+</script>
