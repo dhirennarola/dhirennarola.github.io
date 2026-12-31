@@ -36,6 +36,8 @@ export default defineConfig({
   ],
   // Old GitHub-Pages-era URLs → new structure (emitted as static redirect pages)
   redirects: {
+    // Short clean address for the LinkedIn profile: the tag shows in Google Analytics only
+    '/linkedin': '/?utm_source=linkedin&utm_medium=social&utm_campaign=profile',
     // Legacy GitHub-Pages project path (dhirennarola.github.io/portfolio/…)
     // — github.io 301s preserve the /portfolio prefix, so catch it here
     '/portfolio': '/',
