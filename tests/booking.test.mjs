@@ -66,7 +66,8 @@ test('the calendar file invites the guest and cancels the same event', () => {
 
 test('the guest mail shows their own time and carries one invite', () => {
   const mail = guestMail({ kind: 'new', rules, booking, changeUrl: 'https://x/book/?change=1', now: NOW });
-  assert.match(mail.subject, /^Confirmed: .*8 January 2027.*7:00 pm/);
+  assert.equal(mail.subject, 'Asha Patel and Dhiren Narola');
+  assert.match(mail.text, /8 January 2027 at 7:00 pm/);
   assert.match(mail.html, /Join with Google Meet/);
   const raw = mime({ from: rules.host, to: booking, logo: 'aGk=', now: NOW, id: 'id1', ...mail });
   assert.match(raw, /Content-Type: text\/calendar; charset=UTF-8; method=REQUEST/);
@@ -271,7 +272,7 @@ test('a calendar shared later counts at once, holidays do not', () => {
 test('their title leads, the signature shows only the short site name', () => {
   const titled = { ...booking, topic: 'Odoo upgrade plan' };
   const mail = guestMail({ kind: 'new', rules, booking: titled, changeUrl: 'https://x/book/?change=1', now: NOW });
-  assert.match(mail.subject, /^Confirmed: Odoo upgrade plan: Asha Patel and Dhiren Narola, /);
+  assert.equal(mail.subject, 'Odoo upgrade plan: Asha Patel and Dhiren Narola');
   assert.match(unfold(mail.ics), /SUMMARY:Odoo upgrade plan: Asha Patel and Dhiren Narola/);
   assert.match(mail.html, /href="https:\/\/dhirennarola\.com\/\?utm_source=email&amp;utm_medium=email&amp;utm_campaign=booking"[^>]*>dhirennarola\.com</);
   assert.match(mail.text, /Best,\nDhiren Narola\nOdoo Architect and AI Engineer/);
@@ -282,4 +283,18 @@ test('a title with a web address is refused', async () => {
   const { call, events } = world();
   assert.equal((await call('POST', '/api/book', { ...form, topic: 'see www.spam.example' })).data.error, 'topic');
   assert.equal(events.size, 0);
+});
+
+test('new time and cancel mails stay in the first mail thread', async () => {
+  const { call, mails } = world();
+  await call('POST', '/api/book', form);
+  const change = changeToken(mails[0].raw);
+  await call('POST', '/api/move', { change, start: ist('2027-01-08', '22:00') });
+  await call('POST', '/api/cancel', { change });
+  const toGuest = mails.filter((m) => m.to === 'asha@example.com').map((m) => m.raw);
+  const head = (raw, name) => raw.match(new RegExp(`^${name}: (.*)$`, 'm'))?.[1].trim();
+  assert.equal(new Set(toGuest.map((r) => head(r, 'Subject'))).size, 1);
+  assert.equal(new Set(toGuest.map((r) => head(r, 'Message-ID'))).size, 3);
+  assert.equal(head(toGuest[1], 'In-Reply-To'), head(toGuest[0], 'Message-ID'));
+  assert.equal(head(toGuest[2], 'References'), head(toGuest[0], 'Message-ID'));
 });
