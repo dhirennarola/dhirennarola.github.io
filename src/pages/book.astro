@@ -21,7 +21,8 @@ import { callHours, otherCityHours } from '../data/callHours';
         <li>We talk about your Odoo setup, what is not working and what a good next step looks like.</li>
         <li>
           Call hours: {callHours.days}, {callHours.start} to {callHours.end} IST
-          (<span id="cityHours">{otherCityHours()}</span>).
+          (<span id="cityHours">{otherCityHours()}</span>),
+          and Saturday from {callHours.saturdayStart} IST.
         </li>
         <li>The calendar shows times in your own time zone.</li>
       </ul>
