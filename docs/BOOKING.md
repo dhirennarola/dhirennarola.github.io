@@ -29,5 +29,8 @@ Until the three secrets are set, the page says the calendar is not available.
 
 ## Going live
 
-The live site is static (GitHub Pages), so going live needs the Worker on a
-route of its own. That is a separate step, after the stage test.
+The live site is static (GitHub Pages). A second Worker, `dhirennarola-booking`
+(`wrangler.booking.jsonc`), answers only `dhirennarola.com/api/*` in front of it.
+Set its three secrets as above with `--config wrangler.booking.jsonc`, then
+`npx wrangler@4 deploy --config wrangler.booking.jsonc`. Deploy it before the
+page is merged, or the page says the calendar is not available.
