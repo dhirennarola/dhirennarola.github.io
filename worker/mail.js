@@ -107,9 +107,9 @@ export function calendarFile({ method, booking, description, host, now }) {
 }
 
 const words = {
-  new: { subject: 'Confirmed', heading: 'Your call is booked', method: 'REQUEST' },
-  moved: { subject: 'New time', heading: 'Your call has a new time', method: 'REQUEST' },
-  cancelled: { subject: 'Cancelled', heading: 'Your call is cancelled', method: 'CANCEL' },
+  new: { heading: 'Your call is booked', method: 'REQUEST' },
+  moved: { heading: 'Your call has a new time', method: 'REQUEST' },
+  cancelled: { heading: 'Your call is cancelled', method: 'CANCEL' },
 };
 
 const tagged = (rules, path = '/') =>
@@ -191,8 +191,13 @@ ${
 ${signature(rules)}`
   );
 
+  // Booked, moved and cancelled stay in one mail thread: the same subject,
+  // and each later mail points back to the first one.
+  const thread = `booking-${booking.id}`;
+
   return {
-    subject: `${w.subject}: ${name}, ${when(booking.start, booking.zone)}`,
+    subject: name,
+    ...(kind === 'new' ? { messageId: thread } : { messageId: `${thread}-${booking.sequence}`, inReplyTo: thread }),
     text,
     html,
     method: w.method,
@@ -229,7 +234,7 @@ export function ownerMail({ kind, rules, booking }) {
 }
 
 /** The whole mail as it goes to the mail server. `logo` is base64 PNG. */
-export function mime({ from, to, replyTo, subject, text, html, method, ics, logo, now, id }) {
+export function mime({ from, to, replyTo, subject, text, html, method, ics, logo, now, id, messageId, inReplyTo }) {
   const part = (type, content, extra = []) =>
     [`Content-Type: ${type}`, 'Content-Transfer-Encoding: base64', ...extra, '', content].join('\r\n');
   const multi = (kind, boundary, parts, params = '') =>
@@ -273,7 +278,8 @@ export function mime({ from, to, replyTo, subject, text, html, method, ics, logo
     ...(replyTo ? [`Reply-To: ${address(replyTo.name, replyTo.email)}`] : []),
     `Subject: ${headerText(subject)}`,
     `Date: ${new Date(now).toUTCString().replace('GMT', '+0000')}`,
-    `Message-ID: <${id}@dhirennarola.com>`,
+    `Message-ID: <${messageId || id}@dhirennarola.com>`,
+    ...(inReplyTo ? [`In-Reply-To: <${inReplyTo}@dhirennarola.com>`, `References: <${inReplyTo}@dhirennarola.com>`] : []),
     'MIME-Version: 1.0',
     content,
     '',
