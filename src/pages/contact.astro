@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BookingCalendar from '../components/BookingCalendar.astro';
 import { contact, engagement, availability, legal, whatsappUrl } from '../data/facts';
 import { breadcrumbs } from '../data/schema';
 ---
@@ -37,23 +38,14 @@ import { breadcrumbs } from '../data/schema';
       <div class="book-col reveal">
         <h2 class="col-title">Book the call directly</h2>
         <div class="card book-card">
-          <!-- The list says what the call covers, so Calendly's own event text is hidden
-               and the dates show straight away -->
+          <!-- The list says what the call covers, so the dates show straight away -->
           <ul class="check-list book-expect">
             <li>A clear picture of your situation and goals — in 30 minutes.</li>
             <li>My honest take on whether Odoo (or AI automation) is the right fit.</li>
             <li>Outline of scope, rough timeline, and next steps.</li>
             <li>If it's a rescue: an initial read on what's salvageable.</li>
           </ul>
-          <div
-            class="calendly-inline-widget book-frame"
-            data-url={`${contact.calendly}?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=2f7df6`}
-          >
-          </div>
-          <script src="https://assets.calendly.com/assets/external/widget.js" async is:inline></script>
-          <noscript>
-            <a href={contact.calendly} target="_blank" rel="noopener">Open the booking calendar <svg class="i-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-          </noscript>
+          <BookingCalendar />
         </div>
       </div>
 
@@ -312,16 +304,6 @@ import { breadcrumbs } from '../data/schema';
 
   .book-expect li {
     font-size: var(--text-sm);
-  }
-
-  .book-frame {
-    height: 880px; /* phones: Calendly stacks the event details above the month */
-  }
-
-  @media (min-width: 700px) {
-    .book-frame {
-      height: 700px;
-    }
   }
 
   .next-steps {
