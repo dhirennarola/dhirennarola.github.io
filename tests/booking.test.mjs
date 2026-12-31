@@ -8,6 +8,7 @@ import { sign, verify } from '../worker/token.js';
 import { calendarFile, guestMail, headerText, mime } from '../worker/mail.js';
 import { smtpSend } from '../worker/smtp.js';
 import { createApi } from '../worker/api.js';
+import { calendarGateway } from '../worker/calendar.js';
 
 // Thursday 31 December 2026, 12:00 India time.
 const NOW = Date.parse('2026-12-31T06:30:00Z');
@@ -297,4 +298,17 @@ test('new time and cancel mails stay in the first mail thread', async () => {
   assert.equal(new Set(toGuest.map((r) => head(r, 'Message-ID'))).size, 3);
   assert.equal(head(toGuest[1], 'In-Reply-To'), head(toGuest[0], 'Message-ID'));
   assert.equal(head(toGuest[2], 'References'), head(toGuest[0], 'Message-ID'));
+});
+
+test('a dropped read is asked once more, a booking never is', async () => {
+  let calls = 0;
+  const flaky = async () => {
+    calls += 1;
+    if (calls === 1) throw new Error('network');
+    return Response.json({ busy: [] });
+  };
+  assert.deepEqual(await calendarGateway('u', 'k', flaky)('busy', {}), { busy: [] });
+  calls = 0;
+  await assert.rejects(calendarGateway('u', 'k', flaky)('create', {}), /network/);
+  assert.equal(calls, 1);
 });
