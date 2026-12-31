@@ -111,15 +111,15 @@ const calendlyUrl = `${contact.calendly}?hide_gdpr_banner=1&primary_color=2f7df6
   const cityHours = document.getElementById('cityHours');
   if (cityHours) cityHours.textContent = otherCityHours();
 
-  // Calendly embed with the UTM values from this page's link, so each booking
+  // Calendly embed with the visitor's source (read in Base.astro), so each booking
   // shows which message or post it came from.
   const frame = document.getElementById('calendly');
   if (frame) {
-    const q = new URLSearchParams(location.search);
-    // Only the ones in the link: Calendly writes a missing value as "undefined".
+    const from: Record<string, string> = (window as any).__visitSource || {};
+    // Only the known ones: Calendly writes a missing value as "undefined".
     const utm: Record<string, string> = {};
     for (const key of ['source', 'medium', 'campaign', 'content', 'term']) {
-      const value = q.get(`utm_${key}`);
+      const value = from[`utm_${key}`];
       if (value) utm[`utm${key[0].toUpperCase()}${key.slice(1)}`] = value;
     }
     const s = document.createElement('script');

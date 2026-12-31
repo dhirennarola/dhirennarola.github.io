@@ -42,6 +42,10 @@ Open `https://dhirennarola.com/?my-device=1` once in each browser on each of our
 
 People always see only `dhirennarola.com`; the link behind it carries the tag.
 
+**Short links.** `src/data/shortLinks.ts` holds codes on our own domain (`/hello`, `/sales`, `/reach`, `/visit`, `/gmail`, `/mycv`, `/docs`, `/linkedin`). Each opens the home page with its source.
+
+**Clean address.** `Base.astro` reads the `utm_*` values on the first page, keeps them in the tab (`sessionStorage`, `visit-source`), gives Google Analytics the full address, and removes them from the address bar. Bookings read them from `window.__visitSource`. Never put `utm_*` on links inside the site: it would replace the real source.
+
 | Place | source / medium | campaign |
 |---|---|---|
 | Email signatures (Zoho) | email / email | `signature-hello`, `signature-sales`, `signature-outreach` |
