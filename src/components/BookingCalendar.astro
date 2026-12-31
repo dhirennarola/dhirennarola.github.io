@@ -116,9 +116,9 @@ import { contact } from '../data/facts';
   const zoneSelect = $<HTMLSelectElement>('bkZone');
   const change = new URLSearchParams(location.search).get('change');
 
-  // Which message or post the visitor came from (utm_* in the link).
-  const source = [...new URLSearchParams(location.search)]
-    .filter(([key]) => key.startsWith('utm_'))
+  // Which message or post the visitor came from (read in Base.astro, kept for the visit).
+  const from: Record<string, string> = (window as any).__visitSource || {};
+  const source = Object.entries(from)
     .map(([key, value]) => `${key.slice(4)}: ${value}`)
     .join(', ');
 
