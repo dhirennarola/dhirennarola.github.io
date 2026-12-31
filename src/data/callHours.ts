@@ -1,9 +1,10 @@
 /**
- * Call hours for the /book/ page: Monday to Saturday, 10:00 to 19:00 IST.
+ * Call hours for the /book/ page, in IST. Keep them in step with the times the
+ * calendar offers (worker/rules.js).
  * The other cities are worked out for the given day, so summer time in
  * London and Sydney is always right (IST itself never changes).
  */
-export const callHours = { days: 'Monday to Saturday', start: '10:00', end: '19:00' };
+export const callHours = { days: 'Monday to Friday', start: '14:00', end: '23:30', saturdayStart: '09:00' };
 
 export const callCities = [
   { name: 'Dubai', zone: 'Asia/Dubai' },
