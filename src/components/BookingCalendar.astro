@@ -40,7 +40,8 @@ import { contact } from '../data/facts';
     </div>
     <div class="bk-times">
       <h3 id="bkDay">Pick a day</h3>
-      <div id="bkTimes" class="bk-list"></div>
+      <p class="bk-small">30 minutes on Google Meet</p>
+      <div id="bkTimes"></div>
     </div>
   </div>
 
@@ -73,20 +74,28 @@ import { contact } from '../data/facts';
   .bk-small { font-size: var(--text-xs); color: var(--ink-faint); margin: var(--s-1) 0 var(--s-2); }
   .bk-current { border: 1px solid var(--accent-line); background: var(--accent-tint); border-radius: var(--radius); padding: var(--s-4); margin-bottom: var(--s-5); }
   .bk-current p { margin: 0; }
-  .bk-pick { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .bk-pick { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+  .bk-times { border-top: 1px solid var(--line); padding-top: var(--s-5); }
+  @media (min-width: 45em) {
+    .bk-pick { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+    .bk-times { border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 var(--s-6); }
+  }
   .bk-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-3); }
   .bk-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-1); }
   .bk-week { font-size: var(--text-2xs); color: var(--ink-faint); text-align: center; margin-bottom: var(--s-1); }
   .bk button { font: inherit; cursor: pointer; }
-  .bk-nav { width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); color: var(--ink-strong); }
+  .bk-nav { width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); border-radius: 50%; background: var(--bg-raised); color: var(--ink-strong); }
+  .bk-nav:not(:disabled):hover { border-color: var(--accent-strong); }
   .bk button:disabled { cursor: default; opacity: 0.4; }
-  .bk-daybtn { aspect-ratio: 1; border: 0; border-radius: var(--radius); background: none; color: var(--ink-faint); font-size: var(--text-sm) !important; }
+  .bk-daybtn { aspect-ratio: 1; border: 0; border-radius: 50%; background: none; color: var(--ink-faint); font-size: var(--text-sm) !important; }
   .bk-daybtn:not(:disabled) { background: var(--accent-tint); color: var(--accent-ink); font-weight: 650; }
+  .bk-daybtn:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--accent-strong); }
   .bk-daybtn[aria-pressed='true'] { background: var(--accent-strong) !important; color: #fff !important; }
   .bk-zone { display: grid; gap: var(--s-1); margin-top: var(--s-4); font-size: var(--text-xs); color: var(--ink-faint); }
-  .bk-list { display: grid; gap: var(--s-2); margin-top: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); max-height: 20rem; overflow-y: auto; }
-  .bk-time { padding: var(--s-2); border: 1px solid var(--accent-line); border-radius: var(--radius); background: var(--bg-raised); color: var(--accent-ink); font-weight: 650; font-size: var(--text-sm) !important; }
-  .bk-time:hover { border-color: var(--accent-strong); }
+  .bk-part { margin: var(--s-4) 0 var(--s-2); font-size: var(--text-2xs); font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+  .bk-list { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr)); }
+  .bk-time { padding: 0.55rem var(--s-2); border: 1px solid var(--accent-line); border-radius: var(--radius); background: var(--bg-raised); color: var(--accent-ink); font-weight: 650; font-size: var(--text-sm) !important; white-space: nowrap; }
+  .bk-time:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
   .bk-link { border: 0; background: none; padding: 0; color: var(--accent-strong); text-decoration: underline; font-size: var(--text-sm) !important; }
   .bk-form { display: grid; gap: var(--s-4); max-width: 30rem; }
   .bk-form label { display: grid; gap: var(--s-1); font-size: var(--text-sm); font-weight: 600; color: var(--ink-strong); }
@@ -119,6 +128,14 @@ import { contact } from '../data/facts';
   let month = ''; // "2027-01"
   let day = ''; // "2027-01-08"
   let chosen = '';
+
+  // Times are grouped by the hour in the visitor's own zone.
+  const PARTS: [string, number, number][] = [
+    ['Morning', 0, 12],
+    ['Afternoon', 12, 17],
+    ['Evening', 17, 21],
+    ['Night', 21, 24],
+  ];
 
   const show = (...names: string[]) => {
     root.querySelectorAll<HTMLElement>('[data-view]').forEach((el) => {
@@ -198,12 +215,26 @@ import { contact } from '../data/facts';
       new Date(`${day}T12:00:00Z`),
       'UTC'
     );
-    const list = $('bkTimes');
-    list.textContent = '';
-    for (const iso of slots.filter((s) => dayKey(s) === day)) {
-      list.appendChild(
-        button('bk-time', format({ hour: 'numeric', minute: '2-digit', hour12: true }, iso), () => pick(iso))
-      );
+    const times = $('bkTimes');
+    times.textContent = '';
+    const onDay = slots.filter((s) => dayKey(s) === day);
+    for (const [label, from, to] of PARTS) {
+      const part = onDay.filter((iso) => {
+        const hour = Number(format({ hour: '2-digit', hourCycle: 'h23' }, iso));
+        return hour >= from && hour < to;
+      });
+      if (!part.length) continue;
+      const heading = document.createElement('h4');
+      heading.className = 'bk-part';
+      heading.textContent = label;
+      const list = document.createElement('div');
+      list.className = 'bk-list';
+      for (const iso of part) {
+        list.appendChild(
+          button('bk-time', format({ hour: 'numeric', minute: '2-digit', hour12: true }, iso), () => pick(iso))
+        );
+      }
+      times.append(heading, list);
     }
   }
 
