@@ -38,7 +38,10 @@ export function guest(input) {
   // A name that is a web address is how spam reaches other people's inboxes.
   if (!name || /https?:|www\.|\//i.test(name)) throw new Refused(400, 'name');
   if (!EMAIL.test(email)) throw new Refused(400, 'email');
+  const topic = clean(input.topic, 80).replace(/\s+/g, ' ');
+  if (/https?:|www\./i.test(topic)) throw new Refused(400, 'topic');
   return {
+    topic,
     name,
     email,
     zone: zoneName(input.zone),

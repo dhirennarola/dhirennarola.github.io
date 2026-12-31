@@ -99,7 +99,7 @@ function create_(input) {
 
     var event = Calendar.Events.insert(
       {
-        summary: input.name + ' and Dhiren Narola',
+        summary: (input.topic ? input.topic + ': ' : '') + input.name + ' and Dhiren Narola',
         description: input.title + '\n\nCompany: ' + (input.company || '-') + '\nAbout: ' + (input.about || '-') + '\nCame from: ' + (input.source || '-'),
         start: { dateTime: input.start },
         end: { dateTime: input.end },
@@ -110,7 +110,7 @@ function create_(input) {
         extendedProperties: {
           private: {
             booking: '1', role: 'call', email: input.email, name: input.name, zone: input.zone,
-            company: input.company, about: input.about, source: input.source, sequence: '0',
+            company: input.company, about: input.about, source: input.source, topic: input.topic || '', sequence: '0',
           },
         },
       },
@@ -149,6 +149,7 @@ function view_(event) {
     company: p.company || '',
     about: p.about || '',
     source: p.source || '',
+    topic: p.topic || '',
     sequence: Number(p.sequence),
   };
 }

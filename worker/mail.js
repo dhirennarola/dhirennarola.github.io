@@ -72,6 +72,10 @@ const fold = (line) => {
   return out;
 };
 
+/** Their own title first, if they gave one; the two names last. */
+export const meetingName = (booking, host) =>
+  `${booking.topic ? `${booking.topic}: ` : ''}${booking.name} and ${host.name}`;
+
 export function calendarFile({ method, booking, description, host, now }) {
   const cancelled = method === 'CANCEL';
   return [
@@ -86,7 +90,7 @@ export function calendarFile({ method, booking, description, host, now }) {
     `DTSTAMP:${icsDate(new Date(now).toISOString())}`,
     `DTSTART:${icsDate(booking.start)}`,
     `DTEND:${icsDate(booking.end)}`,
-    `SUMMARY:${icsText(`${booking.name} and ${host.name}`)}`,
+    `SUMMARY:${icsText(meetingName(booking, host))}`,
     `DESCRIPTION:${icsText(description)}`,
     `LOCATION:${icsText(booking.meet)}`,
     `URL:${booking.meet}`,
@@ -108,6 +112,17 @@ const words = {
   cancelled: { subject: 'Cancelled', heading: 'Your call is cancelled', method: 'CANCEL' },
 };
 
+const tagged = (rules, path = '/') =>
+  `${rules.site}${path}?utm_source=email&utm_medium=email&utm_campaign=booking`;
+
+function signature(rules) {
+  const link = 'color:#1e63d6;text-decoration:none';
+  return `<p style="margin:26px 0 0;font-size:14px;line-height:1.6;color:#1f2d40">Best,<br>
+<strong style="color:#0e1b2e">${escapeHtml(rules.host.name)}</strong><br>
+<span style="color:#56667c">Odoo Architect and AI Engineer</span><br>
+<a href="${escapeHtml(tagged(rules))}" style="${link}">dhirennarola.com</a> &nbsp;·&nbsp; <a href="mailto:${rules.host.email}" style="${link}">${rules.host.email}</a></p>`;
+}
+
 function page(rules, heading, inner) {
   return `<!doctype html><html lang="en"><body style="margin:0;background:#f2f5f8;font-family:Inter,Segoe UI,Arial,sans-serif;color:#1f2d40">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f8"><tr><td align="center" style="padding:24px 12px">
@@ -115,15 +130,13 @@ function page(rules, heading, inner) {
 <tr><td style="padding:22px 28px;border-bottom:3px solid #2f7df6">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
 <td><img src="cid:logo" width="44" height="44" alt="${escapeHtml(rules.host.name)}" style="display:block;border:0;border-radius:8px"></td>
-<td style="padding-left:12px;font-size:16px;font-weight:700;color:#0e1b2e">${escapeHtml(rules.host.name)}<br><span style="font-size:13px;font-weight:400;color:#56667c">Odoo Architect &amp; AI Engineer</span></td>
+<td style="padding-left:12px;font-size:16px;font-weight:700;color:#0e1b2e">${escapeHtml(rules.host.name)}<br><span style="font-size:13px;font-weight:400;color:#56667c">Odoo Architect and AI Engineer</span></td>
 </tr></table></td></tr>
 <tr><td style="padding:28px">
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#0e1b2e">${escapeHtml(heading)}</h1>
 ${inner}
 </td></tr>
-<tr><td style="padding:16px 28px;border-top:1px solid #e0e6ed;font-size:12px;color:#56667c">
-<a href="${rules.site}" style="color:#1e63d6">dhirennarola.com</a> &nbsp;·&nbsp; <a href="mailto:${rules.host.email}" style="color:#1e63d6">${rules.host.email}</a>
-</td></tr></table></td></tr></table></body></html>`;
+</table></td></tr></table></body></html>`;
 }
 
 /** Subject, text, html and calendar file for the person who booked. */
@@ -131,6 +144,7 @@ export function guestMail({ kind, rules, booking, changeUrl, now }) {
   const w = words[kind];
   const at = `${when(booking.start, booking.zone)} (${booking.zone.replace(/_/g, ' ')})`;
   const gone = kind === 'cancelled';
+  const name = meetingName(booking, rules.host);
   const description = gone
     ? 'This call is cancelled.'
     : `Google Meet: ${booking.meet}\nChange or cancel: ${changeUrl}`;
@@ -144,14 +158,17 @@ export function guestMail({ kind, rules, booking, changeUrl, now }) {
     '',
     intro,
     '',
-    `${rules.title}`,
+    name,
+    rules.title,
     at,
     ...(gone
-      ? ['', `Book another time: ${rules.site}/book/`]
+      ? ['', 'Book another time: dhirennarola.com/book']
       : ['', `Join with Google Meet: ${booking.meet}`, `Change or cancel: ${changeUrl}`]),
     '',
+    'Best,',
     rules.host.name,
-    rules.site,
+    'Odoo Architect and AI Engineer',
+    `dhirennarola.com · ${rules.host.email}`,
   ].join('\n');
 
   const button = (href, label) =>
@@ -162,19 +179,20 @@ export function guestMail({ kind, rules, booking, changeUrl, now }) {
     w.heading,
     `<p style="margin:0 0 16px;font-size:15px;line-height:1.6">${escapeHtml(intro)}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f8;border-radius:6px"><tr><td style="padding:14px 16px;font-size:15px;line-height:1.6">
-<strong style="color:#0e1b2e">${escapeHtml(rules.title)}</strong><br>${gone ? `<s>${escapeHtml(at)}</s>` : escapeHtml(at)}
+<strong style="color:#0e1b2e">${escapeHtml(name)}</strong><br>${escapeHtml(rules.title)}<br>${gone ? `<s>${escapeHtml(at)}</s>` : escapeHtml(at)}
 </td></tr></table>
 ${
   gone
-    ? button(`${rules.site}/book/`, 'Book another time')
+    ? button(tagged(rules, '/book/'), 'Book another time')
     : `${button(booking.meet, 'Join with Google Meet')}
 <p style="margin:0;font-size:13px;color:#56667c">Link: <a href="${escapeHtml(booking.meet)}" style="color:#1e63d6">${escapeHtml(booking.meet)}</a></p>
 <p style="margin:12px 0 0;font-size:13px;color:#56667c">Need another time? <a href="${escapeHtml(changeUrl)}" style="color:#1e63d6">Change or cancel</a></p>`
-}`
+}
+${signature(rules)}`
   );
 
   return {
-    subject: `${w.subject}: ${rules.title}, ${when(booking.start, booking.zone)}`,
+    subject: `${w.subject}: ${name}, ${when(booking.start, booking.zone)}`,
     text,
     html,
     method: w.method,
@@ -188,6 +206,7 @@ export function ownerMail({ kind, rules, booking }) {
   const label = { new: 'New Event', moved: 'Updated', cancelled: 'Canceled' }[kind];
   const lines = [
     `Invitee: ${booking.name}`,
+    `Meeting title: ${booking.topic || '-'}`,
     `Invitee email: ${booking.email}`,
     `Time (India): ${when(booking.start, zone)}`,
     `Their time: ${when(booking.start, booking.zone)} (${booking.zone})`,

@@ -51,6 +51,7 @@ import { contact } from '../data/facts';
     <label>Name *<input name="name" required maxlength="80" autocomplete="name" /></label>
     <label>Email *<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
     <label>Company name and website<input name="company" maxlength="200" autocomplete="organization" /></label>
+    <label>Meeting title (optional)<input name="topic" maxlength="80" placeholder="For example: Odoo upgrade plan" /></label>
     <label
       >What would you like to talk about?
       <textarea name="about" rows="4" maxlength="1000" placeholder="Your Odoo version, what is not working or what you want to build."></textarea>
@@ -155,6 +156,7 @@ import { contact } from '../data/facts';
     taken: 'That time was just taken. Please pick another.',
     email: 'Please check your email address.',
     name: 'Please enter your name, without web addresses.',
+    topic: 'Please write the meeting title without web addresses.',
     limit: 'You already have calls booked.',
     link: 'This link is not valid.',
     gone: 'This call was already cancelled or is over.',
