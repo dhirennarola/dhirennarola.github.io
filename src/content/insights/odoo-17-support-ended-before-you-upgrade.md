@@ -55,6 +55,8 @@ Run the upgrade on a copy of your database. Let the people who use the system ev
 
 My usual order is: drop what you can, fix the red modules, test the data, then plan the cutover for a quiet week. A rough effort range at the start stops surprises later.
 
+If an upgrade has already stalled, or a partner left it half done, that is a different job: see [Odoo project rescue](/services/erp-rescue/).
+
 ## Want this done for your system?
 
 I offer a one-page upgrade check, by email, in two working days, with no call needed. It covers the custom modules that will break, the data checks, a rough effort range and the order of work. Fill in the short form on the [Odoo upgrade check page](/services/upgrade-readiness/).

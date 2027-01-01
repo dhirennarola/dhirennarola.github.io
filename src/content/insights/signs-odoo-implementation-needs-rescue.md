@@ -9,7 +9,7 @@ readingTime: '6 min'
 
 Almost no ERP project fails suddenly. It drifts, and everyone feels it long before anyone says it.
 
-I take on Odoo rescue work: stalled builds, broken go-lives, partners who disappeared. These are the signs I see over and over, usually months before the project is officially "in trouble."
+I take on [Odoo rescue work](/services/erp-rescue/): stalled builds, broken go-lives, partners who disappeared. These are the signs I see over and over, usually months before the project is officially "in trouble."
 
 ## The seven signs
 
