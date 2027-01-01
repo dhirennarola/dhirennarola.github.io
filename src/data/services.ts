@@ -25,6 +25,10 @@ export interface Service {
   ways?: { option: string; fits: string; price: string }[];
   /** Optional ruled list of promises, shown under the table */
   safeguards?: { title: string; points: string[] };
+  /** Optional three-column guide tables, shown after the approach */
+  guides?: { eyebrow: string; title: string; intro?: string; head: string[]; rows: string[][] }[];
+  /** Optional checklist, shown after the guide tables */
+  checklist?: { eyebrow: string; title: string; intro: string; points: string[]; more?: { label: string; href: string } };
 }
 
 export const services: Service[] = [
@@ -110,8 +114,8 @@ export const services: Service[] = [
     nav: 'ERP Rescue',
     name: 'ERP Rescue & Recovery',
     pill: { label: 'Urgent work, handled calmly', kind: 'rescue' },
-    headline: 'Your Odoo project went wrong. That’s recoverable, and you’re not alone.',
-    lede: 'I specialize in ERP projects that have gone wrong: stalled builds, broken go-lives and partners who vanished. You get a rapid independent assessment, an honest verdict and a fixed-quote recovery.',
+    headline: 'ERP rescue for Odoo projects that went wrong.',
+    lede: 'It is recoverable, and you’re not alone. I do Odoo rescue work for stalled builds, broken go-lives and partners who vanished. You get a rapid independent assessment, an honest verdict and a fixed-quote recovery.',
     metaTitle: 'ERP Rescue Services for Failed Odoo Projects | Dhiren Narola',
     metaDescription:
       'ERP rescue for failed or stalled Odoo implementations: an independent assessment in days, a clear verdict on what to keep, and a fixed-quote recovery plan.',
@@ -156,8 +160,8 @@ export const services: Service[] = [
     ],
     proof: {
       stats: [
-        { value: '3 → 1', label: 'systems consolidated in one rescue' },
-        { value: '50%', label: 'error reduction post-rescue' },
+        { value: '3 → 1', label: 'systems joined into one Odoo (pharma)' },
+        { value: '50%', label: 'fewer tracking errors, same project' },
         { value: 'Days', label: 'to an honest verdict' },
       ],
       caseStudy: { slug: 'pharma-manufacturing-erp', label: 'Pharma manufacturer: 3 systems into 1' },
@@ -177,10 +181,80 @@ export const services: Service[] = [
         a: 'Most assessments complete within 2–3 days of focused work and are quoted as a small fixed fee up front. Remediation scope comes out of the audit, and you’ll have a written quote before committing to anything further.',
       },
       {
+        q: 'Can you take over an Odoo project another partner built?',
+        a: 'Yes. That is what most rescue work is. I need access to the system, the custom code and the original scope. If some of that is missing, the assessment starts with what you have and lists what to ask for.',
+      },
+      {
+        q: 'Can our current partner stay involved?',
+        a: 'Yes, if you want that. Some companies only need an independent read and a clear plan that their own partner then follows. The report is yours to share.',
+      },
+      {
+        q: 'Do you rescue ERP systems other than Odoo?',
+        a: 'My rescue work is on Odoo. If you are on another ERP and thinking of moving to Odoo, I can assess that move and tell you honestly if it makes sense.',
+      },
+      {
         q: 'How fast can you start?',
         a: 'Rescue work is triaged first, so urgent assessments usually start within days. If invoicing or payroll is down, say so and it jumps the queue.',
       },
     ],
+    guides: [
+      {
+        eyebrow: 'What a rescue covers',
+        title: 'Common problems in a failed Odoo implementation',
+        intro: 'Most rescue calls start with one of these. The fix depends on the cause, so I look before I quote.',
+        head: ['What you see', 'What I check', 'What usually comes next'],
+        rows: [
+          ['Go-live keeps moving', 'The scope, the open work and who decides', 'A shorter list, one owner, and a date based on finished work'],
+          ['Custom modules break or block an upgrade', 'Each module against what standard Odoo does in your version', 'Keep it, fix it, or replace it with a standard feature'],
+          ['Stock, invoices and reports don’t match', 'Setup, opening balances, stock valuation, and a few documents traced to the ledger', 'Fix the cause first, then correct the data with your finance team'],
+          ['Odoo is slow', 'Custom code, database queries, scheduled jobs and the server', 'Fix what the measurements show before paying for a bigger server'],
+          ['The partner has stopped answering', 'Who holds the access, the code, the hosting and the backups', 'Your company gets control of all four before new work starts'],
+          ['Users went back to spreadsheets', 'The daily steps they avoid, and why', 'Fix those steps, then train people on their own data'],
+        ],
+      },
+      {
+        eyebrow: 'Rescue or rebuild',
+        title: 'Should you fix your Odoo or start again?',
+        intro: 'The answer is often different for each part of the system, so the verdict goes part by part.',
+        head: ['Your situation', 'My usual advice', 'Why'],
+        rows: [
+          ['Standard apps fit and the custom code is limited', 'Rescue', 'The base is sound. The problems are in setup, data or training.'],
+          ['Customers, products and balances can be corrected', 'Rescue', 'Clean data is most of the value you already paid for.'],
+          ['Custom code replaces standard accounting or stock logic', 'Rebuild that part', 'It breaks with each upgrade, and nobody can trust the numbers.'],
+          ['The process was never agreed with the people who do it', 'Rebuild that part', 'Better code will not fix the wrong workflow.'],
+          ['The version is out of support and the modules are not worth moving', 'Start fresh, keep the data', 'A clean database on a supported version can cost less than moving old code.'],
+        ],
+      },
+      {
+        eyebrow: 'Steps and cost',
+        title: 'What an Odoo rescue costs, step by step',
+        intro: 'You decide after every step. Nothing starts without a written price.',
+        head: ['Step', 'What happens', 'Price'],
+        rows: [
+          ['1. First call', '30 minutes. You describe the problem, and I tell you if I am the right person.', 'Free'],
+          ['2. Assessment', '2–3 days of focused work on the system, the code and the original requirements.', 'Small fixed fee, agreed first'],
+          ['3. Verdict', 'A written report: what to keep, fix or rebuild, in what order.', 'Included in the assessment'],
+          ['4. First workflow', 'The most painful flow is made reliable and goes live.', 'Fixed quote'],
+          ['5. The rest of the plan', 'The remaining work, tested by your users, with documents and training.', 'Fixed quote. Typical engagements start at $2,000.'],
+        ],
+      },
+    ],
+    checklist: {
+      eyebrow: 'Changing partner',
+      title: 'Before you change your Odoo partner, get these',
+      intro: 'Ask for them while the relationship is still polite. They belong in your company’s name, whoever does the next work.',
+      points: [
+        'A full database backup with the filestore (attachments and images), and proof that it restores',
+        'Administrator access to Odoo, and to the hosting: Odoo.sh, the server or the cloud account',
+        'The Git repositories with every custom module, with their history',
+        'Your Odoo subscription number, registered to your company',
+        'The domain, DNS and email settings that Odoo uses',
+        'Accounts and keys for payments, shipping, banks and e-invoicing',
+        'The signed scope, the change requests and the list of open tasks',
+        'A list of everything that connects to Odoo, and who looks after each one',
+      ],
+      more: { label: '7 signs your Odoo implementation needs a rescue', href: '/insights/signs-odoo-implementation-needs-rescue/' },
+    },
     ctaTitle: 'Get an honest read on your stalled project.',
     whatsappMsg: 'Hi Dhiren, our Odoo project is in trouble and I need a rescue assessment.',
   },
