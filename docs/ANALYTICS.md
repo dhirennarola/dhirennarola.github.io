@@ -14,8 +14,8 @@
 | How far they scrolled | Reports → Engagement → Events → **`scroll_depth`** | Fires at 25 / 50 / 75 / 100 % per page |
 | Which links they clicked out | Event **`outbound_click`** (LinkedIn/GitHub/Odoo store) + `click` (Enhanced Measurement) | |
 | Did they reach the meeting page | Pages report → `/contact` and `/book` page_views | `/book/` is the direct booking page used in outreach links (noindex, not in the menu) |
-| Did they *intend* to book | Event **`book_call_click`** | Any "Book a call" button / Calendly / contact link |
-| **Did they actually book a meeting** | Event **`meeting_booked`** | Fired when Calendly confirms the booking inside the embed; `page` = `/contact/` or `/book/` |
+| Did they *intend* to book | Event **`book_call_click`** | Any "Book a call" button or contact link |
+| **Did they actually book a meeting** | Event **`meeting_booked`** | Fired when the site's own calendar confirms the booking; `page` = `/contact/` or `/book/` |
 | Did they send an inquiry | Event **`generate_lead`** | Contact form success — carries budget/timeline/company-size (no PII) |
 | Did they contact you another way | Event **`contact_click`** | `method` = email / phone / whatsapp |
 | Did they download the résumé | Event **`file_download`** | |
@@ -56,6 +56,6 @@ People always see only `dhirennarola.com`; the link behind it carries the tag.
 | Clutch profile | clutch / profile | already set |
 
 ## Honest limits (so expectations are right)
-- GA4 is **pseudonymous** — it shows a device/session, its city, source, and everything it did, but **not a person's name or email**. You get the actual identity only when they book (Calendly gives you their details) or submit the form (lands in your inbox). GA4 tells you *how many* and *from where*; the booking/inbox tells you *who*.
+- GA4 is **pseudonymous** — it shows a device/session, its city, source, and everything it did, but **not a person's name or email**. You get the actual identity only when they book (the booking mail gives you their details) or submit the form (lands in your inbox). GA4 tells you *how many* and *from where*; the booking/inbox tells you *who*.
 - IP anonymization is on, and the `/privacy` page discloses Google Analytics. If you start taking EU/UK clients seriously, add a consent banner (Google Consent Mode v2) — flagged but not urgent.
 - Cloudflare Web Analytics (separate, cookieless) also runs on the domain via Cloudflare; it's independent of GA4.

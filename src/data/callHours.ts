@@ -6,6 +6,9 @@
  */
 export const callHours = { days: 'Monday to Friday', start: '14:00', end: '23:30', saturdayStart: '09:00' };
 
+/** The same hours in short form, for the phone card on /contact. */
+export const callHoursShort = `Mon–Fri ${callHours.start}–${callHours.end}, Sat from ${callHours.saturdayStart} IST`;
+
 export const callCities = [
   { name: 'Dubai', zone: 'Asia/Dubai' },
   { name: 'London', zone: 'Europe/London' },

@@ -50,6 +50,8 @@ Discovery call: https://dhirennarola.com/book/
 
 ## Insights
 
+- [E-invoicing deadlines in 2027 that touch Odoo: UAE, Saudi Wave 25, Poland, Belgium](https://dhirennarola.com/insights/einvoicing-deadlines-2027-odoo/)
+- [Odoo 17 support has ended: what to check before you upgrade](https://dhirennarola.com/insights/odoo-17-support-ended-before-you-upgrade/)
 - [ZATCA Phase 2 e-invoicing in Odoo: a practical implementation guide](https://dhirennarola.com/insights/zatca-phase-2-odoo-guide/)
 - [Signs your Odoo implementation needs rescue](https://dhirennarola.com/insights/signs-odoo-implementation-needs-rescue/)
 - [Where AI fits in your ERP](https://dhirennarola.com/insights/where-ai-fits-in-your-erp/)

@@ -45,7 +45,7 @@ markup is. Each of these is a crawlable path to the site:
 
 - [ ] LinkedIn profile → Contact info → Website = `https://dhirennarola.com`.
 - [ ] LinkedIn headline + experience updated to match the site
-      (22 implementations, 13 countries, Synodica ended Jul 2026,
+      (25 implementations, 14 countries, Synodica ended Jul 2026,
       independent 2026–).
 - [ ] GitHub profile README + profile "Website" field.
 - [ ] Odoo App Store publisher profile.
@@ -82,5 +82,3 @@ that are published live. Resolve or remove each:
       `src/data/facts.ts` holds the canonical 13. The continent count is now
       derived from that list, but the grid is not — adding a country means
       editing two places. Worth wiring the grid to the data.
-- [ ] Calendly still uses the `dhnarola12` account slug. Works fine; rename
-      only if you want the URL cleaner.

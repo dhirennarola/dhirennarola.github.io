@@ -51,5 +51,5 @@ Regenerate branded images (OG card, icons) after design changes: `npm run og`
 - [ ] LinkedIn headline + experience updated to match site (25 implementations / 14 countries, Synodica ended Jul 2026, independent 2026–)
 - [ ] Search `TODO(Dhiren)` across `src/` — resolve or accept each
 - [ ] Test contact form (submit → lands in inbox → /thanks page)
-- [ ] Test Calendly booking end-to-end
+- [ ] Test a booking on `/book/` end-to-end
 - [ ] Old repo ZIP backup taken

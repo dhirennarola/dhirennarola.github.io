@@ -8,7 +8,7 @@ Built with [Astro](https://astro.build) as a fully static site; deployed to GitH
 - **Astro 5** — static output, content collections, image optimization
 - **Vanilla CSS design system** — `src/styles/tokens.css` holds every color/space/type token
 - **No client framework** — a few small vanilla scripts (reveals, nav, form)
-- **Web3Forms** (contact form) · **Calendly** (booking) · **GA4** (analytics, ID in `src/data/facts.ts`)
+- **Web3Forms** (contact form) · **own booking calendar** (see `docs/BOOKING.md`) · **GA4** (analytics, ID in `src/data/facts.ts`)
 
 ## Project map
 

@@ -3,24 +3,26 @@ title: 'E-invoicing deadlines in 2027 that touch Odoo: UAE, Saudi Wave 25, Polan
 metaTitle: 'E-Invoicing Deadlines 2027: UAE, Saudi, Poland, Belgium'
 description: 'Verified 2027 e-invoicing dates for UAE, Saudi Arabia (ZATCA Wave 25), Poland (KSeF) and Belgium, with what to check in your Odoo system.'
 publishDate: 2026-11-21
-updatedDate: 2026-12-24
+updatedDate: 2027-01-02
 topic: 'Compliance'
 readingTime: '4 min'
 ---
 
 I checked each date below on an official government page on 21 November 2026. Where I could not confirm a date, I say so. Rules change, so check the source before you act.
 
-## UAE: 1 January 2027 for large businesses
+**Where things stand on 2 January 2027:** the 1 January dates for large UAE businesses and for the last group in Poland have passed, so both rules now apply. The next date is ZATCA Wave 25 in Saudi Arabia, on 1 February 2027.
+
+## UAE: large businesses since 1 January 2027, smaller ones from 1 July
 
 The UAE Ministry of Finance runs a Peppol-based system. You must use an Accredited Service Provider (ASP). The dates:
 
-- **Businesses with revenue of AED 50 million or more:** appoint an ASP by **30 October 2026** and go live on **1 January 2027**. The appointment date was 31 July 2026 before the Ministry's May 2026 change. The go-live date did not move.
+- **Businesses with revenue of AED 50 million or more:** the ASP had to be appointed by **30 October 2026**, and the go-live date was **1 January 2027**. The Ministry's May 2026 change moved the appointment date from 31 July 2026. It did not move the go-live date.
 - **Smaller businesses:** appoint an ASP by **31 March 2027** and go live on **1 July 2027**.
 - **Government entities:** appoint by 31 March 2027 and go live on 1 October 2027.
 
 Sources: the Ministry of Finance announcements of 29 September 2025 and 10 May 2026, and Ministerial Decision No. 66 of 2026 on mof.gov.ae.
 
-If you are a large business and have no ASP yet, the appointment date has already passed. Fix that first.
+If you are a large business and have no ASP yet, both dates have passed. Fix that first.
 
 ## Saudi Arabia: ZATCA Wave 25, by 1 February 2027
 
@@ -30,11 +32,11 @@ ZATCA's rule is that later waves are told at least six months ahead. I found no 
 
 For how the integration works in practice, read my [ZATCA Phase 2 guide](/insights/zatca-phase-2-odoo-guide/).
 
-## Poland: KSeF is mandatory for everyone from 1 January 2027
+## Poland: KSeF is mandatory for everyone since 1 January 2027
 
-Poland's KSeF started on 1 February 2026 for the largest taxpayers and on 1 April 2026 for most others. From **1 January 2027** it applies to all remaining taxpayers, including the smallest ones (invoiced sales up to PLN 10,000 gross a month).
+Poland's KSeF started on 1 February 2026 for the largest taxpayers and on 1 April 2026 for most others. Since **1 January 2027** it applies to all remaining taxpayers, including the smallest ones (invoiced sales up to PLN 10,000 gross a month).
 
-**Update, 24 December 2026:** the delay to KSeF fines is now law. The President signed the act on 16 December 2026, and it puts fines for KSeF errors back by one year, so they do not apply during 2027. The start date for using KSeF does not change, so this is not a reason to wait. Sources: [the President's announcement of 16 December](https://www.prezydent.pl/aktualnosci/wydarzenia/dwanascie-ustaw-z-podpisem-prezydenta-rp,134342) and gov.pl/web/finanse.
+**Update, 24 December 2026:** the delay to KSeF fines is now law. The President signed the act on 16 December 2026, and it puts fines for KSeF errors back by one year, so they do not apply during 2027. The start date for using KSeF did not change, so this is not a reason to wait. Sources: [the President's announcement of 16 December](https://www.prezydent.pl/aktualnosci/wydarzenia/dwanascie-ustaw-z-podpisem-prezydenta-rp,134342) and gov.pl/web/finanse.
 
 ## Belgium: no 2027 date I can confirm
 

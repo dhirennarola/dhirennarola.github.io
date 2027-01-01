@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import BookingCalendar from '../components/BookingCalendar.astro';
 import { contact, engagement, availability, legal, whatsappUrl } from '../data/facts';
+import { callHoursShort } from '../data/callHours';
 import { breadcrumbs } from '../data/schema';
 ---
 
@@ -160,7 +161,7 @@ import { breadcrumbs } from '../data/schema';
           </a>
           <a href={`tel:${contact.phoneDisplay.replace(/[^+\d]/g, '')}`} class="card card--hover alt-card">
             <strong>Prefer a call?</strong>
-            <span>{contact.phoneDisplay} — Mon–Sat, 10am–7pm IST</span>
+            <span>{contact.phoneDisplay} — {callHoursShort}</span>
           </a>
         </div>
       </div>
