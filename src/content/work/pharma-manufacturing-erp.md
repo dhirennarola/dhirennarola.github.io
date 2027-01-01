@@ -122,4 +122,6 @@ Pharma manufacturing is unforgiving: batches must be traceable, quality checks d
 - **In regulated manufacturing, QC placement matters more than QC features.** Moving checks to where defects occur did more than any configuration option.
 - **Cost analytics are the executive hook.** The dashboards weren't in the original scope conversation, but they became the feature leadership talks about most.
 
+Is your own Odoo project stuck, or do your systems still not agree? See how I run [ERP rescue](/services/erp-rescue/).
+
 > Client identity withheld under NDA. Reference available privately on request.

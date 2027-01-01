@@ -115,6 +115,39 @@ const pillClass =
     </div>
   </section>
 
+  {service.guides?.map((guide, i) => (
+    <section class:list={['section', i % 2 === 1 && 'section--subtle']}>
+      <div class="container">
+        <SectionHeader eyebrow={guide.eyebrow} title={guide.title} desc={guide.intro} />
+        <div class="ways guide reveal" role="table" aria-label={guide.title}>
+          <div class="ways-row ways-head" role="row">
+            {guide.head.map((h) => <span role="columnheader">{h}</span>)}
+          </div>
+          {guide.rows.map(([first, ...rest]) => (
+            <div class="ways-row" role="row">
+              <strong role="cell">{first}</strong>
+              {rest.map((cell, c) => <span role="cell" data-label={guide.head[c + 1]}>{cell}</span>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {service.checklist && (
+    <section class="section section--subtle">
+      <div class="container">
+        <SectionHeader eyebrow={service.checklist.eyebrow} title={service.checklist.title} desc={service.checklist.intro} />
+        <ul class="check-list deliv-list handover reveal">
+          {service.checklist.points.map((point) => <li>{point}</li>)}
+        </ul>
+        {service.checklist.more && (
+          <p class="reveal">Not sure it is that bad? Read <a href={service.checklist.more.href}>{service.checklist.more.label}</a>.</p>
+        )}
+      </div>
+    </section>
+  )}
+
   {(service.ways || service.safeguards) && (
     <section class="section">
       <div class="container">
@@ -248,6 +281,21 @@ const pillClass =
       font-weight: 600;
       color: var(--ink-strong);
     }
+  }
+
+  /* On phones the header row is hidden, so each cell carries its own label */
+  @media (max-width: 759px) {
+    .guide [data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+  }
+
+  .handover {
+    max-width: 820px;
   }
 
   .safeguards {
