@@ -349,7 +349,7 @@ export const services: Service[] = [
     problems: [
       {
         title: 'Compliance deadlines don’t negotiate',
-        body: 'ZATCA Phase 2 is rolling out in waves in Saudi Arabia, and e-invoicing mandates are spreading across the Gulf and Europe. When your wave arrives, invoices that don’t clear are invoices that don’t count.',
+        body: 'ZATCA Phase 2 is rolling out in waves in Saudi Arabia (Wave 25 is due by 1 February 2027), and e-invoicing mandates are spreading across the Gulf and Europe. When your wave arrives, invoices that don’t clear are invoices that don’t count.',
       },
       {
         title: 'Integrations fail at 2 a.m., not in the demo',
@@ -363,7 +363,7 @@ export const services: Service[] = [
     approach: [
       {
         title: 'Compliance engineered as a pipeline',
-        body: 'For ZATCA: queued submission, cryptographic stamping, automatic retries and a monitored exception queue. Clearance failures never block sales, and finance sees status without asking IT.',
+        body: 'For ZATCA: queued submission, cryptographic stamping, automatic retries and a monitored exception queue. A failed clearance does not stop your team working, a B2B invoice goes to the buyer only once it is cleared, and finance sees the status without asking IT.',
       },
       {
         title: 'Production-hardened connections',

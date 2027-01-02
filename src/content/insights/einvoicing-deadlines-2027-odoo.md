@@ -5,7 +5,7 @@ description: 'Verified 2027 e-invoicing dates for UAE, Saudi Arabia (ZATCA Wave 
 publishDate: 2026-11-21
 updatedDate: 2027-01-02
 topic: 'Compliance'
-readingTime: '4 min'
+readingTime: '5 min'
 ---
 
 I checked each date below on an official government page on 21 November 2026. Where I could not confirm a date, I say so. Rules change, so check the source before you act.
@@ -24,13 +24,26 @@ Sources: the Ministry of Finance announcements of 29 September 2025 and 10 May 2
 
 If you are a large business and have no ASP yet, both dates have passed. Fix that first.
 
+### How UAE e-invoicing works in Odoo
+
+I checked this in Odoo's own documentation for versions 18, 19 and 20 on 2 January 2027:
+
+- **The invoice format is in Odoo.** The module "United Arab Emirates - UBL PINT" creates the invoice file in PINT AE, the format the UAE asks for. It also adds the extra fields that format needs on customers, products, taxes and invoices.
+- **Odoo is not an ASP in the UAE.** It says it is working on accreditation, but today it does not send to the Peppol network or the tax authority by itself. You need a contract with an ASP.
+- **There is a ready connection to one ASP, ClearTax.** You install the "United Arab Emirates - ClearTax" module, enter the key ClearTax gives you and test the connection. The invoice then shows its delivery status and what the tax authority answered.
+- **With another ASP, you need a custom connection.** Ask the ASP for its API documents and a test account before you sign, and plan time to build and test it.
+
+On an older version, plan the upgrade together with the e-invoicing work. Smaller businesses have until 31 March to appoint the ASP, so choose it first: that choice decides how much there is to build.
+
+Source: [Odoo documentation, United Arab Emirates](https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/united_arab_emirates.html).
+
 ## Saudi Arabia: ZATCA Wave 25, by 1 February 2027
 
 ZATCA announced Wave 25 on 24 July 2026. It covers taxpayers whose VAT-subject revenue went above SAR 187,500 in any of 2022, 2023, 2024 or 2025. They must integrate with Fatoora **no later than 1 February 2027**. ZATCA says it contacts the businesses directly.
 
 ZATCA's rule is that later waves are told at least six months ahead. I found no wave after 25 on zatca.gov.sa, so I give no date for one. Source: ZATCA news page for Wave 25.
 
-For how the integration works in practice, read my [ZATCA Phase 2 guide](/insights/zatca-phase-2-odoo-guide/).
+For how the integration works in practice, read my [ZATCA Phase 2 guide](/insights/zatca-phase-2-odoo-guide/). If ZATCA rejects an invoice, here is [what to do in Odoo](/insights/zatca-rejected-invoices-odoo/).
 
 ## Poland: KSeF is mandatory for everyone since 1 January 2027
 

@@ -28,7 +28,7 @@ workflow:
     - { who: 'Customer', step: 'Opens a service request on WhatsApp', detail: 'The customer can follow it in the same chat.' }
     - { who: 'Service desk', step: 'Tracks the request and its job card', detail: 'Job-card status updates go to the customer automatically.' }
     - { who: 'Branch', step: 'Does the work and issues the invoice', detail: 'Online parts orders flow in from the web store without re-typing.' }
-    - { who: 'Odoo', step: 'Signs the e-invoice and clears it with ZATCA in the background', check: 'If clearance fails, it is retried and flagged clearly. The sale is not blocked.' }
+    - { who: 'Odoo', step: 'Signs the e-invoice and clears it with ZATCA in the background', check: 'If clearance fails, it is retried and flagged clearly. Work carries on, and a B2B invoice goes to the buyer once it is cleared.' }
     - { who: 'Head office', step: 'Sees consolidated figures across companies and branches', detail: 'Each branch manager sees their own numbers.' }
 modules:
   [
@@ -109,7 +109,7 @@ The platform runs as one Odoo database with company-level separation for each le
 
 ## Challenges & decisions
 
-**Clearance failures couldn't block sales.** ZATCA clearance is synchronous in spirit but the network isn't. I designed the e-invoicing flow around a queued submission model: invoices are issued immediately, signed and cleared in the background, and flagged loudly if clearance fails. This protects both cash flow and compliance.
+**A clearance failure couldn't stop the branches working.** ZATCA clearance is synchronous in spirit but the network isn't. I designed the e-invoicing flow around a queued submission model: staff post the invoice and carry on, Odoo signs it and clears it in the background, and a failure is flagged loudly. ZATCA requires a standard (B2B) invoice to be cleared before the buyer receives it, so that invoice waits for clearance while the work does not.
 
 **Payroll cutover risk.** Running 300+ employees' pay through a new system for the first time is the moment ERP projects lose trust. We ran two full parallel payroll cycles (old process and Odoo side by side), reconciling to the riyal before switching over.
 

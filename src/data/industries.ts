@@ -29,7 +29,7 @@ export const industries: Industry[] = [
     pains: [
       {
         title: 'ZATCA deadlines with real penalties',
-        body: 'Phase 2 clearance means invoices must be cryptographically stamped and cleared with Fatoora in real time. Spreadsheet-era systems can’t comply, and your wave date doesn’t move.',
+        body: 'Phase 2 means every invoice is cryptographically stamped. B2B invoices are cleared by Fatoora before the buyer gets them, and B2C invoices are reported within 24 hours. Spreadsheets can’t do that. Wave 25 is due by 1 February 2027.',
       },
       {
         title: 'Saudi payroll is its own discipline',
